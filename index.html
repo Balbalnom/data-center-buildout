@@ -163,8 +163,19 @@ ol.caselist li b{color:var(--ink);font-family:var(--font-mono);font-weight:500;f
 .ties{display:grid;grid-template-columns:1fr;gap:16px}
 .ties-info{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2fr);gap:24px}
 @media (max-width:760px){.ties-info{grid-template-columns:1fr}}
-.netbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;position:relative;padding:8px}
-#net{display:block;width:100%;height:auto}
+.netbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;position:relative;padding:10px 8px 6px;overflow-x:auto}
+#net{display:block;width:100%;min-width:900px;height:auto}
+#net .pill{transition:opacity .15s}
+#net path.link{transition:stroke-opacity .15s,stroke-width .15s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{font-family:var(--font-body);font-size:13px;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip.on{background:#26303c;border-color:var(--ink-3);color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.netkey{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--ink-2);margin:10px 2px 0}
+.netkey .row{display:flex;gap:7px;align-items:center}
+.neo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.neo-grid{grid-template-columns:1fr}}
 .node text{font-family:var(--font-body);font-size:11px;fill:var(--ink-2);pointer-events:none}
 .node.company text{fill:var(--ink);font-weight:600;font-size:12px}
 .link{fill:none}
@@ -293,13 +304,17 @@ footer{padding:28px 0 50px;color:var(--ink-3);font-size:12px}
 
 <section id="ties">
   <div class="sec-head"><span class="sec-num">05</span><h2>Who is behind each site</h2>
-    <p>A site is rarely filed under the big company's own name. Developers, GPU-cloud landlords and single-purpose LLCs sit between the company and the county. Sites are grouped by the company most tied to them. Hover over a node to trace its links, and click a line to jump to its source.</p></div>
-  <div class="ties">
-    <div class="netbox"><svg id="net" role="img" aria-label="Network linking companies, intermediaries and sites"></svg></div>
-    <div class="card ties-info">
-      <div><div class="label">How to read it</div><div class="netlegend" id="netLegend"></div></div>
-      <div><div class="label">What the links show</div><ul id="netFacts"></ul></div>
-    </div>
+    <p>The company on the county's agenda is often not the company that will use the site. Read each chain left to right: who pays for or uses the computing, who rents it out, who builds the site or holds the land, and where it lands. Pick a company to follow only its chains. Hover over a box for details, and click a line to jump to its source.</p></div>
+  <div class="chips" id="netChips" role="group" aria-label="Filter by company"></div>
+  <div class="netbox"><svg id="net" role="img" aria-label="Chains linking companies, neoclouds, developers and LLCs, and sites"></svg></div>
+  <div class="netkey" id="netLegend"></div>
+  <div class="card" style="margin-top:14px"><div class="label">What the chains show</div><ul id="netFacts"></ul></div>
+
+  <h3 class="subhead"><span class="sec-num">5b</span> Neoclouds: the rental layer between big tech and the site</h3>
+  <p class="lede" style="margin:0 0 12px">A neocloud is a company that rents out AI computing (GPU servers) instead of selling general cloud services. Big tech companies sign multi-year contracts with them for capacity they have not built themselves. The neoclouds, in turn, mostly lease their buildings from data center landlords, several of them former crypto miners. That adds one or two more companies between the end user and the county.</p>
+  <div class="neo-grid">
+    <div class="card"><div class="chart" id="chNeo"><h4>Big tech has committed more than $100B to two neoclouds</h4><p class="sub">Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Contracts run about five to seven years.</p></div></div>
+    <div class="card" id="neoCards"></div>
   </div>
 </section>
 
@@ -434,6 +449,17 @@ const SRC = [
  ['wvpe_dec25','WVPE, "Council denies rezoning for data center near New Carlisle," Dec 10, 2025','https://www.wvpe.org/wvpe-news/2025-12-10/council-denies-rezoning-for-data-center-near-new-carlisle','news'],
  ['dcw_q1','Data Center Watch, "Q1 2026: Data Center Watch Report"','https://datacenterwatch.org/q1-2026','research'],
  ['dcw_q2','Insurance Journal (Bloomberg), Data Center Watch Q2 2026: 45 projects, $68B, 843 groups, Sep 21, 2026','https://www.insurancejournal.com/news/national/2026/09/21/886238.htm','news'],
+ ['cw_q3','CoreWeave, "CoreWeave Reports Strong Third Quarter 2026 Results," Nov 10, 2026','https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/','official'],
+ ['cw_meta','CoreWeave, "CoreWeave and Meta Announce $21 Billion Expanded AI Infrastructure Agreement," Apr 9, 2026','https://www.coreweave.com/news/coreweave-and-meta-announce-21-billion-expanded-ai-infrastructure-agreement','official'],
+ ['tnw_cw','The Next Web, "Meta commits another $21 billion to CoreWeave, bringing total AI cloud spend to $35 billion," Apr 9, 2026','https://thenextweb.com/news/meta-coreweave-21-billion-ai-cloud-deal','news'],
+ ['cw_oai','CoreWeave, "CoreWeave Expands Agreement with OpenAI by up to $6.5B" (total up to ~$22.4B), Sep 25, 2025','https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b','official'],
+ ['eweek_cw','eWeek, "Meta Pumps Another $21B Into AI Cloud Powerhouse CoreWeave" (Microsoft was 62% of 2024 sales, per CNBC), Apr 2026','https://www.eweek.com/news/meta-coreweave-21b-ai-cloud-deal/','trade'],
+ ['reg_nebius','The Register, "Microsoft inks AI infra deal with Yandex cofounder\'s biz for nearly $20B," Sep 9, 2025','https://www.theregister.com/2025/09/09/microsoft_inks_near_20b_deal/','news'],
+ ['blockspace_nb','Blockspace, "Nebius shares tumble 22% as capacity delays hit revenue outlook," Nov 12, 2026','https://blockspace.media/insight/nebius-cuts-2026-revenue-outlook/','trade'],
+ ['apld_250','Applied Digital, "Applied Digital Announces 250MW AI Data Center Lease With CoreWeave in North Dakota," Jun 2, 2025','https://ir.applieddigital.com/news-events/press-releases/detail/123/','official'],
+ ['apld_150','Applied Digital, "Applied Digital Finalizes Additional 150MW Lease with CoreWeave in North Dakota," Aug 29, 2025','https://seekingalpha.com/pr/20215809-applied-digital-finalizes-additional-150mw-lease-with-coreweave-in-north-dakota','official'],
+ ['block_helios','The Block, "Galaxy delivers 133 MW of critical IT load to CoreWeave as Helios bitcoin mine turns AI hub," Jul 2026','https://www.theblock.co/post/407396/galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub','news'],
+ ['dcd_helios','DatacenterDynamics, "Galaxy Digital completes first phase of pivoting cryptomine to AI hosting"','https://www.datacenterdynamics.com/en/news/galaxy-digital-completes-first-phase-of-pivoting-cryptomine-to-ai-hosting/','trade'],
 ];
 const SIDX = {}; SRC.forEach((s,i)=>SIDX[s[0]]=i+1);
 const cite = (...keys) => keys.map(k=>`<a class="cite" href="#s-${k}" title="${SRC[SIDX[k]-1][1].replace(/"/g,'&quot;')}">[${SIDX[k]}]</a>`).join('');
@@ -1156,136 +1182,247 @@ document.getElementById('benefitCards').innerHTML = `<ul class="factlist">
  ${fact('0.3%','Water, in context', `Direct data center water use is about 0.3% of the US public water supply nationally, though local strain can be much higher ${cite('ieee_water')}.`)}
 </ul>`;
 
-/* ============ NETWORK ============ */
+/* ============ NETWORK (layered chains) ============ */
+const NCOL = [
+ {key:'buyer', title:'PAYS FOR OR USES IT', x:12,  w:150},
+ {key:'neo',   title:'RENTS OUT AI COMPUTING', x:232, w:150},
+ {key:'mid',   title:'BUILDS, HOLDS LAND OR FILES', x:452, w:210},
+ {key:'site',  title:'WHERE IT LANDS', x:732, w:300},
+];
+const NEO_C = '#3fb6c6';
 const NODES = [
- // companies
- ...['Amazon','Microsoft','Google','Meta','OpenAI','Oracle','xAI','Anthropic'].map(c=>({id:c, label:c, type:'company'})),
- // intermediaries
- {id:'crusoe', label:'Crusoe (developer)', type:'mid'},
- {id:'qts', label:'QTS (developer)', type:'mid'},
- {id:'compass', label:'Compass Datacenters', type:'mid'},
- {id:'stream', label:'Stream Data Centers', type:'mid'},
- {id:'nebius', label:'Nebius (GPU cloud)', type:'mid'},
- {id:'jimnist', label:'Jimnist LLC', type:'llc'},
- {id:'arllc', label:'Groot LLC / Spark Innovations', type:'llc'},
- {id:'deepmeadow', label:'Deep Meadow Ventures LLC', type:'llc'},
- {id:'beale', label:'Beale Infrastructure', type:'mid'},
- {id:'rowan', label:'Rowan Digital Infrastructure', type:'mid'},
- // sites
- {id:'rainier', label:'Project Rainier, IN', type:'site', status:'built'},
- {id:'col1', label:'Colossus 1, TN', type:'site', status:'built'},
- {id:'col2', label:'Colossus 2, TN', type:'site', status:'built'},
- {id:'abilene', label:'Stargate Abilene, TX', type:'site', status:'built'},
- {id:'abilene2', label:'Abilene expansion, TX', type:'site', status:'planned'},
- {id:'fwwi', label:'Fairwater, WI', type:'site', status:'built'},
- {id:'fwatl', label:'Fairwater Atlanta, GA', type:'site', status:'built'},
- {id:'prom', label:'Prometheus, OH', type:'site', status:'built'},
- {id:'hyp', label:'Hyperion, LA', type:'site', status:'planned'},
- {id:'prine', label:'Prineville, OR', type:'site', status:'built'},
- {id:'rose', label:'Rosemount, MN', type:'site', status:'approved'},
- {id:'ark', label:'West Memphis, AR', type:'site', status:'approved'},
- {id:'effing', label:'Effingham Co., GA', type:'site', status:'approved'},
- {id:'franklin', label:'Franklin Twp, IN', type:'site', status:'blocked'},
- {id:'tucson', label:'Project Blue, AZ', type:'site', status:'blocked'},
- {id:'pwdg', label:'PW Digital Gateway, VA', type:'site', status:'blocked'},
- {id:'marion', label:'Project Liberty, SC', type:'site', status:'blocked'},
- {id:'calvert', label:'Calvert County, MD', type:'site', status:'approved'},
+ ...['Meta','Microsoft','OpenAI','Oracle','Amazon','Anthropic','xAI','Google'].map(c=>({id:c, label:c, col:'buyer', kind:'company'})),
+ {id:'coreweave', label:'CoreWeave', col:'neo', kind:'neo', note:'Neocloud. Over 1.7 GW active and over 4.6 GW contracted at Sep 30, 2026.', src:['cw_q3']},
+ {id:'nebius', label:'Nebius', col:'neo', kind:'neo', note:'Neocloud, based in Amsterdam. Largest disclosed customers: Microsoft and Meta.', src:['reg_nebius','nebius']},
+ {id:'jimnist', label:'Jimnist LLC', col:'mid', kind:'llc', note:'Meta\'s front company in Rosemount, MN.', src:['govtech']},
+ {id:'galaxy', label:'Galaxy Digital', col:'mid', kind:'dev', note:'Landlord. Former bitcoin miner that converted its Helios campus to AI hosting.', src:['block_helios']},
+ {id:'apld', label:'Applied Digital', col:'mid', kind:'dev', note:'Landlord. Former crypto-mining host, now building AI data centers.', src:['apld_250']},
+ {id:'dataone', label:'DataOne', col:'mid', kind:'dev', note:'Colocation landlord for Nebius in New Jersey.', src:['blockspace_nb']},
+ {id:'crusoe', label:'Crusoe', col:'mid', kind:'dev', note:'Developer. Built the Stargate Abilene campus.', src:['crusoe']},
+ {id:'beale', label:'Beale Infrastructure', col:'mid', kind:'dev', note:'Developer of Project Blue in Tucson.', src:['tucson']},
+ {id:'arllc', label:'Groot LLC / Spark Innovations', col:'mid', kind:'llc', note:'Google-linked LLCs in Arkansas.', src:['kcur']},
+ {id:'deepmeadow', label:'Deep Meadow Ventures LLC', col:'mid', kind:'llc', note:'Google-linked LLC in Indianapolis.', src:['kcur']},
+ {id:'qts', label:'QTS', col:'mid', kind:'dev', note:'Developer, co-applicant on the PW Digital Gateway.', src:['vabiz']},
+ {id:'compass', label:'Compass Datacenters', col:'mid', kind:'dev', note:'Developer, co-applicant on the PW Digital Gateway.', src:['wtop']},
+ {id:'stream', label:'Stream Data Centers', col:'mid', kind:'dev', note:'Developer of Project Liberty in Marion County, SC.', src:['spectrum_sc']},
+ {id:'rowan', label:'Rowan Digital Infrastructure', col:'mid', kind:'llc', note:'Signed an NDA with a Calvert County commissioner as Rowan Green Data LLC.', src:['baynet']},
+ // sites, in display order; gap:true starts a new group
+ {id:'prine', label:'Prineville, OR', col:'site', status:'built'},
+ {id:'prom', label:'Prometheus · New Albany, OH', col:'site', status:'built'},
+ {id:'hyp', label:'Hyperion · Richland Parish, LA', col:'site', status:'planned'},
+ {id:'rose', label:'Rosemount, MN', col:'site', status:'approved'},
+ {id:'helios', label:'Helios · Dickens County, TX', col:'site', status:'built', gap:true},
+ {id:'ellendale', label:'Polaris Forge 1 · Ellendale, ND', col:'site', status:'approved'},
+ {id:'vineland', label:'Vineland, NJ', col:'site', status:'planned'},
+ {id:'fwwi', label:'Fairwater · Mount Pleasant, WI', col:'site', status:'built', gap:true},
+ {id:'fwatl', label:'Fairwater · Atlanta area, GA', col:'site', status:'built'},
+ {id:'abilene2', label:'Crusoe 900 MW campus · Abilene, TX', col:'site', status:'planned'},
+ {id:'abilene', label:'Stargate · Abilene, TX', col:'site', status:'built'},
+ {id:'effing', label:'Effingham County, GA', col:'site', status:'approved'},
+ {id:'rainier', label:'Project Rainier · New Carlisle, IN', col:'site', status:'built', gap:true},
+ {id:'tucson', label:'Project Blue · Tucson, AZ', col:'site', status:'blocked'},
+ {id:'col1', label:'Colossus 1 · Memphis, TN', col:'site', status:'built'},
+ {id:'col2', label:'Colossus 2 · Memphis area, TN', col:'site', status:'built'},
+ {id:'ark', label:'West Memphis, AR', col:'site', status:'approved', gap:true},
+ {id:'franklin', label:'Franklin Township, IN', col:'site', status:'blocked'},
+ {id:'pwdg', label:'PW Digital Gateway, VA', col:'site', status:'blocked', gap:true},
+ {id:'marion', label:'Project Liberty · Marion County, SC', col:'site', status:'blocked'},
+ {id:'calvert', label:'Calvert County, MD', col:'site', status:'approved'},
 ];
 const LINKS = [
- ['Amazon','rainier','owns','Amazon\'s $11B campus, activated Oct 2025', ['dcmag_rainier','epoch']],
- ['Anthropic','rainier','tenant','Anthropic trains and runs Claude on about 500,000 Trainium2 chips here', ['dcmag_rainier','epoch']],
- ['Anthropic','col1','tenant','Anthropic leases all of Colossus 1 (about 300 MW) since May 2026', ['toms_col','gulf_col']],
- ['xAI','col1','owns','Brought online Sept 2024', ['fortune_col']],
- ['xAI','col2','owns','Epoch AI lists SpaceXAI as owner; SpaceX acquired xAI', ['epochdb','gulf_col']],
- ['Oracle','abilene','owns','Epoch AI lists Oracle as the owner/operator', ['epoch']],
- ['OpenAI','abilene','tenant','Flagship site of OpenAI\'s Stargate program', ['neowin']],
- ['crusoe','abilene','dev','Crusoe built the Abilene campus', ['crusoe']],
- ['crusoe','abilene2','dev','New 900 MW campus with an on-site power plant; first building due mid-2027', ['crusoe']],
- ['Microsoft','abilene2','tenant','Crusoe is building the expansion to support Microsoft', ['crusoe','reg']],
- ['Microsoft','fwwi','owns','$3.3B first data center plus a $4B second one', ['dcd_fw']],
- ['Microsoft','fwatl','owns','Microsoft Fairwater Atlanta', ['epoch']],
- ['Meta','prom','owns','Meta Prometheus', ['epoch']],
+ ['Meta','prine','owns','Facebook\'s first company-built data center, opened 2011', ['dck_fb']],
+ ['Meta','prom','owns','631 MW by Epoch AI\'s estimate', ['epoch']],
  ['Meta','hyp','owns','Expanded to 5 GW and more than $50B in Jul 2026', ['reuters_hyp']],
- ['Meta','prine','owns','Facebook\'s first company-built data center, 2011', ['dck_fb']],
- ['Meta','nebius','tenant','Up to $27B over five years: $12B of dedicated capacity plus up to $15B more; deliveries start in early 2027', ['nebius','decoder']],
- ['jimnist','rose','llc','Rezoning approved without saying publicly it was a data center', ['govtech']],
  ['Meta','jimnist','llc','Jimnist LLC was Meta\'s front company', ['govtech']],
- ['Google','arllc','llc','Both LLCs share the same officers; Google confirmed the project in Sept 2025', ['kcur','dailymemphian']],
+ ['jimnist','rose','llc','Rezoning approved without saying publicly it was a data center', ['govtech']],
+ ['Meta','coreweave','rent','About $35.2B in total: $14.2B signed Sep 2025 plus about $21B more through Dec 2032, signed Apr 2026', ['cw_meta','tnw_cw']],
+ ['Meta','nebius','rent','Up to $27B over five years: $12B of dedicated capacity plus up to $15B more, deliveries from early 2027', ['nebius','decoder']],
+ ['Microsoft','coreweave','rent','Microsoft was 62% of CoreWeave\'s 2024 revenue', ['eweek_cw']],
+ ['Microsoft','nebius','rent','$17.4B through 2031, up to $19.4B with options, for capacity in Vineland, NJ', ['reg_nebius']],
+ ['OpenAI','coreweave','rent','Contracts worth up to about $22.4B, signed Mar to Sep 2025', ['cw_oai']],
+ ['coreweave','galaxy','rent','15-year leases covering all 800 MW of approved gross power at Helios (526 MW of IT load)', ['block_helios']],
+ ['galaxy','helios','owns','Former bitcoin mine bought from Argo Blockchain in 2022. Phase I, 133 MW of IT load, was delivered to CoreWeave in Jul 2026', ['block_helios','dcd_helios']],
+ ['coreweave','apld','rent','About 15-year leases for 400 MW of IT load across three buildings', ['apld_250','apld_150']],
+ ['apld','ellendale','owns','Applied Digital\'s Polaris Forge 1 campus', ['apld_250','apld_150']],
+ ['nebius','dataone','rent','Nebius delivers its Microsoft capacity from DataOne\'s New Jersey site', ['blockspace_nb']],
+ ['dataone','vineland','owns','Remaining tranches moved to Q2 2027 while DataOne switches from temporary generators to Bloom Energy fuel cells', ['blockspace_nb']],
+ ['Microsoft','fwwi','owns','$3.3B first data center plus a $4B second one', ['dcd_fw']],
+ ['Microsoft','fwatl','owns','636 MW by Epoch AI\'s estimate', ['epoch']],
+ ['Microsoft','abilene2','rent','Crusoe is building the campus to support Microsoft', ['crusoe','reg']],
+ ['crusoe','abilene2','dev','900 MW with an on-site power plant; first building due mid-2027', ['crusoe']],
+ ['crusoe','abilene','dev','Crusoe built the Abilene campus', ['crusoe']],
+ ['Oracle','abilene','owns','Epoch AI lists Oracle as the owner and operator', ['epoch']],
+ ['OpenAI','abilene','rent','Flagship site of OpenAI\'s Stargate program', ['neowin']],
+ ['OpenAI','effing','owns','The local development authority signed an NDA with OpenAI', ['effingham']],
+ ['Amazon','rainier','owns','Amazon\'s $11B campus, activated Oct 2025', ['dcmag_rainier','epoch']],
+ ['Anthropic','rainier','rent','Anthropic trains and runs Claude on about 500,000 Trainium2 chips here', ['dcmag_rainier','epoch']],
+ ['Amazon','tucson','rent','Project Blue was AWS-linked; AWS said it had no commitments', ['tucson','tucson2']],
+ ['beale','tucson','dev','Developer; would have made a $100M reclaimed-water investment', ['tucson']],
+ ['xAI','col1','owns','Brought online Sep 2024', ['fortune_col']],
+ ['Anthropic','col1','rent','Anthropic has leased all of Colossus 1 (about 300 MW) since May 2026', ['toms_col','gulf_col']],
+ ['xAI','col2','owns','Epoch AI lists SpaceXAI as owner; SpaceX acquired xAI', ['epochdb','gulf_col']],
+ ['Google','arllc','llc','Both LLCs share the same officers; Google confirmed the project in Sep 2025', ['kcur','dailymemphian']],
  ['arllc','ark','llc','Groot LLC filed the Army Corps permit application for the campus', ['kcur']],
  ['Google','deepmeadow','llc','Registered by the same person as Google\'s Arkansas LLCs', ['kcur']],
- ['deepmeadow','franklin','llc','Filed the Franklin Township rezoning application', ['kcur']],
- ['Google','franklin','owns','Google withdrew the rezoning before the vote', ['axios']],
- ['Amazon','tucson','tenant','Project Blue was AWS-linked; AWS said it had no commitments', ['tucson','tucson2']],
- ['beale','tucson','dev','Developer; would have made a $100M reclaimed-water investment', ['tucson']],
+ ['deepmeadow','franklin','llc','Filed the rezoning request; Google withdrew it before the Sep 2025 vote', ['kcur','axios']],
  ['qts','pwdg','dev','Co-developer; dropped its appeal in Jul 2026', ['vabiz']],
  ['compass','pwdg','dev','Co-developer; dropped its appeal in Apr 2026', ['wtop']],
  ['stream','marion','dev','Developer; withdrew in Jun 2026 when power could not be secured', ['spectrum_sc','scnow']],
- ['OpenAI','effing','owns','Development authority signed an NDA with OpenAI', ['effingham']],
- ['rowan','calvert','llc','County commissioner signed an NDA with Rowan Green Data LLC (now Rowan Digital Infrastructure)', ['baynet']],
+ ['rowan','calvert','llc','A county commissioner signed an NDA with Rowan Green Data LLC (now Rowan Digital Infrastructure)', ['baynet']],
 ];
 const LTYPE = {
- owns:{label:'Owns or operates', dash:null, w:2},
- tenant:{label:'Tenant / leases capacity', dash:'6 4', w:2},
- dev:{label:'Developer builds', dash:'2 3', w:2},
- llc:{label:'Shell LLC or NDA layer', dash:'1 4', w:2.5},
+ owns:{label:'Owns or operates', dash:null},
+ rent:{label:'Rents or leases from', dash:'7 4'},
+ dev:{label:'Builds it', dash:'2 4'},
+ llc:{label:'Files through an LLC or NDA', dash:'1 5'},
 };
-const STATUS = {built:'#eef0f2', planned:'#b4bcc6', approved:'#7f8a97', blocked:'#7f8a97'};
+const SITE_ST = {built:'ONLINE', planned:'BUILDING', approved:'IN PROCESS', blocked:'STOPPED'};
 (function(){
-  // fixed clustered layout on a 1000 x 720 canvas (scales with the box)
-  const POS = {
-    Meta:[150,130], prom:[50,55], hyp:[250,55], prine:[275,135], nebius:[245,215], jimnist:[45,205], rose:[125,270],
-    Amazon:[430,90], tucson:[390,190], beale:[390,265], rainier:[565,165], Anthropic:[655,90], col2:[765,165], xAI:[870,90], col1:[855,240],
-    Google:[150,385], deepmeadow:[30,450], franklin:[30,525], arllc:[200,505], ark:[330,565],
-    Microsoft:[470,385], fwwi:[420,465], fwatl:[560,465],
-    OpenAI:[700,375], Oracle:[880,375], abilene:[790,455], crusoe:[860,540], effing:[650,520], abilene2:[770,600],
-    qts:[60,650], compass:[60,715], pwdg:[185,682], rowan:[420,650], calvert:[500,712], stream:[640,665], marion:[850,690],
+  const W = 1044, TOP = 52, ROW = 31, GAP = 12, PH = 24;
+  const byId = {}; NODES.forEach(n=>byId[n.id]={...n});
+  const colOf = k => NCOL.find(c=>c.key===k);
+  // sites: fixed order
+  let y = TOP;
+  NODES.filter(n=>n.col==='site').forEach((n,i)=>{ if (n.gap && i) y += GAP; byId[n.id].y = y; y += ROW; });
+  const H = y + 4;
+  const links = LINKS.map(([s,t,type,txt,src])=>({s:byId[s], t:byId[t], type, txt, src}));
+  const outs = id => links.filter(l=>l.s.id===id).map(l=>l.t);
+  const ins = id => links.filter(l=>l.t.id===id).map(l=>l.s);
+  const mean = a => a.reduce((p,c)=>p+c,0)/a.length;
+  const spread = (list, gap) => { // keep order by desired y, enforce min gap, keep within [TOP, H-ROW]
+    list.sort((a,b)=>a.y-b.y);
+    for (let i=1;i<list.length;i++) list[i].y = Math.max(list[i].y, list[i-1].y+gap);
+    const over = list.length ? list[list.length-1].y - (H-ROW) : 0;
+    if (over>0) { list[list.length-1].y -= over; for (let i=list.length-2;i>=0;i--) list[i].y = Math.min(list[i].y, list[i+1].y-gap); }
+    list.forEach(n=>n.y=Math.max(TOP,n.y));
   };
-  const svg = d3.select('#net').attr('viewBox','0 0 1060 740').attr('preserveAspectRatio','xMidYMid meet');
-  const byId = {}; NODES.forEach(n=>{ byId[n.id] = {...n, x:POS[n.id][0], y:POS[n.id][1]}; });
-  const links = LINKS.map(([s,t,type,txt,src])=>({source:byId[s],target:byId[t],type,txt,src}));
-  const nodes = Object.values(byId);
-  // cluster captions
-  [['META',20,22],['AMAZON · ANTHROPIC · xAI',360,22],['GOOGLE',20,330],['MICROSOFT',380,330],['OPENAI · ORACLE · CRUSOE',630,330],['DEVELOPERS ON CONTESTED OR SECRET SITES',20,615]].forEach(([t,x,y])=>
-    svg.append('text').attr('x',x).attr('y',y).attr('fill','#7f8a97').attr('font-family','IBM Plex Mono').attr('font-size',15).attr('letter-spacing','.06em').text(t));
-  const lg = svg.append('g');
-  const pathOf = d=>`M${d.source.x},${d.source.y}L${d.target.x},${d.target.y}`;
-  const link = lg.selectAll('path.link').data(links).join('path').attr('class','link').attr('d',pathOf)
-    .attr('stroke',d=>CO[d.source.id] || '#9aa3ad').attr('stroke-opacity',.8).attr('stroke-width',d=>LTYPE[d.type].w*1.4).attr('stroke-dasharray',d=>LTYPE[d.type].dash && LTYPE[d.type].dash.split(' ').map(v=>v*1.6).join(' '));
-  lg.selectAll('path.hit').data(links).join('path').attr('class','hit').attr('d',pathOf).attr('stroke','transparent').attr('stroke-width',16).attr('fill','none').style('cursor','pointer')
-    .on('mouseenter',(e,d)=>showTip(`<b>${d.source.label} → ${d.target.label}</b><br>${LTYPE[d.type].label}: ${d.txt}<br><span style="color:#7f8a97">Click to jump to the source</span>`,e)).on('mousemove',moveTip).on('mouseleave',hideTip)
-    .on('click',(e,d)=>{ location.hash='s-'+d.src[0]; });
-  const node = svg.append('g').selectAll('g').data(nodes).join('g').attr('class',d=>'node '+d.type).attr('transform',d=>`translate(${d.x},${d.y})`);
-  node.each(function(d){
-    const g = d3.select(this);
-    if (d.type==='company') g.append('circle').attr('r',22).attr('fill',CO[d.id]).attr('stroke','#151a21').attr('stroke-width',3);
-    else if (d.type==='site'){
-      if (d.status==='blocked'){ g.append('circle').attr('r',10).attr('fill','#151a21').attr('stroke','#b4bcc6').attr('stroke-width',2); g.append('path').attr('d','M-5,-5L5,5M5,-5L-5,5').attr('stroke','#eef0f2').attr('stroke-width',2.5); }
-      else g.append('circle').attr('r',10).attr('fill',d.status==='built'?'#eef0f2':'#151a21').attr('stroke',STATUS[d.status]).attr('stroke-width',2.5).attr('stroke-dasharray',d.status==='approved'?'3 3':null);
-    } else g.append('rect').attr('x',-10).attr('y',-10).attr('width',20).attr('height',20).attr('rx',2).attr('transform','rotate(45)').attr('fill',d.type==='llc'?'#151a21':'#3a4350').attr('stroke','#b4bcc6').attr('stroke-width',2).attr('stroke-dasharray',d.type==='llc'?'3 3':null);
-    const isCo = d.type==='company';
-    g.append('text').attr('x', isCo?0:16).attr('y', isCo?42:5).attr('text-anchor',isCo?'middle':'start')
-      .attr('font-size', isCo?19:17).attr('font-weight',isCo?600:400).attr('fill',isCo?'#eef0f2':'#b4bcc6').attr('font-family','IBM Plex Sans').text(d.label);
+  const mids = NODES.filter(n=>n.col==='mid').map(n=>byId[n.id]);
+  mids.forEach(n=>n.y = mean(outs(n.id).map(t=>t.y))); spread(mids, ROW);
+  const neos = NODES.filter(n=>n.col==='neo').map(n=>byId[n.id]);
+  neos.forEach(n=>n.y = mean(outs(n.id).map(t=>t.y))); spread(neos, ROW*1.6);
+  const buyers = NODES.filter(n=>n.col==='buyer').map(n=>byId[n.id]);
+  buyers.forEach(n=>n.y = mean(outs(n.id).map(t=>t.y))); spread(buyers, ROW*1.3);
+
+  const svg = d3.select('#net').attr('viewBox',`0 0 ${W} ${H}`).attr('preserveAspectRatio','xMidYMin meet');
+  NCOL.forEach(c=>{
+    svg.append('text').attr('x',c.x).attr('y',18).attr('fill','#7f8a97').attr('font-family','IBM Plex Mono').attr('font-size',11.5).attr('letter-spacing','.06em').text(c.title);
+    svg.append('line').attr('x1',c.x).attr('x2',c.x+c.w).attr('y1',27).attr('y2',27).attr('stroke','#26303c');
   });
-  node.style('cursor','default').on('mouseenter',(e,d)=>{
-    const nb = new Set([d.id]); links.forEach(l=>{ if(l.source.id===d.id) nb.add(l.target.id); if(l.target.id===d.id) nb.add(l.source.id); });
-    node.attr('opacity',n=>nb.has(n.id)?1:.18); link.attr('stroke-opacity',l=>(l.source.id===d.id||l.target.id===d.id)?1:.08);
-  }).on('mouseleave',()=>{ node.attr('opacity',1); link.attr('stroke-opacity',.8); });
+  const ex = n => { const c=colOf(n.col); return {l:c.x, r:c.x+c.w}; };
+  const pathOf = l => { const x1=ex(l.s).r, x2=ex(l.t).l, y1=l.s.y, y2=l.t.y, dx=(x2-x1)*.5; return `M${x1},${y1}C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`; };
+  const colorOf = l => CO[l.s.id] || (l.s.kind==='neo' ? NEO_C : '#8a939e');
+  const lg = svg.append('g').attr('fill','none');
+  const link = lg.selectAll('path.link').data(links).join('path').attr('class','link').attr('d',pathOf)
+    .attr('stroke',colorOf).attr('stroke-opacity',.55).attr('stroke-width',1.8).attr('stroke-dasharray',l=>LTYPE[l.type].dash);
+  lg.selectAll('path.hit').data(links).join('path').attr('class','hit').attr('d',pathOf).attr('stroke','transparent').attr('stroke-width',12).style('cursor','pointer')
+    .on('mouseenter',(e,l)=>{ showTip(`<b>${l.s.label} → ${l.t.label}</b><br>${LTYPE[l.type].label}: ${l.txt}<br><span style="color:#7f8a97">Click to jump to the source</span>`,e); highlight(new Set([l.s.id,l.t.id]), new Set([l])); })
+    .on('mousemove',moveTip).on('mouseleave',()=>{ hideTip(); applyFilter(); })
+    .on('click',(e,l)=>{ location.hash='s-'+l.src[0]; });
+
+  const node = svg.append('g').selectAll('g').data(Object.values(byId)).join('g').attr('class','pill')
+    .attr('transform',d=>`translate(${colOf(d.col).x},${d.y-PH/2})`).style('cursor','default');
+  node.each(function(d){
+    const g = d3.select(this), w = colOf(d.col).w;
+    if (d.kind==='company'){
+      g.append('rect').attr('width',w).attr('height',PH+2).attr('y',-1).attr('rx',5).attr('fill',CO[d.id]);
+      g.append('text').attr('x',10).attr('y',PH/2+5).attr('font-size',14).attr('font-weight',600).attr('fill','#0b0f14').text(d.label);
+    } else if (d.col==='site'){
+      g.append('rect').attr('width',w).attr('height',PH).attr('rx',5).attr('fill','#1b222b').attr('stroke','#26303c');
+      const cx=12, cy=PH/2;
+      if (d.status==='blocked'){ g.append('circle').attr('cx',cx).attr('cy',cy).attr('r',5.5).attr('fill','none').attr('stroke','#b4bcc6').attr('stroke-width',1.5); g.append('path').attr('d',`M${cx-3},${cy-3}L${cx+3},${cy+3}M${cx+3},${cy-3}L${cx-3},${cy+3}`).attr('stroke','#eef0f2').attr('stroke-width',1.6); }
+      else g.append('circle').attr('cx',cx).attr('cy',cy).attr('r',5.5).attr('fill',d.status==='built'?'#eef0f2':'none').attr('stroke',d.status==='approved'?'#7f8a97':'#b4bcc6').attr('stroke-width',1.8).attr('stroke-dasharray',d.status==='approved'?'2 2':null);
+      g.append('text').attr('x',24).attr('y',PH/2+4.5).attr('font-size',13).attr('fill','#eef0f2').text(d.label);
+      g.append('text').attr('x',w-8).attr('y',PH/2+4).attr('text-anchor','end').attr('font-family','IBM Plex Mono').attr('font-size',10).attr('letter-spacing','.05em').attr('fill','#7f8a97').text(SITE_ST[d.status]);
+    } else {
+      const neo = d.kind==='neo';
+      g.append('rect').attr('width',w).attr('height',PH).attr('rx',5).attr('fill',neo?'#12313a':'#1b222b')
+        .attr('stroke',neo?NEO_C:(d.kind==='llc'?'#7f8a97':'#4a5563')).attr('stroke-width',neo?1.6:1.2).attr('stroke-dasharray',d.kind==='llc'?'3 3':null);
+      g.append('text').attr('x',10).attr('y',PH/2+4.5).attr('font-size',13).attr('font-weight',neo?600:400).attr('fill',neo?'#bfeef3':'#d5dae0').text(d.label);
+    }
+  });
+  node.on('mouseenter',(e,d)=>{
+    const ids = new Set([...down(d.id), ...up(d.id)]);
+    highlight(ids, new Set(links.filter(l=>ids.has(l.s.id)&&ids.has(l.t.id))));
+    const st = d.col==='site' ? KIND_LABEL[d.status] : (d.kind==='neo'?'Neocloud':d.kind==='llc'?'LLC or NDA layer':d.kind==='dev'?'Developer or landlord':'Company');
+    showTip(`<b>${d.label}</b><br>${st}${d.note?'<br>'+d.note:''}`, e);
+  }).on('mousemove',moveTip).on('mouseleave',()=>{ hideTip(); applyFilter(); });
+
+  function down(id, seen=new Set()){ seen.add(id); outs(id).forEach(t=>{ if(!seen.has(t.id)) down(t.id, seen); }); return seen; }
+  function up(id, seen=new Set()){ seen.add(id); ins(id).forEach(s=>{ if(!seen.has(s.id)) up(s.id, seen); }); return seen; }
+  function highlight(ids, ls){
+    node.attr('opacity',n=>ids.has(n.id)?1:.16);
+    link.attr('stroke-opacity',l=>ls.has(l)?1:.05).attr('stroke-width',l=>ls.has(l)?2.6:1.8);
+  }
+  let active = 'all';
+  function applyFilter(){
+    if (active==='all'){ node.attr('opacity',1); link.attr('stroke-opacity',.55).attr('stroke-width',1.8); return; }
+    let ids;
+    if (active==='neo'){ ids = new Set(); ['coreweave','nebius'].forEach(id=>{ down(id,ids); up(id,ids); }); }
+    else ids = down(active);
+    highlight(ids, new Set(links.filter(l=>ids.has(l.s.id)&&ids.has(l.t.id))));
+  }
+  const chips = [['all','All companies',null], ...buyers.map(b=>[b.id,b.label,CO[b.id]]).sort((a,b)=>NODES.findIndex(n=>n.id===a[0])-NODES.findIndex(n=>n.id===b[0])), ['neo','Neoclouds',NEO_C]];
+  const box = document.getElementById('netChips');
+  box.innerHTML = chips.map(([k,l,c])=>`<button class="chip${k==='all'?' on':''}" data-k="${k}" aria-pressed="${k==='all'}">${c?`<i style="background:${c}"></i>`:''}${l}</button>`).join('');
+  box.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{
+    active = btn.dataset.k;
+    box.querySelectorAll('.chip').forEach(b=>{ b.classList.toggle('on', b===btn); b.setAttribute('aria-pressed', b===btn); });
+    applyFilter();
+  }));
 })();
 document.getElementById('netLegend').innerHTML = `
- <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="9" fill="#3987e5"/></svg>Company (color = company)</div>
- <div class="row"><svg width="22" height="22"><rect x="5" y="5" width="12" height="12" transform="rotate(45 11 11)" fill="#3a4350" stroke="#b4bcc6"/></svg>Developer or GPU-cloud landlord</div>
- <div class="row"><svg width="22" height="22"><rect x="5" y="5" width="12" height="12" transform="rotate(45 11 11)" fill="#151a21" stroke="#b4bcc6" stroke-dasharray="2 2"/></svg>LLC used to file or buy land</div>
- <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="#eef0f2"/></svg>Site online</div>
- <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="#151a21" stroke="#b4bcc6" stroke-width="2"/></svg>Site under construction</div>
- <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="#151a21" stroke="#7f8a97" stroke-width="2" stroke-dasharray="2 2"/></svg>Site approved or in process</div>
- <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="#151a21" stroke="#b4bcc6"/><path d="M7,7L15,15M15,7L7,15" stroke="#eef0f2" stroke-width="2"/></svg>Site stopped</div>
- ${Object.values(LTYPE).map(t=>`<div class="row"><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="#b4bcc6" stroke-width="2" ${t.dash?`stroke-dasharray="${t.dash}"`:''}/></svg>${t.label}</div>`).join('')}`;
+ ${Object.values(LTYPE).map(t=>`<div class="row"><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="#b4bcc6" stroke-width="2" ${t.dash?`stroke-dasharray="${t.dash}"`:''}/></svg>${t.label}</div>`).join('')}
+ <div class="row"><svg width="22" height="14"><rect x="1" y="1" width="20" height="12" rx="3" fill="#12313a" stroke="${NEO_C}" stroke-width="1.5"/></svg>Neocloud</div>
+ <div class="row"><svg width="22" height="14"><rect x="1" y="1" width="20" height="12" rx="3" fill="#1b222b" stroke="#7f8a97" stroke-dasharray="3 3"/></svg>LLC or NDA layer</div>
+ <div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="#eef0f2"/></svg>Online</div>
+ <div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#b4bcc6" stroke-width="1.8"/></svg>Building</div>
+ <div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#7f8a97" stroke-width="1.8" stroke-dasharray="2 2"/></svg>Approved or in process</div>
+ <div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#b4bcc6" stroke-width="1.5"/><path d="M4,4L10,10M10,4L4,10" stroke="#eef0f2" stroke-width="1.6"/></svg>Stopped</div>`;
 document.getElementById('netFacts').innerHTML = [
  `<b>Ownership and use are often split.</b> Anthropic runs on Amazon's Project Rainier and since May 2026 has leased all of xAI's Colossus 1 ${cite('epoch','toms_col')}. At Abilene, Oracle operates OpenAI's Stargate site, Crusoe built it, and Crusoe is now building a separate 900 MW campus next door for Microsoft ${cite('epoch','crusoe','reg')}.`,
- `<b>Big companies also rent instead of build.</b> Meta's deal with Nebius is worth up to $27B over five years: $12B of dedicated capacity plus up to $15B more, with deliveries from early 2027 ${cite('nebius','decoder')}.`,
+ `<b>Some chains are three companies long.</b> At Helios in Dickens County, TX, Galaxy Digital owns the site, CoreWeave leases it, and CoreWeave's customers include Meta, Microsoft and OpenAI ${cite('block_helios','cw_meta','eweek_cw','cw_oai')}.`,
  `<b>The company name is often hidden until late.</b> Meta used Jimnist LLC in Minnesota. Google used Groot LLC and Spark Innovations in Arkansas, and Deep Meadow Ventures in Indianapolis ${cite('govtech','kcur')}.`,
  `<b>Developers carry the local fight.</b> QTS and Compass were the applicants on the voided Prince William Digital Gateway ${cite('wtop','vabiz')}. Stream Data Centers developed Marion County's Project Liberty ${cite('spectrum_sc')}.`,
 ].map(s=>`<li>${s}</li>`).join('');
+
+/* ============ NEOCLOUDS ============ */
+(function(){
+  const D = [
+   {buyer:'Meta', neo:'CoreWeave', base:35.2, opt:0, note:'about $35.2B: $14.2B + ~$21B', src:['cw_meta','tnw_cw']},
+   {buyer:'Meta', neo:'Nebius', base:12, opt:15, note:'$12B + up to $15B', src:['nebius','decoder']},
+   {buyer:'OpenAI', neo:'CoreWeave', base:22.4, opt:0, note:'up to ~$22.4B', src:['cw_oai']},
+   {buyer:'Microsoft', neo:'Nebius', base:17.4, opt:2, note:'$17.4B, up to $19.4B', src:['reg_nebius']},
+  ];
+  const el = document.getElementById('chNeo');
+  const W = 520, rowH = 38, m = {t:6, r:150, b:26, l:150}, H = m.t + D.length*rowH + m.b;
+  const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Bar chart of big tech contracts with CoreWeave and Nebius');
+  const x = d3.scaleLinear().domain([0,40]).range([m.l, W-m.r]);
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(4).tickFormat(v=>'$'+v+'B').tickSize(-(H-m.t-m.b)))
+    .call(g=>{ g.select('.domain').remove(); g.selectAll('line').attr('stroke','#26303c'); g.selectAll('text').attr('fill','#7f8a97').attr('font-size',11).attr('font-family','IBM Plex Mono'); });
+  D.forEach((d,i)=>{
+    const y = m.t + i*rowH + 7, h = rowH-14;
+    svg.append('text').attr('x',m.l-10).attr('y',y+h/2+4).attr('text-anchor','end').attr('font-size',13).attr('fill','#eef0f2').text(`${d.buyer} → ${d.neo}`);
+    svg.append('rect').attr('x',x(0)).attr('y',y).attr('width',x(d.base)-x(0)).attr('height',h).attr('rx',3).attr('fill',CO[d.buyer]);
+    if (d.opt) svg.append('rect').attr('x',x(d.base)+2).attr('y',y).attr('width',x(d.base+d.opt)-x(d.base)-2).attr('height',h).attr('rx',3).attr('fill',CO[d.buyer]).attr('fill-opacity',.35);
+    svg.append('text').attr('x',x(d.base+d.opt)+8).attr('y',y+h/2+4).attr('font-size',12).attr('fill','#b4bcc6').text(d.note);
+    svg.append('rect').attr('x',0).attr('y',y-4).attr('width',W).attr('height',h+8).attr('fill','transparent')
+      .on('mouseenter',e=>showTip(`<b>${d.buyer} → ${d.neo}</b><br>${d.note}`,e)).on('mousemove',moveTip).on('mouseleave',hideTip);
+  });
+  el.querySelector('.sub').insertAdjacentHTML('beforeend',' '+cite('cw_meta','tnw_cw','nebius','cw_oai','reg_nebius'));
+  addTable(el, ['Buyer → neocloud','Contract value','Terms','Source'], [
+    ['Meta → CoreWeave','~$35.2B','$14.2B (Sep 2025) + ~$21B through Dec 2032 (Apr 2026)',cite('cw_meta','tnw_cw')],
+    ['Meta → Nebius','up to $27B','$12B dedicated + up to $15B, five years from early 2027',cite('nebius','decoder')],
+    ['OpenAI → CoreWeave','up to ~$22.4B','Three contracts, Mar–Sep 2025',cite('cw_oai')],
+    ['Microsoft → Nebius','$17.4B (up to $19.4B)','Through 2031, Vineland, NJ',cite('reg_nebius')]]);
+  document.getElementById('neoCards').innerHTML = `<ul class="factlist">
+   ${fact('1.7 GW','CoreWeave, live today', `Active power across CoreWeave's data centers at Sep 30, 2026, double its footprint at the start of the year ${cite('cw_q3')}.`)}
+   ${fact('4.6 GW','CoreWeave, contracted', `Power CoreWeave has contracted for. That is more than Northern Virginia's entire end-2025 inventory of about 4,040 MW ${cite('cw_q3','cbre_nova')}.`)}
+   ${fact('$132.5B','Signed, not yet delivered', `CoreWeave's revenue backlog at Sep 30, 2026 ${cite('cw_q3')}.`)}
+   ${fact('Leased','Who owns the buildings', `CoreWeave has 15-year leases on all 800 MW of approved power at Galaxy's Helios campus, a former bitcoin mine, and on 400 MW at Applied Digital's campus in Ellendale, ND ${cite('block_helios','apld_250','apld_150')}.`)}
+   ${fact('Q2 2027','Same power problem', `Part of Nebius's Microsoft capacity in New Jersey slipped to Q2 2027 while its landlord, DataOne, switches from temporary generators to Bloom Energy fuel cells ${cite('blockspace_nb')}.`)}
+  </ul>`;
+})();
+
 </script>
 </body>
 </html>
