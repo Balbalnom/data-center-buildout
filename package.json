@@ -26,7 +26,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwind-merge": "^3.3.0",
-    "three": "0.160.0",
+    "three": "0.187.0",
     "topojson-client": "^3.1.0",
     "us-atlas": "^3.0.1"
   },
