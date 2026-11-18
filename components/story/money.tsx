@@ -1,4 +1,5 @@
 import { CAPEX } from '@/lib/data';
+import { capex, capexTotal2025Label, capexTotal2026Label } from '@/lib/facts';
 import { capexPlan } from '@/lib/viz/bars';
 import { Cite, Tag, joinNodes } from '@/components/cite';
 import { Badge } from '@/components/ui/badge';
@@ -17,7 +18,7 @@ export function Money() {
       <div className="grid grid-cols-1 gap-4 min-[961px]:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)]">
         <Card>
           <ChartFrame id="chCapex"
-            title="Each company plans to spend 1.5 to 2 times more in 2026 than in 2025"
+            title={`Each company plans to spend ${capex.multipleRange[0]} to ${capex.multipleRange[1]} times more in 2026 than in 2025`}
             sub="Capital expenditure, billions of US dollars. Solid bar: 2025. Outlined bar: the 2026 figure or range each company gave; the dashed part is the range.">
             <CapexChart />
             <NumbersTable cols={['Company', '2025', '2026 plan', 'Note']}
@@ -28,15 +29,15 @@ export function Money() {
           </ChartFrame>
         </Card>
         <Card id="totals" className="grid content-start gap-2.5">
-          <CardLabel>Four-company total (Amazon, Google, Meta, Microsoft)</CardLabel>
+          <CardLabel>{['One', 'Two', 'Three', 'Four', 'Five', 'Six'][capex.companies.length - 1]}-company total ({capex.companies.join(', ')})</CardLabel>
           <div className="flex items-baseline justify-between border-b py-2">
-            <span>2025 <Tag k="m" /></span><b className="font-display text-2xl tabular-nums">≈$413B</b>
+            <span>2025 <Tag k="m" /></span><b className="font-display text-2xl tabular-nums">{capexTotal2025Label}</b>
           </div>
           <div className="flex items-baseline justify-between border-b py-2">
-            <span>2026 <Badge variant="projection">guidance</Badge></span><b className="font-display text-2xl tabular-nums">$695–725B</b>
+            <span>2026 <Badge variant="projection">guidance</Badge></span><b className="font-display text-2xl tabular-nums">{capexTotal2026Label}</b>
           </div>
           <p className="m-0 mt-1 text-[13px] text-ink-2">
-            Sums of the company figures in the chart. Microsoft&apos;s 2025 figure is implied from its own statement.
+            Computed from the company figures in the chart. Microsoft&apos;s 2025 figure is implied from its own statement.
           </p>
           <CardLabel className="mt-2.5">Scale check</CardLabel>
           <p className="m-0 text-[13px] text-ink-2">

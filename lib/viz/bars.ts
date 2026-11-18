@@ -1,6 +1,6 @@
 // Bar charts: capex (section 2), PJM and Loudoun (section 4), neocloud contracts (section 5b).
 import * as d3 from 'd3';
-import { CAPEX, PJM, CO } from '@/lib/data';
+import { CAPEX, PJM, CO, LOUDOUN, NEO_DEALS } from '@/lib/data';
 import { showTip, moveTip, hideTip, html, MONO, SANS } from './tip';
 
 export const capexPlan = (g: [number, number]) => (g[0] === g[1] ? `~$${g[0]}` : `$${g[0]}–${g[1]}`) + 'B';
@@ -40,7 +40,7 @@ export function drawCapex(el: HTMLElement) {
 export function drawPjm(el: HTMLElement) {
   const W = 560, H = 268, m = { t: 40, r: 12, b: 44, l: 40 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('role', 'img').attr('aria-label', 'Bar chart of PJM capacity costs by delivery year');
+    .attr('role', 'img').attr('aria-label', 'Bar chart of PJM capacity auction value by delivery year');
   const x = d3.scaleBand().domain(PJM.map((d) => d.yr)).range([m.l, W - m.r]).padding(0.28);
   const y = d3.scaleLinear().domain([0, 18]).range([H - m.b, m.t]);
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
@@ -61,20 +61,15 @@ export function drawPjm(el: HTMLElement) {
     svg.append('text').attr('x', X + bw / 2).attr('y', H - m.b + 30).attr('text-anchor', 'middle').attr('fill', '#7f8a97')
       .style('font-family', MONO).attr('font-size', 10).text(`$${d.p.toFixed(0)}/MW-day`);
     svg.append('rect').attr('x', X - 4).attr('y', m.t).attr('width', bw + 8).attr('height', H - m.b - m.t).attr('fill', 'transparent')
-      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Total cost $${d.c}B${d.dc ? html`<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Auction value $${d.c}B${d.dc ? html`<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
   const lg = svg.append('g').attr('transform', `translate(${m.l + 4},14)`).attr('font-size', 12).attr('fill', '#b4bcc6');
   lg.append('rect').attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#3987e5');
-  lg.append('text').attr('x', 15).text('Total capacity cost');
-  lg.append('rect').attr('x', 140).attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#d95926');
-  lg.append('text').attr('x', 155).text('Share attributed to data centers, 2027/28');
+  lg.append('text').attr('x', 15).text('Auction value (cleared MW × price)');
+  lg.append('rect').attr('x', 220).attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#d95926');
+  lg.append('text').attr('x', 235).text('Data center share, 2027/28');
 }
-
-export const LOUDOUN = [
-  { y: 'FY2026', v: 39, amt: '$1.2B', k: 'm' },
-  { y: 'FY2027', v: 40, amt: '$1.3B', k: 'p' },
-] as const;
 
 export function drawLoudoun(el: HTMLElement) {
   const W = 560, H = 110, l = 70;
@@ -83,21 +78,14 @@ export function drawLoudoun(el: HTMLElement) {
   const x = d3.scaleLinear().domain([0, 100]).range([l, W - 10]);
   LOUDOUN.forEach((r, i) => {
     const Y = 14 + i * 44;
-    svg.append('text').attr('x', l - 10).attr('y', Y + 17).attr('text-anchor', 'end').attr('fill', '#eef0f2').style('font-family', MONO).attr('font-size', 12).text(r.y);
+    svg.append('text').attr('x', l - 10).attr('y', Y + 17).attr('text-anchor', 'end').attr('fill', '#eef0f2').style('font-family', MONO).attr('font-size', 12).text(r.fy);
     svg.append('rect').attr('x', x(0)).attr('y', Y).attr('width', x(100) - x(0)).attr('height', 26).attr('rx', 3).attr('fill', '#232a33');
     svg.append('rect').attr('x', x(0)).attr('y', Y).attr('width', x(r.v) - x(0)).attr('height', 26).attr('rx', 3)
       .attr('fill', '#0ca30c').attr('fill-opacity', r.k === 'p' ? 0.55 : 1);
     svg.append('text').attr('x', x(r.v) + 8).attr('y', Y + 17).attr('fill', '#eef0f2').style('font-family', MONO).attr('font-size', 12)
-      .text(`${r.v}% · ${r.amt}${r.k === 'p' ? ' (projected)' : ''}`);
+      .text(`${r.v}% · ${r.amount}${r.k === 'p' ? ' (projected)' : ''}`);
   });
 }
-
-export const NEO_DEALS = [
-  { buyer: 'Meta', neo: 'CoreWeave', base: 35.2, opt: 0, note: 'about $35.2B: $14.2B + ~$21B' },
-  { buyer: 'Meta', neo: 'Nebius', base: 12, opt: 15, note: '$12B + up to $15B' },
-  { buyer: 'OpenAI', neo: 'CoreWeave', base: 22.4, opt: 0, note: 'up to ~$22.4B' },
-  { buyer: 'Microsoft', neo: 'Nebius', base: 17.4, opt: 2, note: '$17.4B, up to $19.4B' },
-];
 
 export function drawNeo(el: HTMLElement) {
   const D = NEO_DEALS;
@@ -118,9 +106,9 @@ export function drawNeo(el: HTMLElement) {
     svg.append('rect').attr('x', x(0)).attr('y', y).attr('width', x(d.base) - x(0)).attr('height', h).attr('rx', 3).attr('fill', c);
     if (d.opt) svg.append('rect').attr('x', x(d.base) + 2).attr('y', y).attr('width', x(d.base + d.opt) - x(d.base) - 2).attr('height', h)
       .attr('rx', 3).attr('fill', c).attr('fill-opacity', 0.35);
-    svg.append('text').attr('x', x(d.base + d.opt) + 8).attr('y', y + h / 2 + 4).attr('font-size', 12).attr('fill', '#b4bcc6').text(d.note);
+    svg.append('text').attr('x', x(d.base + d.opt) + 8).attr('y', y + h / 2 + 4).attr('font-size', 12).attr('fill', '#b4bcc6').text(d.label);
     svg.append('rect').attr('x', 0).attr('y', y - 4).attr('width', W).attr('height', h + 8).attr('fill', 'transparent')
-      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.buyer} → ${d.neo}</b><br>${d.note}`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.buyer} → ${d.neo}</b><br>${d.label}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
 }

@@ -1,0 +1,94 @@
+{
+ "updated": "2026-11-18",
+ "metric": "contract_value_b",
+ "deals": [
+  {
+   "buyer": "Meta",
+   "neo": "CoreWeave",
+   "base": 35.2,
+   "opt": 0,
+   "label": "about $35.2B: $14.2B + ~$21B",
+   "value": "~$35.2B",
+   "terms": "$14.2B (Sep 2025) + ~$21B through Dec 2032 (Apr 2026)",
+   "src": [
+    "cw_meta",
+    "tnw_cw"
+   ],
+   "evidence": [
+    {
+     "src": "cw_meta",
+     "quote": "to provide AI cloud capacity through December 2032 for approximately $21 billion.",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "tnw_cw",
+     "quote": "The first Meta agreement, worth $14.2 billion and announced in September 2025",
+     "accessed": "2026-11-18"
+    }
+   ]
+  },
+  {
+   "buyer": "Meta",
+   "neo": "Nebius",
+   "base": 12,
+   "opt": 15,
+   "label": "$12B + up to $15B",
+   "value": "up to $27B",
+   "terms": "$12B dedicated + up to $15B, five years from early 2027",
+   "src": [
+    "nebius",
+    "nebius_meta"
+   ],
+   "evidence": [
+    {
+     "src": "nebius_meta",
+     "quote": "The agreement has a contract value of up to approximately $27 billion.",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "nebius",
+     "quote": "Nebius will provide $12 billion of dedicated compute capacity across multiple locations",
+     "accessed": "2026-11-18"
+    }
+   ]
+  },
+  {
+   "buyer": "OpenAI",
+   "neo": "CoreWeave",
+   "base": 22.4,
+   "opt": 0,
+   "label": "up to ~$22.4B",
+   "value": "up to ~$22.4B",
+   "terms": "Three contracts, Mar–Sep 2025",
+   "src": [
+    "cw_oai"
+   ],
+   "evidence": [
+    {
+     "src": "cw_oai",
+     "quote": "The agreement announced today brings the total contract value with OpenAI up to approximately $22.4 billion.",
+     "accessed": "2026-11-18"
+    }
+   ]
+  },
+  {
+   "buyer": "Microsoft",
+   "neo": "Nebius",
+   "base": 17.4,
+   "opt": 2,
+   "label": "$17.4B, up to $19.4B",
+   "value": "$17.4B (up to $19.4B)",
+   "terms": "Through 2031, Vineland, NJ",
+   "src": [
+    "reg_nebius"
+   ],
+   "evidence": [
+    {
+     "src": "reg_nebius",
+     "quote": "the total contract value expected to be about $17.4 billion through 2031",
+     "accessed": "2026-11-18"
+    }
+   ]
+  }
+ ]
+}

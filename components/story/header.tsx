@@ -1,3 +1,5 @@
+import { CAPEX } from '@/lib/data';
+import { capex, capexTotal2026Label, gw, oppo, share, twh } from '@/lib/facts';
 import { Cite, Tag } from '@/components/cite';
 import { Kicker, Lede, Stat } from './primitives';
 
@@ -20,13 +22,19 @@ export function Header() {
           <Tag k="e" /> marks a modeled current value, and <Tag k="p" /> marks a forecast.
         </Lede>
         <div id="stats" className="mb-1 mt-[22px] grid grid-cols-1 gap-3 min-[421px]:grid-cols-2 min-[961px]:grid-cols-4">
-          <Stat big="176 TWh">Used by US data centers in 2023, 4.4% of US electricity <Cite ids={['lbnl_pdf']} /></Stat>
-          <Stat big="47 → 194 GW">Installed capacity, 2025 to 2035 (BNEF base case) <Cite ids={['bnef47']} /></Stat>
-          <Stat big="$695–725B">
-            What Amazon, Google, Meta and Microsoft plan to spend in 2026, sum of company guidance{' '}
-            <Cite ids={['geekwire', 'yahoo_goog', 'reuters_msft', 'yahoo_meta']} />
+          <Stat big={`${twh.last.v} TWh`}>
+            Used by US data centers in {twh.last.y}, {share.measured.v}% of US electricity <Cite ids={[...twh.last.src, ...share.measured.src].filter((v, i, a) => a.indexOf(v) === i)} />
           </Stat>
-          <Stat big="75 projects">Blocked or delayed by local opposition in Q1 2026, about $130B <Cite ids={['dcw_q1']} /></Stat>
+          <Stat big={`${gw.first.v} → ${gw.last.v} GW`}>
+            Installed capacity, {gw.first.y} to {gw.last.y} (BNEF base case) <Cite ids={[...gw.first.src, ...gw.last.src]} />
+          </Stat>
+          <Stat big={capexTotal2026Label}>
+            What {capex.companies.join(', ').replace(/, ([^,]*)$/, ' and $1')} plan to spend in 2026, sum of company guidance{' '}
+            <Cite ids={CAPEX.filter((d) => capex.companies.includes(d.co)).flatMap((d) => d.src)} />
+          </Stat>
+          <Stat big={`${oppo.first.projects}${oppo.first.at_least ? '+' : ''} projects`}>
+            Blocked or delayed by local opposition in {oppo.first.q}, about ${oppo.first.value_b}B <Cite ids={oppo.first.src} />
+          </Stat>
         </div>
         <nav aria-label="Sections" className="mt-[18px] flex flex-wrap gap-2">
           {TOC.map(([id, label]) => (

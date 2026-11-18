@@ -1,0 +1,55 @@
+{
+ "updated": "2026-11-18",
+ "metric": "disrupted_projects",
+ "quarters": [
+  {
+   "q": "Q1 2026",
+   "projects": 75,
+   "value_b": 130,
+   "record": true,
+   "src": [
+    "dcw_q1"
+   ],
+   "at_least": true,
+   "evidence": [
+    {
+     "src": "dcw_q1",
+     "quote": "At least 75 data center projects worth approximately $130 billion were blocked or delayed in a single quarter.",
+     "accessed": "2026-11-18"
+    }
+   ]
+  },
+  {
+   "q": "Q2 2026",
+   "projects": 45,
+   "value_b": 68,
+   "src": [
+    "dcw_q2"
+   ],
+   "evidence": [
+    {
+     "src": "dcw_q2",
+     "quote": "some 45 data center projects worth $68 billion were blocked or delayed by local pushback between April and June this year.",
+     "accessed": "2026-11-18"
+    }
+   ]
+  }
+ ],
+ "groups": {
+  "metric": "opposition_groups",
+  "n": 843,
+  "states": 49,
+  "missing": "Hawaii",
+  "as_of": "Sep 2026",
+  "src": [
+   "dcw_q2"
+  ],
+  "evidence": [
+   {
+    "src": "dcw_q2",
+    "quote": "There are now 843 opposition groups across 49 states, with Hawaii the exception.",
+    "accessed": "2026-11-18"
+   }
+  ]
+ }
+}

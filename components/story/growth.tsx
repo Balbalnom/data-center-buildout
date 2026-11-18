@@ -3,7 +3,8 @@
 import * as React from 'react';
 import { useEffect, useRef, useState } from 'react';
 import { format } from 'd3';
-import { EVENTS, CO, KIND_LABEL } from '@/lib/data';
+import { EVENTS, CO, KIND_LABEL, TWH, TWH_RANGE, SHARE, SHARE_RANGE, GW } from '@/lib/data';
+import { gw, share, twh } from '@/lib/facts';
 import { Cite, Tag } from '@/components/cite';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -14,9 +15,14 @@ import { NumbersTable } from '@/components/viz/numbers-table';
 import { ChartFrame, Kicker } from './primitives';
 
 const MIN = 2011, MAX = 2035;
+const uniq = (a: string[]) => [...new Set(a)];
+
+// BNEF projections shown for projection years on the timeline
+const BNEF_PROJ = SHARE.filter((d) => d.by === 'BNEF' && d.k === 'p');
 
 function EventList({ year }: { year: number }) {
   const now = EVENTS.filter((e) => e.year === year);
+  const proj = BNEF_PROJ.find((d) => d.y >= year) ?? BNEF_PROJ[BNEF_PROJ.length - 1];
   const list = 'mt-1.5 grid list-none gap-1.5 p-0 text-[13px] text-ink-2 [&_b]:text-foreground';
   if (year > 2027)
     return (
@@ -25,8 +31,7 @@ function EventList({ year }: { year: number }) {
         <ul className={list}>
           <li>
             No campuses are plotted after 2027. The charts show the forecasts:{' '}
-            <b>{year <= 2030 ? 'about 12% of US electricity by 2030' : 'about 20% of US electricity by 2035'}</b> (BNEF){' '}
-            <Cite ids={['blaw', 'bgov12']} />. The most capacity ever connected to the grid in one year is 7.1 GW <Cite ids={['toms']} />.
+            <b>about {proj.v}% of US electricity by {proj.y}</b> (BNEF) <Cite ids={proj.src} />. The most capacity ever connected to the grid in one year is 7.1 GW <Cite ids={['toms']} />.
           </li>
         </ul>
       </>
@@ -178,41 +183,34 @@ export function Growth() {
         </div>
 
         <ChartFrame id="chTwh"
-          title="Electricity use tripled from 2014 to 2023, and could double or triple again by 2028"
-          sub={<>Terawatt-hours (TWh) per year used by US data centers. Federal estimate (Berkeley Lab). <Cite ids={['lbnl_pdf', 'lbnl']} /></>}>
+          title={`Electricity use ${twh.grewWord} from ${twh.first.y} to ${twh.last.y}, and could ${twh.againWords.join(' or ')} again by ${twh.range.y}`}
+          sub={<>Terawatt-hours (TWh) per year used by US data centers. Federal estimate (Berkeley Lab). <Cite ids={uniq([...TWH, TWH_RANGE].flatMap((d) => d.src))} /></>}>
           <YearChart kind="twh" year={year} />
           <NumbersTable cols={['Year', 'TWh', 'Type', 'Source']} rows={[
-            ['2014', '58', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl']} />],
-            ['2014–16', '~60', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_pdf']} />],
-            ['2018', '76', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_pdf']} />],
-            ['2023', '176', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_pdf']} />],
-            ['2028', '325–580', <Tag key="t" k="p" />, <Cite key="c" ids={['lbnl_pdf']} />],
+            ...TWH.map((d) => [d.label ?? String(d.y), `${d.approx ? '~' : ''}${d.v}`, <Tag key="t" k={d.k} />, <Cite key="c" ids={d.src} />]),
+            [String(TWH_RANGE.y), `${TWH_RANGE.lo}–${TWH_RANGE.hi}`, <Tag key="t" k={TWH_RANGE.k} />, <Cite key="c" ids={TWH_RANGE.src} />],
           ]} />
         </ChartFrame>
 
         <ChartFrame id="chShare"
-          title="Data centers could use about 1 in 5 kWh of US electricity by 2035"
-          sub={<>Share of all US electricity. Blue: Berkeley Lab (measured through 2023, 2028 range). Amber: BloombergNEF (today and forecasts). <Cite ids={['lbnl_pdf', 'blaw', 'bgov12']} /></>}>
+          title={`Data centers could use about 1 in ${share.oneIn} kWh of US electricity by ${share.last.y}`}
+          sub={<>Share of all US electricity. Blue: Berkeley Lab (measured through {share.measured.y}, {SHARE_RANGE.y} range). Amber: BloombergNEF (today and forecasts). <Cite ids={uniq([...SHARE, SHARE_RANGE].flatMap((d) => d.src))} /></>}>
           <YearChart kind="share" year={year} />
-          <NumbersTable cols={['Year', 'Share', 'Type', 'Source']} rows={[
-            ['2018', '1.9%', <Tag key="t" k="m" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_pdf']} /></React.Fragment>],
-            ['2023', '4.4%', <Tag key="t" k="m" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_pdf']} /></React.Fragment>],
-            ['2026', '5.9%', <Tag key="t" k="e" />, <React.Fragment key="c">BNEF <Cite ids={['blaw']} /></React.Fragment>],
-            ['2028', '6.7–12%', <Tag key="t" k="p" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_pdf']} /></React.Fragment>],
-            ['2030', '~12%', <Tag key="t" k="p" />, <React.Fragment key="c">BNEF <Cite ids={['bgov12']} /></React.Fragment>],
-            ['2035', '~20%', <Tag key="t" k="p" />, <React.Fragment key="c">BNEF <Cite ids={['blaw']} /></React.Fragment>],
-          ]} />
+          <NumbersTable cols={['Year', 'Share', 'Type', 'Source']} rows={
+            [...SHARE, { ...SHARE_RANGE, v: NaN }].sort((p, q) => p.y - q.y).map((d) => [
+              String(d.y),
+              Number.isNaN(d.v) ? `${SHARE_RANGE.lo}–${SHARE_RANGE.hi}%` : `${d.approx ? '~' : ''}${d.v}%`,
+              <Tag key="t" k={d.k} />,
+              <React.Fragment key="c">{d.by === 'LBNL' ? 'Berkeley Lab' : 'BNEF'} <Cite ids={d.src} /></React.Fragment>,
+            ])} />
         </ChartFrame>
 
         <ChartFrame id="chGw"
-          title="Installed capacity is forecast to roughly quadruple by 2035"
-          sub={<>Gigawatts (GW) of US data centers online, BloombergNEF base case, July 2026. <Cite ids={['bnef', 'bnef47']} /> BNEF&apos;s 2035 figure rose 83%, from 106 GW in its Dec 2025 outlook <Cite ids={['bnef', 'toms']} />.</>}>
+          title={`Installed capacity is forecast to roughly ${gw.grewWord} by ${gw.last.y}`}
+          sub={<>Gigawatts (GW) of US data centers online, BloombergNEF base case, July 2026. <Cite ids={uniq(GW.flatMap((d) => d.src))} /> BNEF&apos;s {gw.prior.y} figure rose {gw.revisionPct}%, from {gw.prior.v} GW in its {gw.prior.outlook} outlook <Cite ids={gw.prior.src} />.</>}>
           <YearChart kind="gw" year={year} />
-          <NumbersTable cols={['Year', 'GW', 'Type', 'Source']} rows={[
-            ['2025', '47', <Tag key="t" k="m" />, <Cite key="c" ids={['bnef47']} />],
-            ['2030', '118', <Tag key="t" k="p" />, <Cite key="c" ids={['bnef']} />],
-            ['2035', '194', <Tag key="t" k="p" />, <Cite key="c" ids={['bnef']} />],
-          ]} />
+          <NumbersTable cols={['Year', 'GW', 'Type', 'Source']} rows={
+            GW.map((d) => [String(d.y), String(d.v), <Tag key="t" k={d.k} />, <Cite key="c" ids={d.src} />])} />
         </ChartFrame>
 
         <div className="border-t pt-2.5"><EventList year={year} /></div>

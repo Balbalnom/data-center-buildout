@@ -1,70 +1,136 @@
 {
  "updated": "2026-11-18",
- "hubs": [
-  {
-   "name": "Northern Virginia",
-   "lat": 39.04,
-   "lon": -77.49,
-   "mw": 4039.6,
-   "uc": 2078.2,
-   "ucNote": "H1 2025",
-   "src": [
-    "cbre_nova",
-    "globest"
-   ]
-  },
-  {
-   "name": "Atlanta",
-   "lat": 33.75,
-   "lon": -84.39,
-   "mw": 1459.2,
-   "uc": 2076,
-   "ucNote": "end 2025",
-   "src": [
-    "cbre_nova",
-    "cbre_atl"
-   ]
-  },
-  {
-   "name": "Dallas–Fort Worth",
-   "lat": 32.9,
-   "lon": -97.04,
-   "mw": 1067.3,
-   "src": [
-    "cbre_nova"
-   ]
-  },
-  {
-   "name": "Chicago",
-   "lat": 41.88,
-   "lon": -87.63,
-   "mw": 904.6,
-   "src": [
-    "cbre_nova"
-   ]
-  },
-  {
-   "name": "Phoenix",
-   "lat": 33.45,
-   "lon": -112.07,
-   "mw": 807.3,
-   "src": [
-    "cbre_nova"
-   ]
-  },
-  {
-   "name": "Silicon Valley",
-   "lat": 37.37,
-   "lon": -121.96,
-   "mw": 489.2,
-   "uc": 144,
-   "ucNote": "end 2025",
-   "src": [
-    "cbre_nova",
-    "cbre_sv"
-   ]
-  }
- ],
+ "hubs": {
+  "metric": "market_inventory_mw",
+  "as_of": "2025-12-31",
+  "rows": [
+   {
+    "name": "Northern Virginia",
+    "lat": 39.04,
+    "lon": -77.49,
+    "mw": 4039.6,
+    "uc": 2078.2,
+    "ucNote": "H1 2025",
+    "src": [
+     "cbre_nova",
+     "globest"
+    ],
+    "evidence": [
+     {
+      "src": "cbre_nova",
+      "quote": "Northern Virginia expanded to 4,039.6 MW of total inventory, 37% more than a year prior",
+      "accessed": "2026-11-18"
+     },
+     {
+      "src": "globest",
+      "quote": "The region also had 2,078.2 MW under construction.",
+      "note": "Under-construction figure is from CBRE's H1 2025 report.",
+      "accessed": "2026-11-18"
+     }
+    ]
+   },
+   {
+    "name": "Atlanta",
+    "lat": 33.75,
+    "lon": -84.39,
+    "mw": 1459.2,
+    "uc": 2076,
+    "ucNote": "end 2025",
+    "src": [
+     "cbre_nova",
+     "cbre_atl"
+    ],
+    "evidence": [
+     {
+      "src": "cbre_nova",
+      "locator": "H2 2025 Total Inventory table",
+      "shown": "1,459.2 MW",
+      "accessed": "2026-11-18"
+     },
+     {
+      "src": "cbre_atl",
+      "quote": "Atlanta now has 2,076 MW under construction, one of the largest pipelines in the nation.",
+      "accessed": "2026-11-18"
+     }
+    ]
+   },
+   {
+    "name": "Dallas–Fort Worth",
+    "lat": 32.9,
+    "lon": -97.04,
+    "mw": 1067.3,
+    "src": [
+     "cbre_nova"
+    ],
+    "evidence": [
+     {
+      "src": "cbre_nova",
+      "locator": "H2 2025 Total Inventory table",
+      "shown": "1,067.3 MW",
+      "accessed": "2026-11-18"
+     }
+    ]
+   },
+   {
+    "name": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63,
+    "mw": 904.6,
+    "src": [
+     "cbre_nova"
+    ],
+    "evidence": [
+     {
+      "src": "cbre_nova",
+      "locator": "H2 2025 Total Inventory table",
+      "shown": "904.6 MW",
+      "accessed": "2026-11-18"
+     }
+    ]
+   },
+   {
+    "name": "Phoenix",
+    "lat": 33.45,
+    "lon": -112.07,
+    "mw": 807.3,
+    "src": [
+     "cbre_nova"
+    ],
+    "evidence": [
+     {
+      "src": "cbre_nova",
+      "locator": "H2 2025 Total Inventory table",
+      "shown": "807.3 MW",
+      "accessed": "2026-11-18"
+     }
+    ]
+   },
+   {
+    "name": "Silicon Valley",
+    "lat": 37.37,
+    "lon": -121.96,
+    "mw": 489.2,
+    "uc": 144,
+    "ucNote": "end 2025",
+    "src": [
+     "cbre_nova",
+     "cbre_sv"
+    ],
+    "evidence": [
+     {
+      "src": "cbre_sv",
+      "quote": "Silicon Valley inventory was 489.2 megawatts (MW) in H2 2025, a 4% increase from H2 2024.",
+      "accessed": "2026-11-18"
+     },
+     {
+      "src": "cbre_sv",
+      "quote": "Silicon Valley had 144 MW under construction in H2 2025, 84% of which has been preleased.",
+      "accessed": "2026-11-18"
+     }
+    ]
+   }
+  ]
+ },
  "events": [
   {
    "id": "prineville",
@@ -206,7 +272,7 @@
    "id": "colossus2",
    "name": "xAI Colossus 2",
    "place": "Memphis, TN",
-   "lat": 34.98,
+   "lat": 35.01,
    "lon": -89.98,
    "year": 2026,
    "kind": "built",

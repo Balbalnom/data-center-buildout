@@ -1,0 +1,39 @@
+name: Monthly source check
+
+# Visits every source, confirms recorded quotes are still on their pages, and
+# looks up Internet Archive copies. Results go into one GitHub issue; nothing in
+# the repo is changed.
+on:
+  schedule:
+    - cron: '23 15 2 * *'   # 2nd of each month, 15:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      - name: Check sources
+        run: node scripts/verify-sources.mjs --report report.md
+
+      - name: Open or update the source-check issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create source-check --color FBCA04 --description "Monthly source verification" --force
+          num=$(gh issue list --label source-check --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+            gh issue comment "$num" --body "Updated by the source check on $(date -u +%F)."
+          else
+            gh issue create --title "Monthly source check" --label source-check --body-file report.md
+          fi
