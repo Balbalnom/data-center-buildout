@@ -158,12 +158,6 @@
    "type": "news"
   },
   {
-   "id": "reuters_hyp",
-   "title": "Reuters (via GV Wire), \"Meta Expands Louisiana Data Center to 5 Gigawatts, Investment Crosses $50 Billion,\" Jul 13, 2026",
-   "url": "https://gvwire.com/2026/07/13/meta-expands-louisiana-data-center-to-5-gigawatts-investment-crosses-50-billion/",
-   "type": "news"
-  },
-  {
    "id": "dcd_hyp",
    "title": "DatacenterDynamics, \"Meta expands data center campus in Richland Parish, Louisiana, to 5GW\"",
    "url": "https://www.datacenterdynamics.com/en/news/meta-expands-data-center-campus-in-richland-parish-louisiana-to-5gw-will-invest-50bn/",
@@ -209,7 +203,9 @@
    "id": "reuters_msft",
    "title": "Reuters (via Yahoo Finance), \"Microsoft expects strong cloud business growth, plans record capital spending,\" Apr 29, 2026",
    "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-reports-cloud-growth-line-200749567.html",
-   "type": "news"
+   "type": "news",
+   "relay": true,
+   "original": "Reuters"
   },
   {
    "id": "silicon_msft",
@@ -221,12 +217,6 @@
    "id": "nebius",
    "title": "The Next Web, \"Meta commits up to $27 billion to Nebius,\" Mar 2026",
    "url": "https://thenextweb.com/news/meta-nebius-27-billion-ai-infrastructure-deal",
-   "type": "news"
-  },
-  {
-   "id": "decoder",
-   "title": "The Decoder, \"Meta signs $27 billion cloud deal with Nebius\" (citing CNBC)",
-   "url": "https://the-decoder.com/meta-signs-27-billion-cloud-deal-with-nebius-in-one-of-the-largest-ai-infrastructure-bets-yet/",
    "type": "news"
   },
   {
@@ -281,7 +271,9 @@
    "id": "govtech",
    "title": "GovTech, \"Minnesota Data Center Approvals Happening With Secrecy\" (Meta via Jimnist LLC)",
    "url": "https://www.govtech.com/policy/minnesota-data-center-approvals-happening-with-secrecy",
-   "type": "news"
+   "type": "news",
+   "relay": true,
+   "original": "the original local report"
   },
   {
    "id": "kcur",
@@ -581,13 +573,17 @@
    "id": "centersq",
    "title": "The Center Square (via Columbia Gorge News), Loudoun officials: ~$26 in tax revenue per $1 of services",
    "url": "https://www.columbiagorgenews.com/news/national/data-centers-can-benefit-taxpayers-group-says/article_6ec0a810-3012-5ef5-9eae-e105d77a6f98.html",
-   "type": "news"
+   "type": "news",
+   "relay": true,
+   "original": "The Center Square"
   },
   {
    "id": "conv_water",
    "title": "The Conversation (via Civil Beat), \"Data Centers Consume Massive Amounts Of Water\" (LBNL: 17B gallons direct, 211B indirect)",
    "url": "https://www.civilbeat.org/2025/08/data-centers-consume-massive-amounts-of-water-companies-rarely-say-exactly-how-much/",
-   "type": "news"
+   "type": "news",
+   "relay": true,
+   "original": "The Conversation"
   },
   {
    "id": "ieee_water",
@@ -686,12 +682,6 @@
    "type": "official"
   },
   {
-   "id": "eweek_cw",
-   "title": "eWeek, \"Meta Pumps Another $21B Into AI Cloud Powerhouse CoreWeave\" (Microsoft was 62% of 2024 sales, per CNBC), Apr 2026",
-   "url": "https://www.eweek.com/news/meta-coreweave-21b-ai-cloud-deal/",
-   "type": "trade"
-  },
-  {
    "id": "reg_nebius",
    "title": "The Register, \"Microsoft inks AI infra deal with Yandex cofounder's biz for nearly $20B,\" Sep 9, 2025",
    "url": "https://www.theregister.com/2025/09/09/microsoft_inks_near_20b_deal/",
@@ -728,18 +718,6 @@
    "type": "trade"
   },
   {
-   "id": "nv_meta",
-   "title": "Pure AI, \"NVIDIA expands multiyear AI infrastructure deal with Meta, including millions of Blackwell and Rubin chips,\" Feb 18, 2026",
-   "url": "https://pureai.com/Articles/2026/02/18/NVIDIA-expands-multiyear-AI-infrastructure-deal-with-Meta.aspx",
-   "type": "trade"
-  },
-  {
-   "id": "nv_oai_bs",
-   "title": "Business Standard (citing the Financial Times), \"Nvidia close to $30bn OpenAI investment after shelving $100bn deal,\" Feb 20, 2026",
-   "url": "https://www.business-standard.com/technology/tech-news/nvidia-30bn-openai-investment-after-shelving-100bn-deal-126022000503_1.html",
-   "type": "news"
-  },
-  {
    "id": "nv_oai_round",
    "title": "Yahoo Finance, \"Nvidia CEO Jensen Huang: $100B OpenAI Deal 'Probably Not in the Cards'\" ($110B round: Amazon $50B, Nvidia $30B)",
    "url": "https://finance.yahoo.com/news/nvidia-ceo-jensen-huang-100b-123431494.html",
@@ -758,45 +736,89 @@
    "type": "news"
   },
   {
-   "id": "aim_nvcw",
-   "title": "Analytics India Magazine, \"NVIDIA Invests $2 Billion in CoreWeave\" (prior $6.3B capacity order), Jan 2026",
-   "url": "https://analyticsindiamag.com/ai-news/nvidia-invests-2-billion-in-coreweave-expands-ai-infrastructure-partnership",
-   "type": "trade"
-  },
-  {
    "id": "reg_oracle",
    "title": "The Register, \"Oracle's $40B Nvidia hardware haul may be too hot for OpenAI's Abilene, Texas DC to handle\" (citing the FT), May 27, 2025",
    "url": "https://www.theregister.com/2025/05/27/oracle_openai_40b/",
+   "type": "news",
+   "relay": true,
+   "original": "the Financial Times"
+  },
+  {
+   "id": "nv_meta_pr",
+   "title": "NVIDIA, \"Meta Builds AI Infrastructure With NVIDIA\" (multiyear, multigenerational partnership), Feb 17, 2026",
+   "url": "https://nvidianews.nvidia.com/news/meta-builds-ai-infrastructure-with-nvidia",
+   "type": "official"
+  },
+  {
+   "id": "oai_avgo",
+   "title": "OpenAI, \"OpenAI and Broadcom announce strategic collaboration\" (10 GW of custom accelerators, 2H 2026 through 2029), Oct 13, 2025",
+   "url": "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/",
+   "type": "official"
+  },
+  {
+   "id": "amd_oai",
+   "title": "AMD, \"AMD and OpenAI Announce Strategic Partnership to Deploy 6 Gigawatts of AMD GPUs\" (warrant for up to 160M shares), Oct 6, 2025",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1260/amd-and-openai-announce-strategic-partnership-to-deploy-6-gigawatts-of-amd-gpus",
+   "type": "official"
+  },
+  {
+   "id": "amd_meta",
+   "title": "AMD, \"AMD and Meta Announce Expanded Strategic Partnership to Deploy 6 Gigawatts of AMD GPUs,\" Feb 24, 2026",
+   "url": "https://ir.amd.com/news-events/press-releases/detail/1279/",
+   "type": "official"
+  },
+  {
+   "id": "nv_cw_pr",
+   "title": "NVIDIA, \"NVIDIA and CoreWeave Strengthen Collaboration to Accelerate Buildout of AI Factories\" ($2B stock purchase at $87.20), Jan 26, 2026",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-and-coreweave-strengthen-collaboration-to-accelerate-buildout-of-ai-factories",
+   "type": "official"
+  },
+  {
+   "id": "nebius_meta",
+   "title": "Nebius, \"Nebius signs new AI infrastructure agreement with Meta\" ($12B dedicated + up to $15B), Mar 16, 2026",
+   "url": "https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta",
+   "type": "official"
+  },
+  {
+   "id": "anth_avgo",
+   "title": "Anthropic, \"Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute,\" Apr 7, 2026",
+   "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+   "type": "official"
+  },
+  {
+   "id": "heise_avgo",
+   "title": "heise online, \"Anthropic wants over 3.5 gigawatts of computing capacity with Google's TPUs\" (citing Broadcom's SEC filing), Apr 2026",
+   "url": "https://heise.de/-11247457",
    "type": "news"
   },
   {
-   "id": "toms_avgo",
-   "title": "Tom's Hardware, \"OpenAI and Broadcom to co-develop 10GW of custom AI chips,\" Oct 13, 2025",
-   "url": "https://www.tomshardware.com/openai-broadcom-to-co-develop-10gw-of-custom-ai-chips",
-   "type": "trade"
+   "id": "avgo_call",
+   "title": "Broadcom Q4 fiscal 2025 earnings call, Dec 11, 2025 (transcript via The Motley Fool): CEO Hock Tan on the $10B and $11B Anthropic orders",
+   "url": "https://www.fool.com/earnings/call-transcripts/2025/12/12/broadcom-avgo-q4-2025-earnings-call-transcript/",
+   "type": "official"
   },
   {
-   "id": "decoder_avgo",
-   "title": "The Decoder (citing CNBC), \"Anthropic places $21 billion order for Google chips via Broadcom,\" Dec 2025",
-   "url": "https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom/",
+   "id": "reg_cw_s1",
+   "title": "The Register, \"CoreWeave rides AI wave with IPO filing – but its fate hinges on Microsoft\" (S-1: Microsoft 62% of 2024 revenue), Mar 4, 2025",
+   "url": "https://www.theregister.com/2025/03/04/coreweave_ipo/",
    "type": "news"
   },
   {
-   "id": "qz_avgo",
-   "title": "Quartz via Yahoo Finance, \"Anthropic announces deal with Google, Broadcom\" (~3.5 GW from 2027; supply agreement through 2031)",
-   "url": "https://finance.yahoo.com/sectors/technology/articles/anthropic-google-broadcom-tpu-deal-113234906.html",
+   "id": "tc_oai_round",
+   "title": "TechCrunch, \"OpenAI raises $110B in one of the largest private funding rounds in history\" (Amazon $50B, Nvidia and SoftBank $30B each), Feb 27, 2026",
+   "url": "https://techcrunch.com/2026/02/27/openai-raises-110b-in-one-of-the-largest-private-funding-rounds-in-history/",
    "type": "news"
   },
   {
-   "id": "toms_amd",
-   "title": "Tom's Hardware, \"OpenAI signs AMD deal for 6GW of AI GPUs\" (warrant for up to 160M shares), Oct 2025",
-   "url": "https://www.tomshardware.com/pc-components/gpus/openai-signs-6gw-amd-gpu-deal",
-   "type": "trade"
+   "id": "engadget_oai",
+   "title": "Engadget, \"OpenAI secures another $122 billion in funding\" (round closed at $122B, Mar 31, 2026)",
+   "url": "https://www.engadget.com/ai/openai-secures-another-110-billion-in-funding-from-amazon-nvidia-and-softbank-171006356.html",
+   "type": "news"
   },
   {
-   "id": "reg_amd",
-   "title": "The Register, \"AMD copy-pastes 6 GW chips-for-stock deal in new Meta agreement,\" Feb 24, 2026",
-   "url": "https://www.theregister.com/2026/02/24/amd_copypastes_openai_6gw_chipsforstock/",
+   "id": "qz_hyp",
+   "title": "Quartz, \"Meta expands Hyperion in Richland Parish to 5 gigawatts\" (more than $50B; 2 GW by 2030), Jul 13, 2026",
+   "url": "https://qz.com/meta-louisiana-hyperion-data-center-expansion-5-gigawatts-071326",
    "type": "news"
   }
  ]
