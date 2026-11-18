@@ -37,11 +37,8 @@ jobs:
           npm i --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
 
-      - name: Render check (gate, no errors, every chart drawn, citations present)
+      - name: Render check (no errors, every chart drawn, citations present)
         run: node scripts/smoke.mjs
-        env:
-          SITE_USER: ci
-          SITE_PASSWORD: ci-only-not-a-secret
 
       - name: Upload screenshots
         if: always()

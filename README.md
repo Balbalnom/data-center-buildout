@@ -34,7 +34,6 @@ An interactive visual story about US data centers: how fast they are growing, ho
 - **Citations:** `<Cite ids={['source_id']} />` renders a numbered link into the source list. `scripts/validate.mjs` fails the build if any id is unknown or a citation has no ids.
 - **Runtime:** Node 26 (Active LTS), pinned in `.nvmrc` and `engines`, so Vercel and CI build on the same version. Dependencies are locked in `package-lock.json` and installed with `npm ci`; the Lockfile workflow refreshes it when `package.json` changes, and Dependabot proposes weekly updates as PRs.
 - **Safe text:** chart tooltips are built with an `html` template tag (`lib/viz/tip.ts`) that escapes every data value, and the validator rejects `<` or `>` anywhere in `data/*.json`, so imported text can't inject markup.
-- **Password:** `proxy.ts` puts the whole site behind a shared password (HTTP Basic auth). Set `SITE_USER` and `SITE_PASSWORD` in Vercel's environment variables. Production fails closed with a 503 if they are missing; preview deployments rely on Vercel Authentication when they are unset.
 
 ```
 app/            layout, page, globals.css (theme)
@@ -44,7 +43,6 @@ components/viz  client wrappers for the D3 charts and the 3D map
 lib/            typed data access, stage and policy tables, viz modules
 data/           the JSON data
 scripts/        validate.mjs (data and citations), smoke.mjs (render check)
-proxy.ts        password gate
 ```
 
 ## Local development
@@ -52,14 +50,14 @@ proxy.ts        password gate
 ```bash
 nvm use            # Node 26
 npm ci
-npm run dev          # http://localhost:3000, no password in dev
+npm run dev          # http://localhost:3000
 npm run validate     # data and citation checks
-npm run build && SITE_USER=u SITE_PASSWORD=p npm run smoke   # render check (needs Playwright)
+npm run build && npm run smoke   # render check (needs Playwright)
 ```
 
 ## Deployment and checks
 
-Pull requests get a Vercel preview deployment and a GitHub Actions run that validates the data, builds the site (including the TypeScript check), and opens it in headless Chromium to confirm the password gate works, every chart draws, and every case-study row, policy change and chain fact carries a citation. Screenshots are uploaded as a build artifact. Merging to `main` deploys to production.
+Pull requests get a Vercel preview deployment and a GitHub Actions run that validates the data, builds the site (including the TypeScript check), and opens it in headless Chromium to confirm every chart draws, and every case-study row, policy change and chain fact carries a citation. Screenshots are uploaded as a build artifact. Merging to `main` deploys to production.
 
 ## License
 

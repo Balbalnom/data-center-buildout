@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   title: "America's Data Center Buildout",
   description:
     'How fast US data centers have grown, how a county decides whether one gets built, and which companies stand behind each site. Every figure is cited.',
-  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: '#0e1116', colorScheme: 'dark' };

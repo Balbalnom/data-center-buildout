@@ -11,8 +11,6 @@ import { chromium } from 'playwright';
 const OUT = path.join(process.cwd(), 'screenshots');
 const PORT = process.env.PORT || '3100';
 const BASE = process.env.BASE_URL || `http://127.0.0.1:${PORT}`;
-// The site is behind a shared password; CI passes throwaway values.
-const USER = process.env.SITE_USER, PASS = process.env.SITE_PASSWORD;
 
 let server = null;
 if (!process.env.BASE_URL) {
@@ -24,16 +22,8 @@ if (!process.env.BASE_URL) {
 
 const problems = [];
 
-// The gate: no credentials → 401 (or 503 if no password is configured).
-if (USER && PASS) {
-  const r = await fetch(BASE);
-  if (r.status !== 401) problems.push(`expected 401 without a password, got ${r.status}`);
-  const bad = await fetch(BASE, { headers: { Authorization: 'Basic ' + Buffer.from(`${USER}:wrong`).toString('base64') } });
-  if (bad.status !== 401) problems.push(`expected 401 with a wrong password, got ${bad.status}`);
-}
-
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...(USER && PASS ? { httpCredentials: { username: USER, password: PASS } } : {}) });
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await ctx.newPage();
 page.on('pageerror', e => problems.push(`page error: ${e.message}`));
 page.on('console', m => { if (m.type() === 'error') problems.push(`console error: ${m.text()}`); });
