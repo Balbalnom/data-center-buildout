@@ -1192,8 +1192,8 @@ const NCOL = [
 const NEO_C = '#3fb6c6';
 const NODES = [
  ...['Meta','Microsoft','OpenAI','Oracle','Amazon','Anthropic','xAI','Google'].map(c=>({id:c, label:c, col:'buyer', kind:'company'})),
- {id:'coreweave', label:'CoreWeave', col:'neo', kind:'neo', note:'Neocloud. Over 1.7 GW active and over 4.6 GW contracted at Sep 30, 2026.', src:['cw_q3']},
- {id:'nebius', label:'Nebius', col:'neo', kind:'neo', note:'Neocloud, based in Amsterdam. Largest disclosed customers: Microsoft and Meta.', src:['reg_nebius','nebius']},
+ {id:'coreweave', label:'CoreWeave', col:'neo', kind:'neo', note:'Neocloud. Over 1.7 GW active and over 4.6 GW contracted at Sep 30, 2026. Which customer runs at which leased site is not disclosed.', src:['cw_q3']},
+ {id:'nebius', label:'Nebius', col:'neo', kind:'neo', note:'Neocloud, based in Amsterdam. Largest disclosed customers: Microsoft and Meta. Its Vineland, NJ capacity is for Microsoft.', src:['reg_nebius','nebius']},
  {id:'jimnist', label:'Jimnist LLC', col:'mid', kind:'llc', note:'Meta\'s front company in Rosemount, MN.', src:['govtech']},
  {id:'galaxy', label:'Galaxy Digital', col:'mid', kind:'dev', note:'Landlord. Former bitcoin miner that converted its Helios campus to AI hosting.', src:['block_helios']},
  {id:'apld', label:'Applied Digital', col:'mid', kind:'dev', note:'Landlord. Former crypto-mining host, now building AI data centers.', src:['apld_250']},
@@ -1244,7 +1244,7 @@ const LINKS = [
  ['galaxy','helios','owns','Former bitcoin mine bought from Argo Blockchain in 2022. Phase I, 133 MW of IT load, was delivered to CoreWeave in Jul 2026', ['block_helios','dcd_helios']],
  ['coreweave','apld','rent','About 15-year leases for 400 MW of IT load across three buildings', ['apld_250','apld_150']],
  ['apld','ellendale','owns','Applied Digital\'s Polaris Forge 1 campus', ['apld_250','apld_150']],
- ['nebius','dataone','rent','Nebius delivers its Microsoft capacity from DataOne\'s New Jersey site', ['blockspace_nb']],
+ ['nebius','dataone','rent','Nebius delivers its Microsoft capacity from DataOne\'s New Jersey site', ['blockspace_nb'], ['Microsoft']],
  ['dataone','vineland','owns','Remaining tranches moved to Q2 2027 while DataOne switches from temporary generators to Bloom Energy fuel cells', ['blockspace_nb']],
  ['Microsoft','fwwi','owns','$3.3B first data center plus a $4B second one', ['dcd_fw']],
  ['Microsoft','fwatl','owns','636 MW by Epoch AI\'s estimate', ['epoch']],
@@ -1285,7 +1285,7 @@ const SITE_ST = {built:'ONLINE', planned:'BUILDING', approved:'IN PROCESS', bloc
   let y = TOP;
   NODES.filter(n=>n.col==='site').forEach((n,i)=>{ if (n.gap && i) y += GAP; byId[n.id].y = y; y += ROW; });
   const H = y + 4;
-  const links = LINKS.map(([s,t,type,txt,src])=>({s:byId[s], t:byId[t], type, txt, src}));
+  const links = LINKS.map(([s,t,type,txt,src,forB])=>({s:byId[s], t:byId[t], type, txt, src, forB}));
   const outs = id => links.filter(l=>l.s.id===id).map(l=>l.t);
   const ins = id => links.filter(l=>l.t.id===id).map(l=>l.s);
   const mean = a => a.reduce((p,c)=>p+c,0)/a.length;
@@ -1348,14 +1348,26 @@ const SITE_ST = {built:'ONLINE', planned:'BUILDING', approved:'IN PROCESS', bloc
     }
   });
   node.on('mouseenter',(e,d)=>{
-    const ids = new Set([...down(d.id), ...up(d.id)]);
+    const ids = new Set([...down(d.id, new Set(), d.kind==='company'?d.id:null), ...up(d.id)]);
     highlight(ids, new Set(links.filter(l=>ids.has(l.s.id)&&ids.has(l.t.id))));
     const st = d.col==='site' ? KIND_LABEL[d.status] : (d.kind==='neo'?'Neocloud':d.kind==='llc'?'LLC or NDA layer':d.kind==='dev'?'Developer or landlord':'Company');
     showTip(`<b>${d.label}</b><br>${st}${d.note?'<br>'+d.note:''}`, e);
   }).on('mousemove',moveTip).on('mouseleave',()=>{ hideTip(); applyFilter(); });
 
-  function down(id, seen=new Set()){ seen.add(id); outs(id).forEach(t=>{ if(!seen.has(t.id)) down(t.id, seen); }); return seen; }
-  function up(id, seen=new Set()){ seen.add(id); ins(id).forEach(s=>{ if(!seen.has(s.id)) up(s.id, seen); }); return seen; }
+  // Chains pass through a neocloud only where a source ties a buyer to a site (forB)
+  function down(id, seen=new Set(), buyer=null){
+    seen.add(id); const n = byId[id];
+    links.filter(l=>l.s.id===id).forEach(l=>{
+      if (n.kind==='neo' && buyer && !(l.forB||[]).includes(buyer)) return;
+      if (!seen.has(l.t.id)) down(l.t.id, seen, buyer);
+    }); return seen; }
+  function up(id, seen=new Set(), via=null){
+    seen.add(id); const n = byId[id];
+    links.filter(l=>l.t.id===id).forEach(l=>{
+      if (n.kind==='neo' && via && !via.includes(l.s.id)) return;
+      const nv = l.s.kind==='neo' ? (l.forB||[]) : via;
+      if (!seen.has(l.s.id)) up(l.s.id, seen, nv);
+    }); return seen; }
   function highlight(ids, ls){
     node.attr('opacity',n=>ids.has(n.id)?1:.16);
     link.attr('stroke-opacity',l=>ls.has(l)?1:.05).attr('stroke-width',l=>ls.has(l)?2.6:1.8);
@@ -1365,7 +1377,7 @@ const SITE_ST = {built:'ONLINE', planned:'BUILDING', approved:'IN PROCESS', bloc
     if (active==='all'){ node.attr('opacity',1); link.attr('stroke-opacity',.55).attr('stroke-width',1.8); return; }
     let ids;
     if (active==='neo'){ ids = new Set(); ['coreweave','nebius'].forEach(id=>{ down(id,ids); up(id,ids); }); }
-    else ids = down(active);
+    else ids = down(active, new Set(), active);
     highlight(ids, new Set(links.filter(l=>ids.has(l.s.id)&&ids.has(l.t.id))));
   }
   const chips = [['all','All companies',null], ...buyers.map(b=>[b.id,b.label,CO[b.id]]).sort((a,b)=>NODES.findIndex(n=>n.id===a[0])-NODES.findIndex(n=>n.id===b[0])), ['neo','Neoclouds',NEO_C]];
@@ -1387,7 +1399,7 @@ document.getElementById('netLegend').innerHTML = `
  <div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#b4bcc6" stroke-width="1.5"/><path d="M4,4L10,10M10,4L4,10" stroke="#eef0f2" stroke-width="1.6"/></svg>Stopped</div>`;
 document.getElementById('netFacts').innerHTML = [
  `<b>Ownership and use are often split.</b> Anthropic runs on Amazon's Project Rainier and since May 2026 has leased all of xAI's Colossus 1 ${cite('epoch','toms_col')}. At Abilene, Oracle operates OpenAI's Stargate site, Crusoe built it, and Crusoe is now building a separate 900 MW campus next door for Microsoft ${cite('epoch','crusoe','reg')}.`,
- `<b>Some chains are three companies long.</b> At Helios in Dickens County, TX, Galaxy Digital owns the site, CoreWeave leases it, and CoreWeave's customers include Meta, Microsoft and OpenAI ${cite('block_helios','cw_meta','eweek_cw','cw_oai')}.`,
+ `<b>Some chains are three companies long.</b> At Helios in Dickens County, TX, Galaxy Digital owns the site and CoreWeave leases it. CoreWeave's customers include Meta, Microsoft and OpenAI, but which customer's work runs at Helios has not been disclosed, so the chart stops those chains at the neocloud ${cite('block_helios','cw_meta','eweek_cw','cw_oai')}.`,
  `<b>The company name is often hidden until late.</b> Meta used Jimnist LLC in Minnesota. Google used Groot LLC and Spark Innovations in Arkansas, and Deep Meadow Ventures in Indianapolis ${cite('govtech','kcur')}.`,
  `<b>Developers carry the local fight.</b> QTS and Compass were the applicants on the voided Prince William Digital Gateway ${cite('wtop','vabiz')}. Stream Data Centers developed Marion County's Project Liberty ${cite('spectrum_sc')}.`,
 ].map(s=>`<li>${s}</li>`).join('');
