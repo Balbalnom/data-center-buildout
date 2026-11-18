@@ -336,143 +336,16 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 
+/* ============ DATA (loaded from data/*.json; see docs/data.md) ============ */
+const DATA_FILES = ['sources','map','growth','capex','case','pjm','chains'];
+const D = Object.fromEntries(await Promise.all(DATA_FILES.map(async f => {
+  const r = await fetch(`data/${f}.json`, {cache:'no-cache'});
+  if (!r.ok) throw new Error(`Could not load data/${f}.json (${r.status})`);
+  return [f, await r.json()];
+})));
+
 /* ============ SOURCES ============ */
-const SRC = [
- // [key, title, url, type]  type: official | research | industry | news | trade | legal
- ['lbnl_pdf','Lawrence Berkeley National Laboratory, "2024 United States Data Center Energy Usage Report" (LBNL-2001637), Dec 2024','https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf','official'],
- ['lbnl','Berkeley Lab news release on the 2024 report (58 TWh in 2014), Jan 15, 2025','https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/','official'],
- ['bnef','BloombergNEF, "Six Things to Know About BNEF\'s New US Data Center Capacity Outlook," Jul 21, 2026','https://about.bnef.com/insights/data-centers/six-things-to-know-about-bnefs-new-us-data-center-capacity-outlook/','research'],
- ['bnef47','BloombergNEF, "US Clean Power Rises With Data Centers" (47 GW in 2025 to 194 GW in 2035)','https://about.bnef.com/?p=27751','research'],
- ['blaw','Bloomberg Law, "Data Centers on Track to Suck Up a Fifth of US Power Use by 2035," Jul 21, 2026','https://news.bloomberglaw.com/tech-and-telecom-law/data-centers-on-track-to-suck-up-a-fifth-of-us-power-use-by-2035','news'],
- ['bgov12','Bloomberg Government, same BNEF report ("estimated 12% in 2030")','https://news.bgov.com/legal-exchange-insights-and-commentary/data-centers-on-track-to-suck-up-a-fifth-of-us-power-use-by-2035','news'],
- ['toms','Tom\'s Hardware, "BNEF nearly doubles its US data center power forecast to 194GW" (106 GW prior forecast; 7.1 GW record year)','https://www.tomshardware.com/tech-industry/data-centers/bnef-nearly-doubles-its-us-data-center-power-forecast-to-194gw','news'],
- ['cbre_nova','CBRE, "Northern Virginia Extends Lead as Largest U.S. Data Center Market in 2025," Mar 18, 2026 (H2 2025 inventory table)','https://www.cbre.com/press-releases/northern-virginia-extends-lead-as-largest-u-s-data-center-market-in-2025','industry'],
- ['cbre_atl','CBRE, "Atlanta Emerges as One of North America\'s Fastest Growing Data Center Hubs," Mar 4, 2026','https://www.cbre.com/press-releases/atlanta-emerges-as-one-of-north-americas-fastest-growing-data-center-hubs','industry'],
- ['cbre_sv','CBRE, "Silicon Valley Data Centers Expands Modestly," Feb 26, 2026','https://www.cbre.com/press-releases/silicon-valley-data-centers-expands-modestly-as-power-rich-states-capture-mega-campus-growth','industry'],
- ['globest','GlobeSt, CBRE H1 2025 figures (N. Virginia 2,078.2 MW under construction)','https://www.globest.com/amp/2025/09/17/us-data-center-capacity-reaches-record-levels-but-more-still-needed/','trade'],
- ['epoch','Epoch AI, AI Data Centers database (power, owner, user)','https://epoch.ai/data/ai-data-centers?tab=power','research'],
- ['epochdb','Epoch AI, Data Centers table (Colossus 2: 946 MW IT power)','https://epoch.ai/data/data-centers?view=table','research'],
- ['epochblog','Epoch AI, "Introducing the Frontier Data Centers Hub" (1 GW ≈ a million US homes)','https://epoch.ai/latest/introducing-the-frontier-data-centers-hub','research'],
- ['dck_fb','Data Center Knowledge, "The Facebook Data Center FAQ"','https://www.datacenterknowledge.com/hyperscalers/the-facebook-data-center-faq','trade'],
- ['dck_ipo','Data Center Knowledge, "Why Facebook\'s IPO is Good for the Data Center Industry" (2012)','https://www.datacenterknowledge.com/hyperscalers/why-facebook-s-ipo-is-good-for-the-data-center-industry','trade'],
- ['fortune_col','Fortune, xAI brings Colossus online in Memphis, Sep 3, 2024','https://fortune.com/2024/09/03/elon-musk-xai-nvidia-colossus/','news'],
- ['toms_col','Tom\'s Hardware, Anthropic leases all of Colossus 1 (220,000+ GPUs, 300 MW), May 2026','https://www.tomshardware.com/tech-industry/artificial-intelligence/musks-colossus-1-ai-supercomputers-inefficient-mixed-architecture-design-couldnt-be-used-to-train-grok-so-anthropics-using-it-for-inference-instead-musk-readies-unified-blackwell-only-colossus-2-for-frontier-training-and-potential-ipo','news'],
- ['gulf_col','Gulf News, "Musk\'s SpaceX strikes data centre deal with Anthropic"','https://gulfnews.com/technology/musks-spacex-strikes-data-centre-deal-with-anthropic-1.500531810','news'],
- ['neowin','Neowin, "These are the biggest AI data centers owned by Big Tech"','https://www.neowin.net/amp/these-are-the-biggest-ai-data-centers-owned-by-big-tech/','news'],
- ['crusoe','Crusoe, "Crusoe Announces New 900 MW AI Factory Campus in Abilene, Texas to Support Microsoft AI Infrastructure," Mar 27, 2026','https://crusoe.ai/resources/newsroom/crusoe-announces-new-900-mw-ai-factory-campus-in-abilene-texas-to-support-microsoft-ai-infrastructure','official'],
- ['reg','The Register, "Microsoft takes up residence next to OpenAI, Oracle at Crusoe\'s 900 MW Texas datacenter expansion," Mar 27, 2026','https://www.theregister.com/2026/03/27/microsoft_ai_crusoe/','news'],
- ['dcmag_rainier','Data Centre Magazine, "AWS: How 500,000 Trainium2 Chips Power Project Rainier"','https://www.datacentremagazine.com/news/aws-how-500-000-trainium2-chips-power-project-rainier','trade'],
- ['telco_rainier','TelcoNews, "AWS\'s $11bn Indiana data centre powers Anthropic\'s AI growth," Nov 2, 2025','https://telconews.com/story/aws-s-11bn-indiana-data-centre-powers-anthropic-s-ai-growth','trade'],
- ['dcd_fw','DatacenterDynamics, "Microsoft increases Wisconsin data center investment to $7.3bn"','https://www.datacenterdynamics.com/en/news/microsoft-increases-wisconsin-data-center-investment-to-73bn-says-fairwater-site-will-be-worlds-most-powerful-data-center/','trade'],
- ['biztimes','BizTimes Milwaukee, "Microsoft to invest an additional $4 billion in Mount Pleasant"','https://biztimes.com/microsoft-to-invest-an-additional-4-billion-in-mount-pleasant/','news'],
- ['reuters_hyp','Reuters (via GV Wire), "Meta Expands Louisiana Data Center to 5 Gigawatts, Investment Crosses $50 Billion," Jul 13, 2026','https://gvwire.com/2026/07/13/meta-expands-louisiana-data-center-to-5-gigawatts-investment-crosses-50-billion/','news'],
- ['dcd_hyp','DatacenterDynamics, "Meta expands data center campus in Richland Parish, Louisiana, to 5GW"','https://www.datacenterdynamics.com/en/news/meta-expands-data-center-campus-in-richland-parish-louisiana-to-5gw-will-invest-50bn/','trade'],
- ['meta_q4','Meta, "Meta Reports Fourth Quarter and Full Year 2025 Results," Jan 28, 2026','https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Fourth-Quarter-and-Full-Year-2025-Results/','official'],
- ['yahoo_meta','Yahoo Finance, "Meta just bumped 2026 capex" (raised to $125–145B), Apr 29, 2026','https://finance.yahoo.com/markets/stocks/articles/meta-just-bumped-2026-capex-232250811.html','news'],
- ['geekwire','GeekWire, "Amazon stock sinks ... as Jassy signals $200B in capital spending," Feb 2026','https://www.geekwire.com/2026/amazon-stock-sinks-10-after-q4-profit-miss-as-jassy-signals-200b-in-capital-spending/','news'],
- ['freightwaves','FreightWaves, "Amazon posts Q4 gains" (about $131B capex in 2025, ~$200B planned for 2026)','https://www.freightwaves.com/news/amazon-posts-q4-gains-from-fulfillment-orders-and-faster-last-mile-delivery','news'],
- ['futuriom','Futuriom, "Can Google Keep Its Balance with Gigantic Capex?" (Alphabet: $91B in 2025), Feb 2026','https://www.futuriom.com/articles/news/can-google-keep-its-balance-with-gigantic-capex/2026/02','trade'],
- ['yahoo_goog','Yahoo Finance, "Alphabet Q1 earnings call highlights" (2026 capex raised to $180–190B), Apr 2026','https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html','news'],
- ['reuters_msft','Reuters (via Yahoo Finance), "Microsoft expects strong cloud business growth, plans record capital spending," Apr 29, 2026','https://finance.yahoo.com/markets/stocks/articles/microsoft-reports-cloud-growth-line-200749567.html','news'],
- ['silicon_msft','SiliconANGLE, Microsoft Q3 FY2026 results: $190B capex this year, up 61%, Apr 29, 2026','https://siliconangle.com/?p=743820','news'],
- ['nebius','The Next Web, "Meta commits up to $27 billion to Nebius," Mar 2026','https://thenextweb.com/news/meta-nebius-27-billion-ai-infrastructure-deal','news'],
- ['decoder','The Decoder, "Meta signs $27 billion cloud deal with Nebius" (citing CNBC)','https://the-decoder.com/meta-signs-27-billion-cloud-deal-with-nebius-in-one-of-the-largest-ai-infrastructure-bets-yet/','news'],
- ['ncsl','National Conference of State Legislatures, "Does Your State Offer Data Center Tax Incentives?" Apr 9, 2026','https://www.ncsl.org/resources/details/does-your-state-offer-data-center-tax-incentives','research'],
- ['ncsl2','National Conference of State Legislatures, "As Data Centers Surge, States Weigh Jobs, Power and Local Control," Aug 17, 2026','https://www.ncsl.org/resources/details/as-data-centers-surge-states-weigh-jobs-power-and-local-control','research'],
- ['spg','S&P Global, "Where states stand on data center sales tax exemptions ahead of US midterms," Sep 11, 2026','https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/091126-where-states-stand-on-data-center-sales-tax-exemptions-ahead-of-us-midterms','research'],
- ['multistate','MultiState, "State data center policy shifts as governors impose new restrictions," Jun 22, 2026','https://www.multistate.us/insider/2026/6/22/state-data-center-policy-shifts-as-governors-impose-new-restrictions','trade'],
- ['tr_tax','Thomson Reuters Tax, "Multistate monitor: States diverge on data center tax incentives"','https://tax.thomsonreuters.com/news/multistate-monitor-states-diverge-on-data-center-tax-incentives/','trade'],
- ['vamercury','Virginia Mercury, "Virginia has a new two-year budget. Here\'s what lawmakers now require of data centers," Jun 30, 2026','https://virginiamercury.com/?p=48124','news'],
- ['utilitydive_ny','Utility Dive, New York Executive Order 62 pauses permits for new data centers of 50 MW+, Jul 2026','https://www.utilitydive.com/news/behind-the-new-york-data-center-pause-is-legislation-that-could-impact-exis/826369/','trade'],
- ['effingham','Effingham Herald, "How OpenAI\'s Effingham data center moved forward without public input"','https://www.effinghamherald.net/data-centers/how-openais-effingham-data-center-moved-forward-without-public-input-rincon/','news'],
- ['govtech','GovTech, "Minnesota Data Center Approvals Happening With Secrecy" (Meta via Jimnist LLC)','https://www.govtech.com/policy/minnesota-data-center-approvals-happening-with-secrecy','news'],
- ['kcur','KCUR (Kansas City public radio), Google data centers filed under LLCs: Groot, Spark Innovations, Deep Meadow Ventures, Sep 8, 2025','https://www.kcur.org/housing-development-section/2025-09-08/google-missouri-data-center-st-charles','news'],
- ['dailymemphian','The Daily Memphian, "Google confirms West Memphis data center," Sep 2025','https://dailymemphian.com/article/54862/google-west-memphis-data-center-entergy-arkansas-groot','news'],
- ['albemarle','Albemarle County, VA, "Data Center Regulations" Q&A','https://engage.albemarle.org/data-center-regulations?tool=qanda','official'],
- ['ktslaw','Kilpatrick (ktslaw.com), North Carolina land-use briefing on data centers (SUP hearings; moratoria under N.C.G.S. 160D-107)','https://ktslaw.com/-/media/2026/land-use.pdf','legal'],
- ['potomac','Potomac Local, "Digital Gateway Projects Halted: Court Rules Oak Valley Rezonings Invalid"','https://www.potomaclocal.com/?p=249356','news'],
- ['vlw','Virginia Lawyers Weekly, "Virginia Appeals Court upholds block on Prince William Digital Gateway project," Apr 1, 2026','https://valawyersweekly.com/2026/04/01/virginia-court-upholds-block-prince-william-digital-gateway/','news'],
- ['vabiz','Virginia Business, "Prince William Digital Gateway data center project officially dies," Jul 6, 2026','https://virginiabusiness.com/prince-william-digital-gateway-data-center-project-officially-dies/','news'],
- ['wtop','WTOP / InsideNoVa, "Developers drop appeal of zoning decision on Digital Gateway project," Apr 2026','https://wtop.com/prince-william-county/2026/04/developers-drop-appeal-of-zoning-decision-on-digital-gateway-project/','news'],
- ['tucson','New Project Media, "Tucson, AZ ends USD 3.6bn AWS-linked Project Blue, plans new regulations"','https://newprojectmedia.com/?p=13941','trade'],
- ['tucson2','AZ Luminaria, "Tucson city council rejects Project Blue," Aug 6, 2025','https://azluminaria.org/2025/08/06/tucson-city-council-rejects-project-blue-amid-intense-community-pressure/','news'],
- ['axios','Axios Indianapolis, "Google pulls data center project amid opposition," Sep 23, 2025','https://www.axios.com/local/indianapolis/2025/09/23/google-data-center-project-opposition-withdrawal','news'],
- ['capb','Capital B News, "Secret data center deal in Marion County, South Carolina"','https://capitalbnews.org/secret-data-center-deal-marion-county-south-carolina/','news'],
- ['spectrum_sc','Spectrum News, Stream Data Centers ends $2.4B Project Liberty in Marion County, Jun 12, 2026','https://spectrumlocalnews.com/sc/south-carolina/news/2026/06/12/south-carolina-data-center','news'],
- ['scnow','SCNow (Morning News), "Stream Data Centers pulls out of Marion County over utility concerns"','https://scnow.com/news/community/starandenterprise/eedition/page_a188c2e6-f1b5-53c7-9fcf-c48aa1480a66.html','news'],
- ['baynet','TheBayNet, "How NDAs fueled Calvert County\'s explosive data center controversy"','https://thebaynet.com/how-ndas-fueled-calvert-countys-explosive-data-center-controversy/','news'],
- ['twiggs','States Newsroom, Twiggs County, GA rezoning lawsuit','https://www.newsfromthestates.com/node/384128','news'],
- ['platte','Cowboy State Daily, "Platte County Commissioners Push Back, Then OK Industrial Zoning For Data Center," Sep 2, 2026','https://cowboystatedaily.com/2026/09/02/platte-county-commissioners-push-back-then-ok-industrial-zoning-for-data-center/','news'],
- ['ncsl_table','NCSL, "Subsidizing Servers: How States Are Competing to Attract Data Centers" (50-state incentive table), Apr 2026','https://www.ncsl.org/fiscal/subsidizing-servers-how-states-are-competing-to-attract-data-centers','research'],
- ['bgov_pause','Bloomberg Government, "How Data Center Developers Can Adapt to Tax Incentive Reversals" (Massachusetts, Ohio, Illinois, Arizona paused)','https://news.bgov.com/esg/how-data-center-developers-can-adapt-to-tax-incentive-reversals','news'],
- ['kiplinger_va','Kiplinger, "Virginia Approves First-of-Its-Kind Data Center Power Consumption Tax" (exemption first enacted in 2008)','https://www.kiplinger.com/taxes/virginia-approves-first-data-center-power-tax','news'],
- ['pwc_page','Prince William County Planning Office, "PW Digital Gateway" case page (CPA2021-00004; rezoning cases)','https://www.pwcva.gov/department/planning-office/pw-digital-gateway','official'],
- ['pwc_res','Prince William County Board of Supervisors, Res. No. 22-508 adopting CPA2021-00004, Nov 1, 2022','https://www.pwcva.gov/assets/2023-01/CPA2021-00004 BoCS Res._No._22-508.pdf','official'],
- ['wtop22','WTOP / InsideNoVa, "Prince William Co. planning officials recommend data center proposal," Sep 2022','https://wtop.com/prince-georges-county/2022/09/prince-william-co-planning-officials-recommend-data-center-proposal','news'],
- ['wtop_apr23','WTOP / InsideNoVa, "Digital Gateway data center opposition escalates" (Nov 2022 5–2 vote), Apr 2023','https://wtop.com/prince-william-county/2023/04/digital-gateway-data-center-opposition-escalates-in-prince-william-county/','news'],
- ['dcd_pc','DatacenterDynamics, "Prince William County planning commission recommended denial of PW Gateway data center project," Nov 2023','https://www.datacenterdynamics.com/en/news/virginias-prince-william-county-county-planning-commission-recommended-denial-of-pw-gateway-data-center-project/','trade'],
- ['wtop_pc','WTOP / InsideNoVa, "Prince William Planning Commission recommends denial of PW Digital Gateway," Nov 2023','https://wtop.com/prince-william-county/2023/11/prince-william-planning-commission-recommends-denial-of-pw-digital-gateway-data-center-project','news'],
- ['wtop23','WTOP / InsideNoVa, "Prince William supervisors approve PW Digital Gateway," Dec 2023','https://wtop.com/prince-william-county/2023/12/prince-william-supervisors-approve-pw-digital-gateway-expected-to-be-the-worlds-largest-data-center-corridor','news'],
- ['dcist23','DCist / WAMU, "Prince William Board of County Supervisors approve Digital Gateway plan," Dec 13, 2023','https://dcist.com/story/23/12/13/prince-william-board-of-county-supervisors-approve-digital-gateway-plan','news'],
- ['dcist24','DCist / WAMU, lawsuits filed over the Digital Gateway, Jan 12, 2024','https://dcist.com/story/24/01/12/lawsuit-over-digital-gateway-prince-william-county','news'],
- ['wt_aug25','The Washington Times, "Judge voids Prince William data centers," Aug 7, 2025','https://m.washingtontimes.com/news/2025/aug/7/judge-voids-prince-william-data-centers-requires-re-vote/','news'],
- ['wtop_nov25','WTOP, "Digital Gateway data center builders barred from beginning construction until Virginia legal challenge plays out," Nov 2025','https://wtop.com/?p=28613177','news'],
- ['wt_apr26','The Washington Times, "Virginia\'s Court of Appeals rejects data centers near Manassas," Apr 1, 2026','https://m.washingtontimes.com/news/2026/apr/1/virginias-court-appeals-rejects-data-centers-near-manassas/','news'],
- ['wt_apr15','The Washington Times, "Prince William County supervisors abandon fight for Manassas data centers," Apr 15, 2026','https://www.washingtontimes.com/news/2026/apr/15/prince-william-county-supervisors-abandon-fight-manassas-data-centers/','news'],
- ['eo14318','Executive Order 14318, "Accelerating Federal Permitting of Data Center Infrastructure," Jul 23, 2025 (GovInfo)','https://www.govinfo.gov/link/cpd/executiveorder/14318','official'],
- ['sheppard_eo','Sheppard Mullin, analysis of EO 14318 (DOE selects four federal sites, Jul 24, 2025)','https://www.sheppardmullin.com/article-4941','legal'],
- ['ferc_kl','K&L Gates (JD Supra), "FERC Orders PJM to Reform Tariff for Co-Located Generation and Load," Dec 2025','https://www.jdsupra.com/legalnews/ferc-orders-pjm-to-reform-tariff-for-co-2404537/','legal'],
- ['tdworld','T&D World, "FERC Orders PJM to Clarify Rules for Data Centers Co-Located With Power Plants," Dec 29, 2025','https://www.tdworld.com/policy/news/55340630/ferc-orders-pjm-to-clarify-rules-for-data-centers-co-located-with-power-plants','trade'],
- ['pjm_mrc','PJM Interconnection, "Review of 2027/2028 Base Residual Auction Results" (prices and total costs by delivery year), Dec 19, 2025','https://www.pjm.com/-/media/DotCom/committees-groups/committees/mrc/2025/20251219-special/item-01---review-of-2027-2028-base-residual-auction-results---presentation.pdf','official'],
- ['spg_pjm','S&P Global, "PJM capacity auction prices clear at record highs for 2nd year in a row" (price cap agreed with Pennsylvania), Jul 2025','https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/7/pjm-capacity-auction-prices-clear-at-record-highs-for-2nd-year-in-a-row-91640293','research'],
- ['ud_imm','Utility Dive, "Data center load accounted for $6.5B, or 40%" of PJM\'s December auction costs (Independent Market Monitor)','https://www.utilitydive.com/news/data-centers-pjm-capacity-auction/808951/','trade'],
- ['mychesco','MyChesCo, "PJM Capacity Auction Hits Price Cap" (PJM: ~5,100 of 5,250 MW added forecast load tied to data centers)','https://www.mychesco.com/a/news/business/pjm-capacity-auction-hits-price-cap-as-data-center-demand-strains-grid/','news'],
- ['scc_order','Virginia State Corporation Commission, Final Order, Case No. PUR-2025-00058 (Dominion biennial review), Nov 25, 2025','https://npr.brightspotcdn.com/b6/ac/706130b64d2b8eee6a9832b97e48/20251125-virginiascc-dominionenergyruling.pdf','official'],
- ['icn_scc','Inside Climate News, "Virginia Regulators Approve New Dominion Rates, Assign More Costs to Data Centers," Nov 2025','https://insideclimatenews.org/?p=104496','news'],
- ['dcd_t1','DatacenterDynamics, "Virginia regulators order Dominion Energy to directly assign transmission costs to data centers"','https://www.datacenterdynamics.com/en/news/virginia-regulators-order-dominion-energy-to-directly-assign-transmission-costs-to-data-centers/','trade'],
- ['jlarc','Joint Legislative Audit and Review Commission (Virginia), "Data Centers in Virginia," Report 598, Dec 2024','https://jlarc.virginia.gov/pdfs/reports/Rpt598.pdf','official'],
- ['jlarc_rd','Virginia General Assembly, RD206: JLARC "Data Centers in Virginia" summary (current rates allocate costs appropriately)','https://rga.lis.virginia.gov/Published/2025/RD206','official'],
- ['whro','WHRO Public Media, "Unprecedented energy demand from data centers poses big challenges for Virginia, commission says," Dec 2024','https://www.whro.org/environment/2024-12-09/unprecedented-energy-demand-from-data-centers-poses-big-challenges-for-virginia-commission-says','news'],
- ['gmu','George Mason University, STEP Brief 05: Data Centers, Sep 2026','https://care.gmu.edu/wp-content/uploads/STEP_Brief_05_Data_Centers_2026-09-03.pdf','research'],
- ['loudoun','Loudoun County, VA, "Data Centers: The Loudoun Story" (FY2026 and FY2027 revenue)','https://www.loudoun.gov/6408/Data-Centers-The-Loudoun-Story','official'],
- ['centersq','The Center Square (via Columbia Gorge News), Loudoun officials: ~$26 in tax revenue per $1 of services','https://www.columbiagorgenews.com/news/national/data-centers-can-benefit-taxpayers-group-says/article_6ec0a810-3012-5ef5-9eae-e105d77a6f98.html','news'],
- ['conv_water','The Conversation (via Civil Beat), "Data Centers Consume Massive Amounts Of Water" (LBNL: 17B gallons direct, 211B indirect)','https://www.civilbeat.org/2025/08/data-centers-consume-massive-amounts-of-water-companies-rarely-say-exactly-how-much/','news'],
- ['ieee_water','IEEE Spectrum, AI water usage (direct use ~0.3% of US public water supply)','https://spectrum.ieee.org/amp/ai-water-usage-2673937827','news'],
- ['gijn_water','GIJN, "Tips for Researching Massive Water Consumption by Data Centers" (Council Bluffs: 1B gallons in 2024)','https://gijn.org/stories/researching-water-consumption-data-centers/','news'],
- ['tc_xai','TechCrunch, "xAI gets permits for 15 natural gas generators at Memphis data center," Jul 3, 2025','https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center','news'],
- ['ee_xai','E&E News, "Musk\'s xAI gets air permit for Memphis supercomputer," Jul 3, 2025','https://www.eenews.net/articles/musks-xai-gets-air-permit-for-memphis-supercomputer/','news'],
- ['tsd_xai','Tri-State Defender, "xAI permit upheld after intense Shelby County Air Pollution Control Board hearing," Dec 2025','https://tri-statedefender.com/xai-permit-upheld-after-intense-shelby-county-air-pollution-control-board-hearing/12/19/','news'],
- ['ipb_rainier','Indiana Public Broadcasting, "Amazon company behind $11 billion St. Joseph County project, Gov. Holcomb announces," Apr 25, 2024','https://www.ipm.org/2024-04-25/amazon-company-behind-11-billion-st-joseph-county-project-gov-holcomb-announces','news'],
- ['wvpe_feb24','WVPE, "St. Joseph County leaders move forward with multibillion dollar data center project," Feb 22, 2024','https://www.wvpe.org/wvpe-news/2024-02-22/st-joseph-county-leaders-move-forward-with-multibillion-dollar-data-center-project','news'],
- ['dcd_rainier','DatacenterDynamics, "St. Joseph County leaders approve $11bn Amazon data center in Indiana" (land bought via Razor5 LLC), Aug 2024','https://www.datacenterdynamics.com/en/news/st-joseph-county-leaders-approve-11bn-amazon-data-center-in-indiana','trade'],
- ['iib_rainier','Inside Indiana Business, "Incentives approved for $11 billion Amazon data center project," Aug 2024','https://www.insideindianabusiness.com/articles/incentives-approved-for-amazon-data-center-project','news'],
- ['wvpe_dec25','WVPE, "Council denies rezoning for data center near New Carlisle," Dec 10, 2025','https://www.wvpe.org/wvpe-news/2025-12-10/council-denies-rezoning-for-data-center-near-new-carlisle','news'],
- ['dcw_q1','Data Center Watch, "Q1 2026: Data Center Watch Report"','https://datacenterwatch.org/q1-2026','research'],
- ['dcw_q2','Insurance Journal (Bloomberg), Data Center Watch Q2 2026: 45 projects, $68B, 843 groups, Sep 21, 2026','https://www.insurancejournal.com/news/national/2026/09/21/886238.htm','news'],
- ['cw_q3','CoreWeave, "CoreWeave Reports Strong Third Quarter 2026 Results," Nov 10, 2026','https://investors.coreweave.com/news/news-details/2026/CoreWeave-Reports-Strong-Third-Quarter-2026-Results/','official'],
- ['cw_meta','CoreWeave, "CoreWeave and Meta Announce $21 Billion Expanded AI Infrastructure Agreement," Apr 9, 2026','https://www.coreweave.com/news/coreweave-and-meta-announce-21-billion-expanded-ai-infrastructure-agreement','official'],
- ['tnw_cw','The Next Web, "Meta commits another $21 billion to CoreWeave, bringing total AI cloud spend to $35 billion," Apr 9, 2026','https://thenextweb.com/news/meta-coreweave-21-billion-ai-cloud-deal','news'],
- ['cw_oai','CoreWeave, "CoreWeave Expands Agreement with OpenAI by up to $6.5B" (total up to ~$22.4B), Sep 25, 2025','https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b','official'],
- ['eweek_cw','eWeek, "Meta Pumps Another $21B Into AI Cloud Powerhouse CoreWeave" (Microsoft was 62% of 2024 sales, per CNBC), Apr 2026','https://www.eweek.com/news/meta-coreweave-21b-ai-cloud-deal/','trade'],
- ['reg_nebius','The Register, "Microsoft inks AI infra deal with Yandex cofounder\'s biz for nearly $20B," Sep 9, 2025','https://www.theregister.com/2025/09/09/microsoft_inks_near_20b_deal/','news'],
- ['blockspace_nb','Blockspace, "Nebius shares tumble 22% as capacity delays hit revenue outlook," Nov 12, 2026','https://blockspace.media/insight/nebius-cuts-2026-revenue-outlook/','trade'],
- ['apld_250','Applied Digital, "Applied Digital Announces 250MW AI Data Center Lease With CoreWeave in North Dakota," Jun 2, 2025','https://ir.applieddigital.com/news-events/press-releases/detail/123/','official'],
- ['apld_150','Applied Digital, "Applied Digital Finalizes Additional 150MW Lease with CoreWeave in North Dakota," Aug 29, 2025','https://seekingalpha.com/pr/20215809-applied-digital-finalizes-additional-150mw-lease-with-coreweave-in-north-dakota','official'],
- ['block_helios','The Block, "Galaxy delivers 133 MW of critical IT load to CoreWeave as Helios bitcoin mine turns AI hub," Jul 2026','https://www.theblock.co/post/407396/galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub','news'],
- ['dcd_helios','DatacenterDynamics, "Galaxy Digital completes first phase of pivoting cryptomine to AI hosting"','https://www.datacenterdynamics.com/en/news/galaxy-digital-completes-first-phase-of-pivoting-cryptomine-to-ai-hosting/','trade'],
- ['nv_meta','Pure AI, "NVIDIA expands multiyear AI infrastructure deal with Meta, including millions of Blackwell and Rubin chips," Feb 18, 2026','https://pureai.com/Articles/2026/02/18/NVIDIA-expands-multiyear-AI-infrastructure-deal-with-Meta.aspx','trade'],
- ['nv_oai_bs','Business Standard (citing the Financial Times), "Nvidia close to $30bn OpenAI investment after shelving $100bn deal," Feb 20, 2026','https://www.business-standard.com/technology/tech-news/nvidia-30bn-openai-investment-after-shelving-100bn-deal-126022000503_1.html','news'],
- ['nv_oai_round','Yahoo Finance, "Nvidia CEO Jensen Huang: $100B OpenAI Deal \'Probably Not in the Cards\'" ($110B round: Amazon $50B, Nvidia $30B)','https://finance.yahoo.com/news/nvidia-ceo-jensen-huang-100b-123431494.html','news'],
- ['ms_anth','Microsoft, "Microsoft, NVIDIA and Anthropic announce strategic partnerships," Nov 18, 2025','https://blogs.microsoft.com/?p=52562667','official'],
- ['aa_nvcw','Anadolu Agency, "Nvidia to invest $2B in CoreWeave to expand AI data center capacity," Jan 26, 2026','https://aa.com.tr/en/economy/nvidia-to-invest-2b-in-coreweave-to-expand-ai-data-center-capacity/3811261','news'],
- ['aim_nvcw','Analytics India Magazine, "NVIDIA Invests $2 Billion in CoreWeave" (prior $6.3B capacity order), Jan 2026','https://analyticsindiamag.com/ai-news/nvidia-invests-2-billion-in-coreweave-expands-ai-infrastructure-partnership','trade'],
- ['reg_oracle','The Register, "Oracle\'s $40B Nvidia hardware haul may be too hot for OpenAI\'s Abilene, Texas DC to handle" (citing the FT), May 27, 2025','https://www.theregister.com/2025/05/27/oracle_openai_40b/','news'],
- ['toms_avgo','Tom\'s Hardware, "OpenAI and Broadcom to co-develop 10GW of custom AI chips," Oct 13, 2025','https://www.tomshardware.com/openai-broadcom-to-co-develop-10gw-of-custom-ai-chips','trade'],
- ['decoder_avgo','The Decoder (citing CNBC), "Anthropic places $21 billion order for Google chips via Broadcom," Dec 2025','https://the-decoder.com/anthropic-places-21-billion-order-for-google-chips-via-broadcom/','news'],
- ['qz_avgo','Quartz via Yahoo Finance, "Anthropic announces deal with Google, Broadcom" (~3.5 GW from 2027; supply agreement through 2031)','https://finance.yahoo.com/sectors/technology/articles/anthropic-google-broadcom-tpu-deal-113234906.html','news'],
- ['toms_amd','Tom\'s Hardware, "OpenAI signs AMD deal for 6GW of AI GPUs" (warrant for up to 160M shares), Oct 2025','https://www.tomshardware.com/pc-components/gpus/openai-signs-6gw-amd-gpu-deal','trade'],
- ['reg_amd','The Register, "AMD copy-pastes 6 GW chips-for-stock deal in new Meta agreement," Feb 24, 2026','https://www.theregister.com/2026/02/24/amd_copypastes_openai_6gw_chipsforstock/','news'],
-];
+const SRC = D.sources.sources.map(o=>[o.id, o.title, o.url, o.type]);
 const SIDX = {}; SRC.forEach((s,i)=>SIDX[s[0]]=i+1);
 const cite = (...keys) => keys.map(k=>`<a class="cite" href="#s-${k}" title="${SRC[SIDX[k]-1][1].replace(/"/g,'&quot;')}">[${SIDX[k]}]</a>`).join('');
 const STYPE = {official:'Official', research:'Research', industry:'Industry data', news:'News', trade:'Trade press', legal:'Legal analysis'};
@@ -491,58 +364,16 @@ const CO = { // categorical colors, fixed order
   Amazon:'#3987e5', Microsoft:'#d95926', Google:'#199e70', Meta:'#c98500',
   OpenAI:'#d55181', Oracle:'#0ca30c', xAI:'#9085e9', Anthropic:'#e66767', Other:'#8a939e'
 };
-const HUBS = [
- {name:'Northern Virginia', lat:39.04, lon:-77.49, mw:4039.6, uc:2078.2, ucNote:'H1 2025', src:['cbre_nova','globest']},
- {name:'Atlanta', lat:33.75, lon:-84.39, mw:1459.2, uc:2076, ucNote:'end 2025', src:['cbre_nova','cbre_atl']},
- {name:'Dallas–Fort Worth', lat:32.90, lon:-97.04, mw:1067.3, src:['cbre_nova']},
- {name:'Chicago', lat:41.88, lon:-87.63, mw:904.6, src:['cbre_nova']},
- {name:'Phoenix', lat:33.45, lon:-112.07, mw:807.3, src:['cbre_nova']},
- {name:'Silicon Valley', lat:37.37, lon:-121.96, mw:489.2, uc:144, ucNote:'end 2025', src:['cbre_nova','cbre_sv']},
-];
+const HUBS = D.map.hubs;
 // kind: built | planned | blocked | approved
-const EVENTS = [
- {id:'prineville', name:'Meta Prineville', place:'Prineville, OR', lat:44.30, lon:-120.83, year:2011, kind:'built', co:'Meta',
-  text:'Facebook opened its first company-built data center here in April 2011. Before that it leased space from third-party landlords.', src:['dck_fb']},
- {id:'forestcity', name:'Meta Forest City', place:'Forest City, NC', lat:35.33, lon:-81.87, year:2012, kind:'built', co:'Meta',
-  text:'By 2012, Facebook had opened two company-built campuses: Prineville and Forest City.', src:['dck_ipo']},
- {id:'colossus1', name:'xAI Colossus 1', place:'Memphis, TN', lat:35.06, lon:-90.16, year:2024, kind:'built', co:'xAI',
-  text:'Brought online over Labor Day weekend 2024 with 100,000 Nvidia H100 GPUs. Since May 2026 its full capacity (220,000+ GPUs, about 300 MW) has been leased to Anthropic.', src:['fortune_col','toms_col']},
- {id:'abilene', name:'Stargate Abilene', place:'Abilene, TX', lat:32.45, lon:-99.73, year:2025, kind:'built', co:'Oracle',
-  text:'The flagship site of OpenAI\'s Stargate program, operated by Oracle and built by Crusoe. Its first two 100 MW buildings went up in under a year, and Crusoe planned 1.2 GW by the end of 2026. In Mar 2026 Crusoe announced a separate 900 MW campus next door for Microsoft, with its own on-site power plant.', src:['neowin','epoch','crusoe','reg']},
- {id:'tucson', name:'Project Blue (stopped)', place:'Tucson, AZ', lat:32.22, lon:-110.97, year:2025, kind:'blocked', co:'Amazon',
-  text:'On Aug 6, 2025, the Tucson City Council voted unanimously to stop the $3.6B AWS-linked campus and directed staff to draft rules for future data centers.', src:['tucson','tucson2']},
- {id:'franklin', name:'Google, Franklin Twp (withdrawn)', place:'Indianapolis, IN', lat:39.68, lon:-86.03, year:2025, kind:'blocked', co:'Google',
-  text:'Google withdrew its 468-acre rezoning request minutes before the City-County Council vote on Sept 22, 2025. The application had been filed by an LLC, Deep Meadow Ventures.', src:['axios','kcur']},
- {id:'wmemphis', name:'Google West Memphis', place:'West Memphis, AR', lat:35.15, lon:-90.19, year:2025, kind:'approved', co:'Google',
-  text:'Filed and permitted under Groot LLC. Google confirmed the project in a joint statement with Entergy Arkansas on Sept 5, 2025.', src:['kcur','dailymemphian']},
- {id:'pwdg', name:'PW Digital Gateway (voided)', place:'Prince William County, VA', lat:38.82, lon:-77.62, year:2025, kind:'blocked', co:'Other',
-  text:'A planned 23 million sq ft, 2,100-acre campus. A circuit court voided its rezonings in Aug 2025 over defective public notice. The Court of Appeals upheld that ruling on Mar 31, 2026, and the project ended in July 2026 when QTS dropped its appeal.', src:['vlw','vabiz']},
- {id:'rainier', name:'Amazon Project Rainier', place:'New Carlisle, IN', lat:41.70, lon:-86.50, year:2025, kind:'built', co:'Amazon',
-  text:'Activated in Oct 2025: an $11B Amazon campus with about 500,000 Trainium2 chips, used by Anthropic. Epoch AI estimates about 910 MW.', src:['dcmag_rainier','telco_rainier','epoch']},
- {id:'colossus2', name:'xAI Colossus 2', place:'Memphis, TN', lat:34.98, lon:-89.98, year:2026, kind:'built', co:'xAI',
-  text:'946 MW of IT power by Epoch AI\'s estimate, and the largest AI data center by compute.', src:['epochdb']},
- {id:'fwatl', name:'Microsoft Fairwater Atlanta', place:'Fayetteville, GA', lat:33.45, lon:-84.46, year:2026, kind:'built', co:'Microsoft',
-  text:'636 MW by Epoch AI\'s estimate.', src:['epoch']},
- {id:'fwwi', name:'Microsoft Fairwater', place:'Mount Pleasant, WI', lat:42.71, lon:-87.90, year:2026, kind:'built', co:'Microsoft',
-  text:'A $3.3B data center that Microsoft said would come online in early 2026, plus a second $4B data center planned nearby, for more than $7B in Wisconsin.', src:['dcd_fw','biztimes','neowin']},
- {id:'prometheus', name:'Meta Prometheus', place:'New Albany, OH', lat:40.08, lon:-82.81, year:2026, kind:'built', co:'Meta',
-  text:'631 MW by Epoch AI\'s estimate.', src:['epoch']},
- {id:'marion', name:'Project Liberty (withdrawn)', place:'Marion County, SC', lat:34.18, lon:-79.40, year:2026, kind:'blocked', co:'Other',
-  text:'The county council approved Stream Data Centers\' $2.4B project on Jan 22, 2026 after signing an NDA. In June 2026 Stream withdrew because the local electric cooperative could not secure the power it needed.', src:['capb','spectrum_sc','scnow']},
- {id:'platte', name:'Proposed campus', place:'Platte County, WY', lat:42.13, lon:-104.97, year:2026, kind:'approved', co:'Other',
-  text:'In Sept 2026, commissioners approved an industrial rezoning on the condition that any development there gets a special-use permit.', src:['platte']},
- {id:'hyperion', name:'Meta Hyperion', place:'Richland Parish, LA', lat:32.37, lon:-91.70, year:2026, kind:'planned', co:'Meta',
-  text:'On Jul 13, 2026 Meta expanded its plan to 5 GW and more than $50B. Meta expects 2 GW by 2030.', src:['reuters_hyp','dcd_hyp']},
-];
+const EVENTS = D.map.events;
 
 /* National series (published points only) */
-const TWH = [{y:2014,v:58},{y:2016,v:60},{y:2018,v:76},{y:2023,v:176}];
-const TWH_RANGE = {y:2028, lo:325, hi:580};
-const SHARE = [
- {y:2018,v:1.9,src:'LBNL',k:'m'},{y:2023,v:4.4,src:'LBNL',k:'m'},
- {y:2026,v:5.9,src:'BNEF',k:'e'},{y:2030,v:12,src:'BNEF',k:'p'},{y:2035,v:20,src:'BNEF',k:'p'}];
-const SHARE_RANGE = {y:2028, lo:6.7, hi:12};
-const GW = [{y:2025,v:47},{y:2030,v:118},{y:2035,v:194}];
+const TWH = D.growth.twh;
+const TWH_RANGE = D.growth.twh_range;
+const SHARE = D.growth.share;
+const SHARE_RANGE = D.growth.share_range;
+const GW = D.growth.gw;
 
 /* ============ TOOLTIP ============ */
 const tip = document.getElementById('tip');
@@ -836,12 +667,7 @@ playBtn.onclick = ()=>{
 setYear(2026);
 
 /* ============ CAPEX ============ */
-const CAPEX = [
- {co:'Amazon', a:131, g:[200,200], lab:'~$131B', note:'Company-wide, including warehouses and logistics; CEO Andy Jassy said most 2026 spending is for AWS.', src:['freightwaves','geekwire']},
- {co:'Microsoft', a:118, g:[190,190], lab:'~$118B (implied)', note:'Microsoft said its ~$190B plan for calendar 2026 is up 61% from 2025, which implies about $118B for 2025.', src:['reuters_msft','silicon_msft']},
- {co:'Google', a:91.4, g:[180,190], lab:'$91.4B', note:'Alphabet raised its 2026 range in Apr 2026 from $175–185B.', src:['futuriom','yahoo_goog']},
- {co:'Meta', a:72.2, g:[125,145], lab:'$72.2B', note:'Includes finance-lease principal. Meta raised its 2026 range in Apr 2026 from $115–135B.', src:['meta_q4','yahoo_meta']},
-];
+const CAPEX = D.capex.companies;
 (function(){
   const el = document.getElementById('chCapex');
   const W=720, H=290, m={t:10,r:70,b:28,l:90};
@@ -1048,28 +874,7 @@ const PCAT = {
 })();
 
 /* ============ CASE STUDY: PW DIGITAL GATEWAY ============ */
-const CASE = [
- {d:'2008-07-01', disp:'2008', lane:0, k:'adv', t:'Virginia’s sales-tax exemption for data center equipment starts (2008), part of what draws the industry to Northern Virginia.', src:['kiplinger_va'], early:true},
- {d:'2021-07-20', lane:3, k:'adv', t:'After an out-of-turn request to re-plan 27 parcels on Pageland Lane, the board starts a comprehensive plan amendment (Res. 21-445). The land was planned for agriculture: one house per 10 acres.', src:['pwc_res','dcist23']},
- {d:'2022-01-27', lane:4, k:'neu', t:'Planning Office holds community meetings (Jan 27 and Feb 3, 2022).', src:['pwc_res']},
- {d:'2022-08-15', lane:3, k:'neu', t:'Planning Office publishes the draft plan amendment.', src:['pwc_res']},
- {d:'2022-09-15', lane:4, k:'adv', t:'Planning Commission votes 4–3–1 to recommend the plan change after an all-night hearing.', src:['wtop22']},
- {d:'2022-11-01', lane:5, k:'adv', t:'Board adopts the plan amendment 5–2 on a party-line vote (Res. 22-508).', src:['pwc_res','wtop_apr23']},
- {d:'2022-12-01', disp:'2022', lane:3, k:'adv', t:'QTS and Compass file three rezoning applications: Digital Gateway North, South and Compass (2022 case numbers).', src:['pwc_page']},
- {d:'2023-10-28', lane:3, k:'stop', t:'County planning staff recommend denial; staff say the applications lack information.', src:['dcd_pc','wtop_pc']},
- {d:'2023-11-09', lane:4, k:'stop', t:'Planning Commission recommends denial of all three rezonings after an overnight meeting of nearly a day.', src:['wtop_pc','dcd_pc']},
- {d:'2023-12-13', lane:2, k:'neu', t:'Electrical transmission lines are among the open questions raised at the board hearing.', src:['dcist23']},
- {d:'2023-12-13', lane:5, k:'adv', t:'Board approves the rezonings 4–3 after a 27-hour hearing, against staff and commission advice.', src:['wtop23','potomac']},
- {d:'2024-01-12', lane:7, k:'stop', t:'Nine residents and the American Battlefield Trust sue; the Oak Valley Homeowners Association files a second suit.', src:['dcist24','wt_apr26']},
- {d:'2025-08-07', lane:7, k:'stop', t:'Circuit Judge Kimberly Irving rules the rezonings void from the start because hearings were not properly advertised.', src:['wt_aug25','vlw']},
- {d:'2025-10-28', lane:6, k:'adv', t:'Court of Appeals stay lets construction proceed during the appeal.', src:['wtop_nov25']},
- {d:'2025-11-17', lane:6, k:'stop', t:'The court reverses itself: no construction until the appeal is decided.', src:['wtop_nov25']},
- {d:'2026-03-31', lane:7, k:'stop', t:'Court of Appeals unanimously upholds the ruling and revives the second lawsuit.', src:['vlw','wt_apr26']},
- {d:'2026-04-14', lane:5, k:'stop', t:'The new board votes unanimously to stop defending the rezonings.', src:['wt_apr15']},
- {d:'2026-04-20', disp:'Apr 2026', lane:7, k:'stop', t:'Compass drops its appeal.', src:['wtop']},
- {d:'2026-07-01', lane:0, k:'neu', t:'Virginia keeps the exemption but adds a 1.1¢/kWh tax on data center electricity.', src:['vamercury']},
- {d:'2026-07-06', lane:7, k:'stop', t:'QTS drops its appeal and the project is officially dead. The 2022 plan amendment stays in place.', src:['vabiz','pwc_page']},
-];
+const CASE = D.case.events;
 (function(){
   const pt = d3.timeParse('%Y-%m-%d');
   const ev = CASE.map((e,i)=>({...e, date:pt(e.d)})).sort((a,b)=>a.date-b.date).map((e,i)=>({...e,n:i+1}));
@@ -1132,10 +937,7 @@ document.getElementById('cmpTable').innerHTML = `<thead><tr><th></th><th>PROJECT
 ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody>`;
 
 /* ============ COSTS & BENEFITS ============ */
-const PJM = [
- {yr:'2022/23', p:50.00, c:3.9}, {yr:'2023/24', p:34.13, c:2.2}, {yr:'2024/25', p:28.92, c:2.2},
- {yr:'2025/26', p:269.92, c:14.7}, {yr:'2026/27', p:329.17, c:16.1}, {yr:'2027/28', p:333.44, c:16.4, dc:6.5},
-];
+const PJM = D.pjm.auctions;
 (function(){
   const el = document.getElementById('chPjm');
   const W=560, H=268, m={t:40,r:12,b:44,l:40};
@@ -1203,99 +1005,8 @@ const NCOL = [
  {key:'site',  title:'WHERE IT LANDS', x:855, w:300},
 ];
 const NEO_C = '#3fb6c6', CHIP_C = '#e0b84f';
-const NODES = [
- {id:'nvidia', label:'Nvidia', col:'chip', kind:'chip', note:'GPU maker. Also an investor in several of its customers.'},
- {id:'broadcom', label:'Broadcom', col:'chip', kind:'chip', note:'Co-designs custom AI chips (Google TPUs, OpenAI accelerators) and supplies networking.'},
- {id:'amd', label:'AMD', col:'chip', kind:'chip', note:'GPU maker (Instinct series).'},
- ...['Meta','Microsoft','OpenAI','Oracle','Amazon','Anthropic','xAI','Google'].map(c=>({id:c, label:c, col:'buyer', kind:'company'})),
- {id:'coreweave', label:'CoreWeave', col:'neo', kind:'neo', note:'Neocloud. Over 1.7 GW active and over 4.6 GW contracted at Sep 30, 2026. Which customer runs at which leased site is not disclosed.', src:['cw_q3']},
- {id:'nebius', label:'Nebius', col:'neo', kind:'neo', note:'Neocloud, based in Amsterdam. Largest disclosed customers: Microsoft and Meta. Its Vineland, NJ capacity is for Microsoft.', src:['reg_nebius','nebius']},
- {id:'jimnist', label:'Jimnist LLC', col:'mid', kind:'llc', note:'Meta\'s front company in Rosemount, MN.', src:['govtech']},
- {id:'galaxy', label:'Galaxy Digital', col:'mid', kind:'dev', note:'Landlord. Former bitcoin miner that converted its Helios campus to AI hosting.', src:['block_helios']},
- {id:'apld', label:'Applied Digital', col:'mid', kind:'dev', note:'Landlord. Former crypto-mining host, now building AI data centers.', src:['apld_250']},
- {id:'dataone', label:'DataOne', col:'mid', kind:'dev', note:'Colocation landlord for Nebius in New Jersey.', src:['blockspace_nb']},
- {id:'crusoe', label:'Crusoe', col:'mid', kind:'dev', note:'Developer. Built the Stargate Abilene campus.', src:['crusoe']},
- {id:'beale', label:'Beale Infrastructure', col:'mid', kind:'dev', note:'Developer of Project Blue in Tucson.', src:['tucson']},
- {id:'arllc', label:'Groot LLC / Spark Innovations', col:'mid', kind:'llc', note:'Google-linked LLCs in Arkansas.', src:['kcur']},
- {id:'deepmeadow', label:'Deep Meadow Ventures LLC', col:'mid', kind:'llc', note:'Google-linked LLC in Indianapolis.', src:['kcur']},
- {id:'qts', label:'QTS', col:'mid', kind:'dev', note:'Developer, co-applicant on the PW Digital Gateway.', src:['vabiz']},
- {id:'compass', label:'Compass Datacenters', col:'mid', kind:'dev', note:'Developer, co-applicant on the PW Digital Gateway.', src:['wtop']},
- {id:'stream', label:'Stream Data Centers', col:'mid', kind:'dev', note:'Developer of Project Liberty in Marion County, SC.', src:['spectrum_sc']},
- {id:'rowan', label:'Rowan Digital Infrastructure', col:'mid', kind:'llc', note:'Signed an NDA with a Calvert County commissioner as Rowan Green Data LLC.', src:['baynet']},
- // sites, in display order; gap:true starts a new group
- {id:'prine', label:'Prineville, OR', col:'site', status:'built'},
- {id:'prom', label:'Prometheus · New Albany, OH', col:'site', status:'built'},
- {id:'hyp', label:'Hyperion · Richland Parish, LA', col:'site', status:'planned'},
- {id:'rose', label:'Rosemount, MN', col:'site', status:'approved'},
- {id:'helios', label:'Helios · Dickens County, TX', col:'site', status:'built', gap:true},
- {id:'ellendale', label:'Polaris Forge 1 · Ellendale, ND', col:'site', status:'approved'},
- {id:'vineland', label:'Vineland, NJ', col:'site', status:'planned'},
- {id:'fwwi', label:'Fairwater · Mount Pleasant, WI', col:'site', status:'built', gap:true},
- {id:'fwatl', label:'Fairwater · Atlanta area, GA', col:'site', status:'built'},
- {id:'abilene2', label:'Microsoft campus · Abilene, TX', col:'site', status:'planned'},
- {id:'abilene', label:'Stargate · Abilene, TX', col:'site', status:'built'},
- {id:'effing', label:'Effingham County, GA', col:'site', status:'approved'},
- {id:'rainier', label:'Project Rainier · New Carlisle, IN', col:'site', status:'built', gap:true},
- {id:'tucson', label:'Project Blue · Tucson, AZ', col:'site', status:'blocked'},
- {id:'col1', label:'Colossus 1 · Memphis, TN', col:'site', status:'built'},
- {id:'col2', label:'Colossus 2 · Memphis area, TN', col:'site', status:'built'},
- {id:'ark', label:'West Memphis, AR', col:'site', status:'approved', gap:true},
- {id:'franklin', label:'Franklin Township, IN', col:'site', status:'blocked'},
- {id:'pwdg', label:'PW Digital Gateway, VA', col:'site', status:'blocked', gap:true},
- {id:'marion', label:'Project Liberty · Marion County, SC', col:'site', status:'blocked'},
- {id:'calvert', label:'Calvert County, MD', col:'site', status:'approved'},
-];
-const LINKS = [
- ['nvidia','Meta','supply','Multiyear deal (Feb 2026) for millions of Blackwell and Rubin GPUs plus Grace CPUs. Terms were not disclosed', ['nv_meta']],
- ['nvidia','OpenAI','invest','$30B of equity in OpenAI\'s Feb 2026 funding round. It replaced a non-binding Sep 2025 letter of intent to invest up to $100B', ['nv_oai_bs','nv_oai_round']],
- ['nvidia','Anthropic','invest','Up to $10B (Nov 2025). Anthropic will use up to 1 GW of Nvidia Grace Blackwell and Vera Rubin systems', ['ms_anth']],
- ['nvidia','coreweave','invest','$2B stock purchase (Jan 2026), on top of a $6.3B commitment to buy CoreWeave capacity', ['aa_nvcw','aim_nvcw']],
- ['nvidia','Oracle','supply','About $40B for roughly 400,000 GB200 chips for Stargate Abilene, as reported by the FT', ['reg_oracle']],
- ['broadcom','Google','supply','Co-designs Google\'s TPU chips; a long-term supply agreement runs through 2031', ['qz_avgo']],
- ['broadcom','Anthropic','supply','$21B of orders for Google TPU "Ironwood" racks in 2025, plus about 3.5 GW of TPU capacity from 2027 with Google', ['decoder_avgo','qz_avgo']],
- ['broadcom','OpenAI','supply','10 GW of OpenAI-designed accelerators, deployed from the second half of 2026 through 2029', ['toms_avgo']],
- ['amd','OpenAI','supply','6 GW of Instinct GPUs from the second half of 2026. OpenAI got a warrant for up to 160M AMD shares', ['toms_amd']],
- ['amd','Meta','supply','Up to 6 GW of custom Instinct GPUs (Feb 2026), with a similar warrant for up to 160M shares', ['reg_amd']],
- ['Meta','prine','owns','Facebook\'s first company-built data center, opened 2011', ['dck_fb']],
- ['Meta','prom','owns','631 MW by Epoch AI\'s estimate', ['epoch']],
- ['Meta','hyp','owns','Expanded to 5 GW and more than $50B in Jul 2026', ['reuters_hyp']],
- ['Meta','jimnist','llc','Jimnist LLC was Meta\'s front company', ['govtech']],
- ['jimnist','rose','llc','Rezoning approved without saying publicly it was a data center', ['govtech']],
- ['Meta','coreweave','rent','About $35.2B in total: $14.2B signed Sep 2025 plus about $21B more through Dec 2032, signed Apr 2026', ['cw_meta','tnw_cw']],
- ['Meta','nebius','rent','Up to $27B over five years: $12B of dedicated capacity plus up to $15B more, deliveries from early 2027', ['nebius','decoder']],
- ['Microsoft','coreweave','rent','Microsoft was 62% of CoreWeave\'s 2024 revenue', ['eweek_cw']],
- ['Microsoft','nebius','rent','$17.4B through 2031, up to $19.4B with options, for capacity in Vineland, NJ', ['reg_nebius']],
- ['OpenAI','coreweave','rent','Contracts worth up to about $22.4B, signed Mar to Sep 2025', ['cw_oai']],
- ['coreweave','galaxy','rent','15-year leases covering all 800 MW of approved gross power at Helios (526 MW of IT load)', ['block_helios']],
- ['galaxy','helios','owns','Former bitcoin mine bought from Argo Blockchain in 2022. Phase I, 133 MW of IT load, was delivered to CoreWeave in Jul 2026', ['block_helios','dcd_helios']],
- ['coreweave','apld','rent','About 15-year leases for 400 MW of IT load across three buildings', ['apld_250','apld_150']],
- ['apld','ellendale','owns','Applied Digital\'s Polaris Forge 1 campus', ['apld_250','apld_150']],
- ['nebius','dataone','rent','Nebius delivers its Microsoft capacity from DataOne\'s New Jersey site', ['blockspace_nb'], ['Microsoft']],
- ['dataone','vineland','owns','Remaining tranches moved to Q2 2027 while DataOne switches from temporary generators to Bloom Energy fuel cells', ['blockspace_nb']],
- ['Microsoft','fwwi','owns','$3.3B first data center plus a $4B second one', ['dcd_fw']],
- ['Microsoft','fwatl','owns','636 MW by Epoch AI\'s estimate', ['epoch']],
- ['Microsoft','abilene2','rent','Crusoe is building the campus to support Microsoft', ['crusoe','reg']],
- ['crusoe','abilene2','dev','900 MW with an on-site power plant; first building due mid-2027', ['crusoe']],
- ['crusoe','abilene','dev','Crusoe built the Abilene campus', ['crusoe']],
- ['Oracle','abilene','owns','Epoch AI lists Oracle as the owner and operator', ['epoch']],
- ['OpenAI','abilene','rent','Flagship site of OpenAI\'s Stargate program', ['neowin']],
- ['OpenAI','effing','owns','The local development authority signed an NDA with OpenAI', ['effingham']],
- ['Amazon','rainier','owns','Amazon\'s $11B campus, activated Oct 2025', ['dcmag_rainier','epoch']],
- ['Anthropic','rainier','rent','Anthropic trains and runs Claude on about 500,000 Trainium2 chips here', ['dcmag_rainier','epoch']],
- ['Amazon','beale','rent','Project Blue was AWS-linked: Amazon was the reported end user of Beale\'s project, though AWS said it had no commitments', ['tucson','tucson2']],
- ['beale','tucson','dev','Developer; would have made a $100M reclaimed-water investment', ['tucson']],
- ['xAI','col1','owns','Brought online Sep 2024', ['fortune_col']],
- ['Anthropic','col1','rent','Anthropic has leased all of Colossus 1 (about 300 MW) since May 2026', ['toms_col','gulf_col']],
- ['xAI','col2','owns','Epoch AI lists SpaceXAI as owner; SpaceX acquired xAI', ['epochdb','gulf_col']],
- ['Google','arllc','llc','Both LLCs share the same officers; Google confirmed the project in Sep 2025', ['kcur','dailymemphian']],
- ['arllc','ark','llc','Groot LLC filed the Army Corps permit application for the campus', ['kcur']],
- ['Google','deepmeadow','llc','Registered by the same person as Google\'s Arkansas LLCs', ['kcur']],
- ['deepmeadow','franklin','llc','Filed the rezoning request; Google withdrew it before the Sep 2025 vote', ['kcur','axios']],
- ['qts','pwdg','dev','Co-developer; dropped its appeal in Jul 2026', ['vabiz']],
- ['compass','pwdg','dev','Co-developer; dropped its appeal in Apr 2026', ['wtop']],
- ['stream','marion','dev','Developer; withdrew in Jun 2026 when power could not be secured', ['spectrum_sc','scnow']],
- ['rowan','calvert','llc','A county commissioner signed an NDA with Rowan Green Data LLC (now Rowan Digital Infrastructure)', ['baynet']],
-];
+const NODES = D.chains.nodes;
+const LINKS = D.chains.links.map(l=>[l.s, l.t, l.type, l.text, l.src, l.for]);
 const LTYPE = {
  owns:{label:'Owns or operates', dash:null},
  rent:{label:'Rents or leases from', dash:'7 4'},

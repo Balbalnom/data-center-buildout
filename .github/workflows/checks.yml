@@ -1,0 +1,48 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Data integrity (sources, citations, chain links, map events)
+        run: node scripts/validate.mjs
+
+      - name: Page script syntax
+        run: |
+          python3 - <<'PY'
+          import re
+          s = open('index.html').read()
+          open('/tmp/page.mjs', 'w').write(re.search(r'<script type="module">(.*?)</script>', s, re.S).group(1))
+          PY
+          node --check /tmp/page.mjs
+
+      - name: Install headless browser
+        run: |
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Render check (no errors, every chart drawn)
+        run: node scripts/smoke.mjs
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
+          retention-days: 14
