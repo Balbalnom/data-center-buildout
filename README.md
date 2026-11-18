@@ -1,5 +1,7 @@
 # America's Data Center Buildout
 
+**Live site:** https://data-center-buildout-eight.vercel.app
+
 An interactive, single-page visual story about US data centers: how fast they are growing, how a county decides whether one gets built, what is at stake for residents, and which companies stand behind each site.
 
 ## What's on the page
