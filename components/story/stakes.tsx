@@ -1,5 +1,6 @@
 import type * as React from 'react';
 import { PJM } from '@/lib/data';
+import { loudoun, pjm } from '@/lib/facts';
 import { Cite } from '@/components/cite';
 import { Card } from '@/components/ui/card';
 import { LoudounChart, PjmChart } from '@/components/viz/charts';
@@ -22,15 +23,15 @@ export function Stakes() {
           <SideHead>What residents and opponents point to</SideHead>
           <Card>
             <ChartFrame id="chPjm"
-              title="Grid capacity costs in the 13-state PJM region rose about sevenfold in two years"
-              sub="Total capacity cost by delivery year, billions of dollars (PJM). These costs flow into retail electric bills. For 2027/28 the grid's independent market monitor attributed $6.5B, or 40%, to data center load.">
+              title={`Grid capacity costs in the 13-state PJM region rose about ${pjm.jump.word} in two years`}
+              sub={`Total capacity cost by delivery year, billions of dollars (PJM). These costs flow into retail electric bills. For ${pjm.last.yr} the grid's independent market monitor attributed $${pjm.last.dc}B, or ${pjm.dcSharePct}%, to data center load.`}>
               <PjmChart />
               <p className="mb-0 mt-1 text-xs text-muted-foreground">
-                <Cite ids={['pjm_mrc', 'ud_imm']} /> The monitor said about $6.2B of that $6.5B came from data centers forecast but not yet built <Cite ids={['ud_imm']} />.
+                <Cite ids={pjm.last.src} /> The monitor said about ${pjm.last.dc_unbuilt}B of that ${pjm.last.dc}B came from data centers forecast but not yet built <Cite ids={['ud_imm']} />.
               </p>
               <NumbersTable cols={['Delivery year', 'Price ($/MW-day)', 'Total cost', 'Source']}
                 rows={PJM.map((d) => [d.yr, d.p.toFixed(2), `$${d.c}B${d.dc ? ` (data centers $${d.dc}B)` : ''}`,
-                  <Cite key="c" ids={d.dc ? ['pjm_mrc', 'ud_imm'] : ['pjm_mrc']} />])} />
+                  <Cite key="c" ids={d.src} />])} />
             </ChartFrame>
           </Card>
           <Card id="costCards">
@@ -48,10 +49,10 @@ export function Stakes() {
           <SideHead>What supporters and host governments point to</SideHead>
           <Card>
             <ChartFrame id="chLoudoun"
-              title="In Loudoun County, VA, data centers fund about 40% of the county budget"
+              title={`In Loudoun County, VA, data centers fund about ${loudoun.last.v}% of the county budget`}
               sub="Share of the county's total budget from data center real and personal property taxes.">
               <LoudounChart />
-              <p className="mb-0 mt-0.5 text-xs text-muted-foreground">Source: Loudoun County <Cite ids={['loudoun']} />.</p>
+              <p className="mb-0 mt-0.5 text-xs text-muted-foreground">Source: Loudoun County <Cite ids={loudoun.last.src} />.</p>
             </ChartFrame>
           </Card>
           <Card id="benefitCards">

@@ -1,0 +1,33 @@
+{
+ "updated": "2026-11-18",
+ "metric": "disrupted_projects",
+ "quarters": [
+  {
+   "q": "Q1 2026",
+   "projects": 75,
+   "value_b": 130,
+   "record": true,
+   "src": [
+    "dcw_q1"
+   ]
+  },
+  {
+   "q": "Q2 2026",
+   "projects": 45,
+   "value_b": 68,
+   "src": [
+    "dcw_q2"
+   ]
+  }
+ ],
+ "groups": {
+  "metric": "opposition_groups",
+  "n": 843,
+  "states": 49,
+  "missing": "Hawaii",
+  "as_of": "Sep 2026",
+  "src": [
+   "dcw_q2"
+  ]
+ }
+}

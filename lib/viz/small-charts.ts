@@ -68,7 +68,7 @@ export function drawTwh(el: HTMLElement) {
         .attr('stroke', '#9085e9').attr('stroke-width', 4).attr('stroke-linecap', 'round');
       label(svg, x(R.y) - 6, y(R.hi) + 4, `${R.y}: ${R.lo}–${R.hi}`, '#c7b9ef');
       label(svg, x(last.y) - 6, y(last.v) - 8, `${last.v} (${last.y})`);
-      dots(svg, TWH, x, y, '#3987e5', (d) => html`<b>${d.y}: ${d.v} TWh</b><br>Berkeley Lab estimate`);
+      dots(svg, TWH, x, y, '#3987e5', (d) => html`<b>${d.label ?? d.y}: ${d.approx ? '~' : ''}${d.v} TWh</b><br>Berkeley Lab estimate`);
     },
   });
 }
@@ -78,7 +78,7 @@ export function drawShare(el: HTMLElement) {
     xDomain: [2014, 2035], yDomain: [0, 20], yFmt: (d) => d + '%', projFrom: 2023,
     draw: (svg, x, y) => {
       const line = d3.line<Point>().x((d) => x(d.y)).y((d) => y(d.v));
-      const hist = SHARE.filter((d) => d.src === 'LBNL');
+      const hist = SHARE.filter((d) => d.by === 'LBNL');
       svg.append('path').datum(hist).attr('fill', 'none').attr('stroke', '#3987e5').attr('stroke-width', 2).attr('d', line);
       const fut = SHARE.filter((d) => d.y >= 2023);
       svg.append('path').datum(fut).attr('fill', 'none').attr('stroke', '#c98500').attr('stroke-width', 2)
@@ -89,9 +89,10 @@ export function drawShare(el: HTMLElement) {
         .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${R.y}: ${R.lo}–${R.hi}%</b><br>Berkeley Lab projection range`, e))
         .on('mousemove', moveTip).on('mouseleave', hideTip);
       dots(svg, hist, x, y, '#3987e5', (d) => html`<b>${d.y}: ${d.v}%</b><br>Berkeley Lab estimate`);
-      dots(svg, SHARE.filter((d) => d.src === 'BNEF'), x, y, '#c98500',
-        (d) => html`<b>${d.y}: ${d.k === 'e' ? '' : '~'}${d.v}%</b><br>BloombergNEF ${d.k === 'e' ? 'estimate for today (Jul 2026)' : 'base-case projection'}`);
-      label(svg, x(2035) - 4, y(20) + 14, '~20% (2035)');
+      dots(svg, SHARE.filter((d) => d.by === 'BNEF'), x, y, '#c98500',
+        (d) => html`<b>${d.y}: ${d.approx ? '~' : ''}${d.v}%</b><br>BloombergNEF ${d.k === 'e' ? 'estimate for today (Jul 2026)' : 'base-case projection'}`);
+      const sl = SHARE[SHARE.length - 1];
+      label(svg, x(sl.y) - 4, y(sl.v) + 14, `${sl.approx ? '~' : ''}${sl.v}% (${sl.y})`);
       const lg = svg.append('g').attr('transform', `translate(${x(2014) + 4},${y(19)})`).style('font-family', MONO).attr('font-size', 11);
       lg.append('circle').attr('r', 4).attr('fill', '#3987e5');
       lg.append('text').attr('x', 8).attr('y', 3).attr('fill', '#b4bcc6').text('Berkeley Lab');
@@ -109,7 +110,7 @@ export function drawGw(el: HTMLElement) {
         .attr('d', d3.area<Point>().x((d) => x(d.y)).y0(y(0)).y1((d) => y(d.v)));
       svg.append('path').datum(GW).attr('fill', 'none').attr('stroke', '#c98500').attr('stroke-width', 2)
         .attr('stroke-dasharray', '4 3').attr('d', d3.line<Point>().x((d) => x(d.y)).y((d) => y(d.v)));
-      dots(svg, GW, x, y, '#c98500', (d) => html`<b>${d.y}: ${d.v} GW</b><br>BloombergNEF ${d.y === 2025 ? '(installed)' : 'base-case forecast'}`);
+      dots(svg, GW, x, y, '#c98500', (d) => html`<b>${d.y}: ${d.v} GW</b><br>BloombergNEF ${d.k === 'm' ? '(installed)' : 'base-case forecast'}`);
       GW.forEach((d) => label(svg, x(d.y) - (d.y === 2035 ? 6 : 0), y(d.v) - 9, `${d.v} GW`, '#eef0f2', d.y === 2035 ? 'end' : 'middle'));
     },
   });

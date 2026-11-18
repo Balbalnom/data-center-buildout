@@ -1,0 +1,56 @@
+{
+ "updated": "2026-11-18",
+ "metric": "contract_value_b",
+ "deals": [
+  {
+   "buyer": "Meta",
+   "neo": "CoreWeave",
+   "base": 35.2,
+   "opt": 0,
+   "label": "about $35.2B: $14.2B + ~$21B",
+   "value": "~$35.2B",
+   "terms": "$14.2B (Sep 2025) + ~$21B through Dec 2032 (Apr 2026)",
+   "src": [
+    "cw_meta",
+    "tnw_cw"
+   ]
+  },
+  {
+   "buyer": "Meta",
+   "neo": "Nebius",
+   "base": 12,
+   "opt": 15,
+   "label": "$12B + up to $15B",
+   "value": "up to $27B",
+   "terms": "$12B dedicated + up to $15B, five years from early 2027",
+   "src": [
+    "nebius",
+    "nebius_meta"
+   ]
+  },
+  {
+   "buyer": "OpenAI",
+   "neo": "CoreWeave",
+   "base": 22.4,
+   "opt": 0,
+   "label": "up to ~$22.4B",
+   "value": "up to ~$22.4B",
+   "terms": "Three contracts, Mar–Sep 2025",
+   "src": [
+    "cw_oai"
+   ]
+  },
+  {
+   "buyer": "Microsoft",
+   "neo": "Nebius",
+   "base": 17.4,
+   "opt": 2,
+   "label": "$17.4B, up to $19.4B",
+   "value": "$17.4B (up to $19.4B)",
+   "terms": "Through 2031, Vineland, NJ",
+   "src": [
+    "reg_nebius"
+   ]
+  }
+ ]
+}

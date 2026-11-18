@@ -1,4 +1,5 @@
-import { CHIP_C, NEO_C } from '@/lib/data';
+import { CHIP_C, NEO_C, NEO_DEALS } from '@/lib/data';
+import { neo } from '@/lib/facts';
 import { LTYPE } from '@/lib/viz/chains';
 import { Cite } from '@/components/cite';
 import { Card, CardLabel } from '@/components/ui/card';
@@ -6,6 +7,8 @@ import { NeoChart } from '@/components/viz/charts';
 import { ChainNetwork } from '@/components/viz/chain-network';
 import { NumbersTable } from '@/components/viz/numbers-table';
 import { ChartFrame, Fact, FactList, Lede, Section, SectionHead, SubHead } from './primitives';
+
+const count = (n: number) => ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][n - 1] ?? String(n);
 
 function NetLegend() {
   const row = 'flex items-center gap-[7px]';
@@ -61,15 +64,11 @@ export function Ties() {
       <div className="grid grid-cols-1 items-start gap-4 min-[861px]:grid-cols-2">
         <Card>
           <ChartFrame id="chNeo"
-            title="Four contracts with two neoclouds are worth up to about $104B"
-            sub={<>Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Where disclosed, the contracts run to 2031 or 2032. <Cite ids={['cw_meta', 'tnw_cw', 'nebius', 'cw_oai', 'reg_nebius']} /></>}>
+            title={`${count(NEO_DEALS.length)} contracts with ${count(neo.neos.length).toLowerCase()} neoclouds are worth up to about $${neo.total}B`}
+            sub={<>Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Where disclosed, the contracts run to 2031 or 2032. <Cite ids={[...new Set(NEO_DEALS.flatMap((d) => d.src))]} /></>}>
             <NeoChart />
-            <NumbersTable cols={['Buyer → neocloud', 'Contract value', 'Terms', 'Source']} rows={[
-              ['Meta → CoreWeave', '~$35.2B', '$14.2B (Sep 2025) + ~$21B through Dec 2032 (Apr 2026)', <Cite key="c" ids={['cw_meta', 'tnw_cw']} />],
-              ['Meta → Nebius', 'up to $27B', '$12B dedicated + up to $15B, five years from early 2027', <Cite key="c" ids={['nebius', 'nebius_meta']} />],
-              ['OpenAI → CoreWeave', 'up to ~$22.4B', 'Three contracts, Mar–Sep 2025', <Cite key="c" ids={['cw_oai']} />],
-              ['Microsoft → Nebius', '$17.4B (up to $19.4B)', 'Through 2031, Vineland, NJ', <Cite key="c" ids={['reg_nebius']} />],
-            ]} />
+            <NumbersTable cols={['Buyer → neocloud', 'Contract value', 'Terms', 'Source']}
+              rows={NEO_DEALS.map((d) => [`${d.buyer} → ${d.neo}`, d.value, d.terms, <Cite key="c" ids={d.src} />])} />
           </ChartFrame>
         </Card>
         <Card id="neoCards">

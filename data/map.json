@@ -1,70 +1,74 @@
 {
  "updated": "2026-11-18",
- "hubs": [
-  {
-   "name": "Northern Virginia",
-   "lat": 39.04,
-   "lon": -77.49,
-   "mw": 4039.6,
-   "uc": 2078.2,
-   "ucNote": "H1 2025",
-   "src": [
-    "cbre_nova",
-    "globest"
-   ]
-  },
-  {
-   "name": "Atlanta",
-   "lat": 33.75,
-   "lon": -84.39,
-   "mw": 1459.2,
-   "uc": 2076,
-   "ucNote": "end 2025",
-   "src": [
-    "cbre_nova",
-    "cbre_atl"
-   ]
-  },
-  {
-   "name": "Dallas–Fort Worth",
-   "lat": 32.9,
-   "lon": -97.04,
-   "mw": 1067.3,
-   "src": [
-    "cbre_nova"
-   ]
-  },
-  {
-   "name": "Chicago",
-   "lat": 41.88,
-   "lon": -87.63,
-   "mw": 904.6,
-   "src": [
-    "cbre_nova"
-   ]
-  },
-  {
-   "name": "Phoenix",
-   "lat": 33.45,
-   "lon": -112.07,
-   "mw": 807.3,
-   "src": [
-    "cbre_nova"
-   ]
-  },
-  {
-   "name": "Silicon Valley",
-   "lat": 37.37,
-   "lon": -121.96,
-   "mw": 489.2,
-   "uc": 144,
-   "ucNote": "end 2025",
-   "src": [
-    "cbre_nova",
-    "cbre_sv"
-   ]
-  }
- ],
+ "hubs": {
+  "metric": "market_inventory_mw",
+  "as_of": "2025-12-31",
+  "rows": [
+   {
+    "name": "Northern Virginia",
+    "lat": 39.04,
+    "lon": -77.49,
+    "mw": 4039.6,
+    "uc": 2078.2,
+    "ucNote": "H1 2025",
+    "src": [
+     "cbre_nova",
+     "globest"
+    ]
+   },
+   {
+    "name": "Atlanta",
+    "lat": 33.75,
+    "lon": -84.39,
+    "mw": 1459.2,
+    "uc": 2076,
+    "ucNote": "end 2025",
+    "src": [
+     "cbre_nova",
+     "cbre_atl"
+    ]
+   },
+   {
+    "name": "Dallas–Fort Worth",
+    "lat": 32.9,
+    "lon": -97.04,
+    "mw": 1067.3,
+    "src": [
+     "cbre_nova"
+    ]
+   },
+   {
+    "name": "Chicago",
+    "lat": 41.88,
+    "lon": -87.63,
+    "mw": 904.6,
+    "src": [
+     "cbre_nova"
+    ]
+   },
+   {
+    "name": "Phoenix",
+    "lat": 33.45,
+    "lon": -112.07,
+    "mw": 807.3,
+    "src": [
+     "cbre_nova"
+    ]
+   },
+   {
+    "name": "Silicon Valley",
+    "lat": 37.37,
+    "lon": -121.96,
+    "mw": 489.2,
+    "uc": 144,
+    "ucNote": "end 2025",
+    "src": [
+     "cbre_nova",
+     "cbre_sv"
+    ]
+   }
+  ]
+ },
  "events": [
   {
    "id": "prineville",

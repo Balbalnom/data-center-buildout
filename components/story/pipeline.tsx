@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { fmtDate } from '@/lib/data';
+import { fmtDate, INCENTIVE, INCENTIVE_SRC, LEGIS_2026, OPPO, OPPO_GROUPS } from '@/lib/data';
 import { CHANGES, PCAT, STAGES } from '@/lib/stages';
 import { policyCounts } from '@/lib/viz/state-map';
 import { caseEvents } from '@/lib/viz/case';
@@ -63,8 +63,8 @@ export function Pipeline() {
         <Card id="policyList">
           <CardLabel>What the map shows</CardLabel>
           <p className="mb-2.5 mt-0 text-sm text-ink-2">
-            38 states give data centers a dedicated tax break, almost always a sales-tax exemption on servers and equipment{' '}
-            <Cite ids={['ncsl', 'ncsl_table']} />. In 2026 several states began to pull back:
+            {INCENTIVE.length} states give data centers a dedicated tax break, almost always a sales-tax exemption on servers and equipment{' '}
+            <Cite ids={INCENTIVE_SRC} />. In 2026 several states began to pull back:
           </p>
           <ul className="m-0 grid gap-2 pl-[18px] text-sm text-ink-2">
             {Object.entries(CHANGES).map(([k, v]) => (
@@ -94,10 +94,15 @@ export function Pipeline() {
       <SubHead num="3c">The eight gates a project passes through</SubHead>
       <PipelineGates />
       <div id="oppo" className="mt-3.5 grid grid-cols-1 gap-3 min-[421px]:grid-cols-2 min-[961px]:grid-cols-4">
-        <Stat big="75 · $130B">Projects blocked or delayed in Q1 2026, a record quarter <Cite ids={['dcw_q1']} /></Stat>
-        <Stat big="45 · $68B">Projects blocked or delayed in Q2 2026 <Cite ids={['dcw_q2']} /></Stat>
-        <Stat big="843 groups">Local opposition groups in 49 states (all but Hawaii), Sep 2026 <Cite ids={['dcw_q2']} /></Stat>
-        <Stat big="15 states">Considered data center moratoriums or bans in 2026 <Cite ids={['ncsl2']} /></Stat>
+        {OPPO.map((q) => (
+          <Stat key={q.q} big={`${q.projects} · $${q.value_b}B`}>
+            Projects blocked or delayed in {q.q}{q.record ? ', a record quarter' : ''} <Cite ids={q.src} />
+          </Stat>
+        ))}
+        <Stat big={`${OPPO_GROUPS.n} groups`}>
+          Local opposition groups in {OPPO_GROUPS.states} states (all but {OPPO_GROUPS.missing}), {OPPO_GROUPS.as_of} <Cite ids={OPPO_GROUPS.src} />
+        </Stat>
+        <Stat big={`${LEGIS_2026.moratorium_states} states`}>Considered data center moratoriums or bans in 2026 <Cite ids={LEGIS_2026.src} /></Stat>
       </div>
 
       <SubHead num="3d">One project, start to finish: the Prince William Digital Gateway</SubHead>

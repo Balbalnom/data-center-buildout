@@ -1,5 +1,12 @@
 {
  "updated": "2026-11-18",
+ "metric": "capex_usd_b",
+ "total_of": [
+  "Amazon",
+  "Google",
+  "Meta",
+  "Microsoft"
+ ],
  "companies": [
   {
    "co": "Amazon",

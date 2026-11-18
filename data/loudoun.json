@@ -1,0 +1,24 @@
+{
+ "updated": "2026-11-18",
+ "metric": "budget_share_pct",
+ "rows": [
+  {
+   "fy": "FY2026",
+   "v": 39,
+   "amount": "$1.2B",
+   "k": "m",
+   "src": [
+    "loudoun"
+   ]
+  },
+  {
+   "fy": "FY2027",
+   "v": 40,
+   "amount": "$1.3B",
+   "k": "p",
+   "src": [
+    "loudoun"
+   ]
+  }
+ ]
+}

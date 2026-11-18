@@ -1,0 +1,65 @@
+{
+ "updated": "2026-11-18",
+ "metrics": {
+  "dc_electricity_twh": {
+   "label": "Data center electricity use",
+   "unit": "TWh per year",
+   "definition": "Electricity consumed by US data centers in a year, as estimated by Berkeley Lab in its 2024 report to Congress."
+  },
+  "share_us_electricity": {
+   "label": "Share of US electricity",
+   "unit": "% of total US electricity use",
+   "definition": "Data center electricity use as a share of all US electricity use. Berkeley Lab and BloombergNEF estimate it with different methods, so each point is labeled by source."
+  },
+  "installed_gw": {
+   "label": "Installed data center capacity",
+   "unit": "GW",
+   "definition": "US data center capacity online, BloombergNEF base case. Forecast years are projections."
+  },
+  "capex_usd_b": {
+   "label": "Capital expenditure",
+   "unit": "US$ billions, nominal, calendar year",
+   "definition": "Company-wide capital spending as reported, or as guided for the coming year. It includes spending that is not on data centers; for Amazon that includes warehouses and logistics."
+  },
+  "market_inventory_mw": {
+   "label": "Market inventory",
+   "unit": "MW",
+   "definition": "Data center inventory in a metro market at the end of 2025 as reported by CBRE, using CBRE's own definition of inventory. Under-construction capacity is shown separately."
+  },
+  "pjm_capacity_cost_b": {
+   "label": "PJM capacity cost",
+   "unit": "US$ billions per delivery year (June to May)",
+   "definition": "Total cost of PJM's base residual capacity auction for a delivery year, as published by PJM."
+  },
+  "pjm_clearing_price": {
+   "label": "PJM capacity price",
+   "unit": "$ per MW-day",
+   "definition": "RTO-wide clearing price in PJM's base residual capacity auction."
+  },
+  "budget_share_pct": {
+   "label": "Share of county budget",
+   "unit": "% of Loudoun County's total budget",
+   "definition": "Share of Loudoun County's budget funded by data center real and personal property taxes, as stated by the county. FY2027 is the county's projection."
+  },
+  "contract_value_b": {
+   "label": "Neocloud contract value",
+   "unit": "US$ billions, nominal, over the contract term",
+   "definition": "Disclosed total value of capacity contracts between a buyer and a neocloud. Options the buyer may not exercise are shown separately."
+  },
+  "disrupted_projects": {
+   "label": "Projects blocked or delayed",
+   "unit": "projects per quarter, and their announced investment",
+   "definition": "Data center projects blocked or delayed by local opposition in a quarter, as counted by Data Center Watch. Blocked and delayed projects are counted together."
+  },
+  "opposition_groups": {
+   "label": "Local opposition groups",
+   "unit": "groups",
+   "definition": "Local groups organized against data center projects, as counted by Data Center Watch."
+  },
+  "incentive_states": {
+   "label": "States with data center incentives",
+   "unit": "states",
+   "definition": "States with a tax incentive written specifically for data centers, usually a sales-tax exemption on equipment, per NCSL's table."
+  }
+ }
+}
