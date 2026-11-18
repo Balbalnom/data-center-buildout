@@ -1,4 +1,5 @@
-import { METRICS, SOURCES, type SourceType } from '@/lib/data';
+import { CORRECTIONS, fmtDate, METRICS, SOURCES, type SourceType } from '@/lib/data';
+import { Cite } from '@/components/cite';
 import { Badge } from '@/components/ui/badge';
 import { Section, SectionHead } from './primitives';
 
@@ -19,6 +20,16 @@ export function Sources() {
         <p><b>Source types.</b> Each source is labeled. <b>Official</b> means a government agency, a government lab, or the company&apos;s own release or filing. <b>Research</b> means an independent or nonpartisan research organization: BloombergNEF, Epoch AI, NCSL, S&amp;P Global or Data Center Watch. Berkeley Lab is a Department of Energy lab, so it is labeled Official. <b>Industry data</b> means CBRE&apos;s market reports. <b>News</b> and <b>Trade press</b> mean established news outlets and industry publications. Company spending figures come from earnings releases and calls, as reported by those outlets. Blog and aggregator sources used in earlier drafts have been replaced.</p>
         <p><b>Not shown.</b> Hillsboro and New York Tri-State are primary CBRE markets, but they are omitted because their end-2025 inventory was not in the sources used here.</p>
       </div>
+      <h3 className="mb-2 mt-6 text-[17px] font-bold">Corrections</h3>
+      <p className="mb-3 mt-0 max-w-[80ch] text-sm text-ink-2">Every correction to a published figure or claim, newest first.</p>
+      <ul id="corrections" className="mb-6 grid max-w-[80ch] list-none gap-2 p-0 text-[13px] text-ink-2">
+        {CORRECTIONS.map((c, i) => (
+          <li key={i} className="grid grid-cols-[96px_minmax(0,1fr)] gap-3">
+            <span className="font-mono text-[12px] text-foreground">{fmtDate(c.date)}</span>
+            <span>{c.what} <Cite ids={c.src} /></span>
+          </li>
+        ))}
+      </ul>
       <h3 className="mb-2 mt-6 text-[17px] font-bold">Definitions</h3>
       <p className="mb-3 mt-0 max-w-[80ch] text-sm text-ink-2">
         What each chart measures. Figures with different definitions are never combined in one series.

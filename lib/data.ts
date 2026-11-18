@@ -12,6 +12,7 @@ import loudounJson from '@/data/loudoun.json';
 import oppoJson from '@/data/opposition.json';
 import policyJson from '@/data/policy.json';
 import defsJson from '@/data/definitions.json';
+import corrJson from '@/data/corrections.json';
 
 export type SourceType = 'official' | 'research' | 'industry' | 'news' | 'trade' | 'legal';
 export interface Source { id: string; title: string; url: string; type: SourceType; relay?: boolean; original?: string }
@@ -65,6 +66,7 @@ export const INCENTIVE_SRC = as<string[]>(policyJson.incentive.src);
 export const CHANGES = as<Record<string, PolicyChange>>(policyJson.changes);
 export const LEGIS_2026 = as<{ rollback_states: number; moratorium_states: number; src: string[] }>(policyJson.legislation_2026);
 export const METRICS = as<Record<string, Metric>>(defsJson.metrics);
+export const CORRECTIONS = as<{ date: string; what: string; src?: string[] }[]>(corrJson.entries);
 
 // Source number = position in sources.json, starting at 1.
 export const SIDX: Record<string, number> = Object.fromEntries(SOURCES.map((s, i) => [s.id, i + 1]));

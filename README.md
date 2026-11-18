@@ -31,6 +31,14 @@ An interactive visual story about US data centers: how fast they are growing, ho
 - **Charts:** D3 7 drawing modules in `lib/viz`, each wrapped by a small client component in `components/viz`. The 3D map is three.js 0.160, loaded only in the browser.
 - **Geometry:** US states from `us-atlas` (Census Bureau cartographic boundaries) via `topojson-client`.
 - **Data:** `data/*.json` is the single source of truth (sources, map, growth, capex, case study, PJM, chains). It is bundled at build time, so a data update is a normal commit and deploy.
+- **Data quality** (`scripts/validate.mjs`, runs in CI):
+  - every series names a metric defined in `data/definitions.json`, and totals and headline wording are computed from the rows (`lib/facts.ts`);
+  - figures carry evidence: a short verbatim quote (or a table location and the value as shown), the source and the date checked;
+  - claims about named companies and sites need an official, legal or research source, or two independent ones;
+  - map points must fall inside the state they name;
+  - `scripts/quality-baseline.json` is a ratchet: evidence coverage can only go up and weak claims only down. `node scripts/validate.mjs --report` lists what to fix next.
+- **Source check** (`scripts/verify-sources.mjs`, monthly workflow): visits every source, confirms recorded quotes are still on the page, looks up Internet Archive copies, and opens or updates a "Monthly source check" issue. It changes nothing in the repo.
+- **Corrections:** `data/corrections.json` is shown on the page under Sources and method, newest first.
 - **Citations:** `<Cite ids={['source_id']} />` renders a numbered link into the source list. `scripts/validate.mjs` fails the build if any id is unknown or a citation has no ids.
 - **Runtime:** Node 26 (Active LTS), pinned in `.nvmrc` and `engines`, so Vercel and CI build on the same version. Dependencies are locked in `package-lock.json` and installed with `npm ci`; the Lockfile workflow refreshes it when `package.json` changes, and Dependabot proposes weekly updates as PRs.
 - **Safe text:** chart tooltips are built with an `html` template tag (`lib/viz/tip.ts`) that escapes every data value, and the validator rejects `<` or `>` anywhere in `data/*.json`, so imported text can't inject markup.

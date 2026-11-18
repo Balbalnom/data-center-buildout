@@ -1,0 +1,42 @@
+{
+ "updated": "2026-11-18",
+ "entries": [
+  {
+   "date": "2026-11-18",
+   "what": "The Colossus 2 marker sat just across the state line in Mississippi. It now marks the Tulane Road site in Memphis, Tennessee. xAI's newer buildings across the line in Southaven, Mississippi, are not plotted yet."
+  },
+  {
+   "date": "2026-11-18",
+   "what": "The PJM chart was relabeled. Its figures are cleared megawatts times the clearing price, which PJM says is not exactly what consumers pay. It had been described as total capacity cost flowing into retail bills.",
+   "src": [
+    "pjm_mrc"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "what": "The Q1 2026 count of blocked or delayed projects is now shown as at least 75, as Data Center Watch states it.",
+   "src": [
+    "dcw_q1"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "what": "The source for the Q2 2026 opposition counts is now labeled secondhand: Insurance Journal republishes a Bloomberg story.",
+   "src": [
+    "dcw_q2"
+   ]
+  },
+  {
+   "date": "2026-11-17",
+   "what": "Anthropic leases Colossus 1, not Colossus 2. Crusoe's 900 MW of on-site power is for the new Microsoft campus. Project Rainier came online in Oct 2025. Marion County's project was withdrawn in Jun 2026."
+  },
+  {
+   "date": "2026-11-17",
+   "what": "Amazon's link to Tucson's Project Blue now runs through the developer, Beale Infrastructure. Amazon was the reported end user, and AWS said it had no commitments."
+  },
+  {
+   "date": "2026-11-17",
+   "what": "Blog and aggregator sources were replaced with original reporting and company releases."
+  }
+ ]
+}

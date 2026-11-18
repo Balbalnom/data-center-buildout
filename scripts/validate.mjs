@@ -73,6 +73,14 @@ const walkMetric = (o, where) => {
 for (const f of FILES) if (f !== 'definitions' && D[f]) walkMetric(D[f], f);
 for (const id of Object.keys(METRICS)) if (!usedMetrics.has(id)) warn(`definitions: metric ${id} is not used by any data file`);
 
+// --- corrections log: dated, written out, newest first
+const corr = D.corrections?.entries ?? [];
+corr.forEach((c, i) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.date ?? '')) err(`corrections[${i}]: date must be YYYY-MM-DD`);
+  if (!c.what || c.what.length < 30) err(`corrections[${i}]: describe what changed`);
+  if (i && c.date > corr[i - 1].date) err(`corrections[${i}]: entries must be newest first`);
+});
+
 // --- evidence: the passage each figure came from (see docs/data.md)
 // Each row with "src" may carry evidence: [{src, quote | (locator + shown), accessed, archive?, note?}]
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -82,7 +90,7 @@ const unevidenced = [];
 const walkEvidence = (o, where) => {
   if (Array.isArray(o)) return o.forEach((v, i) => walkEvidence(v, `${where}[${i}]`));
   if (!o || typeof o !== 'object') return;
-  if (Array.isArray(o.src) && where.split('.')[0] !== 'sources') {
+  if (Array.isArray(o.src) && !['sources', 'corrections'].includes(where.split('.')[0])) {
     sourcedRows++;
     if (Array.isArray(o.evidence) && o.evidence.length) evidencedRows++; else unevidenced.push(where);
   }
