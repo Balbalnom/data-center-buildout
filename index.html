@@ -313,7 +313,7 @@ footer{padding:28px 0 50px;color:var(--ink-3);font-size:12px}
   <h3 class="subhead"><span class="sec-num">5b</span> Neoclouds: the rental layer between big tech and the site</h3>
   <p class="lede" style="margin:0 0 12px">A neocloud is a company that rents out AI computing (GPU servers) instead of selling general cloud services. Big tech companies sign multi-year contracts with them for capacity they have not built themselves. The neoclouds, in turn, mostly lease their buildings from data center landlords, several of them former crypto miners. That adds one or two more companies between the end user and the county.</p>
   <div class="neo-grid">
-    <div class="card"><div class="chart" id="chNeo"><h4>Big tech has committed more than $100B to two neoclouds</h4><p class="sub">Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Contracts run about five to seven years.</p></div></div>
+    <div class="card"><div class="chart" id="chNeo"><h4>Four contracts with two neoclouds are worth up to about $104B</h4><p class="sub">Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Where disclosed, the contracts run to 2031 or 2032.</p></div></div>
     <div class="card" id="neoCards"></div>
   </div>
 </section>
@@ -1216,7 +1216,7 @@ const NODES = [
  {id:'vineland', label:'Vineland, NJ', col:'site', status:'planned'},
  {id:'fwwi', label:'Fairwater · Mount Pleasant, WI', col:'site', status:'built', gap:true},
  {id:'fwatl', label:'Fairwater · Atlanta area, GA', col:'site', status:'built'},
- {id:'abilene2', label:'Crusoe 900 MW campus · Abilene, TX', col:'site', status:'planned'},
+ {id:'abilene2', label:'Microsoft campus · Abilene, TX', col:'site', status:'planned'},
  {id:'abilene', label:'Stargate · Abilene, TX', col:'site', status:'built'},
  {id:'effing', label:'Effingham County, GA', col:'site', status:'approved'},
  {id:'rainier', label:'Project Rainier · New Carlisle, IN', col:'site', status:'built', gap:true},
@@ -1256,7 +1256,7 @@ const LINKS = [
  ['OpenAI','effing','owns','The local development authority signed an NDA with OpenAI', ['effingham']],
  ['Amazon','rainier','owns','Amazon\'s $11B campus, activated Oct 2025', ['dcmag_rainier','epoch']],
  ['Anthropic','rainier','rent','Anthropic trains and runs Claude on about 500,000 Trainium2 chips here', ['dcmag_rainier','epoch']],
- ['Amazon','tucson','rent','Project Blue was AWS-linked; AWS said it had no commitments', ['tucson','tucson2']],
+ ['Amazon','beale','rent','Project Blue was AWS-linked: Amazon was the reported end user of Beale\'s project, though AWS said it had no commitments', ['tucson','tucson2']],
  ['beale','tucson','dev','Developer; would have made a $100M reclaimed-water investment', ['tucson']],
  ['xAI','col1','owns','Brought online Sep 2024', ['fortune_col']],
  ['Anthropic','col1','rent','Anthropic has leased all of Colossus 1 (about 300 MW) since May 2026', ['toms_col','gulf_col']],
@@ -1273,7 +1273,7 @@ const LINKS = [
 const LTYPE = {
  owns:{label:'Owns or operates', dash:null},
  rent:{label:'Rents or leases from', dash:'7 4'},
- dev:{label:'Builds it', dash:'2 4'},
+ dev:{label:'Builds it', dash:'9 3 2 3'},
  llc:{label:'Files through an LLC or NDA', dash:'1 5'},
 };
 const SITE_ST = {built:'ONLINE', planned:'BUILDING', approved:'IN PROCESS', blocked:'STOPPED'};
@@ -1309,7 +1309,14 @@ const SITE_ST = {built:'ONLINE', planned:'BUILDING', approved:'IN PROCESS', bloc
     svg.append('line').attr('x1',c.x).attr('x2',c.x+c.w).attr('y1',27).attr('y2',27).attr('stroke','#26303c');
   });
   const ex = n => { const c=colOf(n.col); return {l:c.x, r:c.x+c.w}; };
-  const pathOf = l => { const x1=ex(l.s).r, x2=ex(l.t).l, y1=l.s.y, y2=l.t.y, dx=(x2-x1)*.5; return `M${x1},${y1}C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`; };
+  const CI = k => NCOL.findIndex(c=>c.key===k);
+  const pathOf = l => {
+    const x1=ex(l.s).r, x2=ex(l.t).l, y1=l.s.y, y2=l.t.y;
+    if (CI(l.t.col)-CI(l.s.col) > 1){ // skip: bend inside the first gap, then run level past the middle boxes
+      const xm = NCOL[CI(l.s.col)+1].x + 10, dx=(xm-x1)*.6;
+      return `M${x1},${y1}C${x1+dx},${y1} ${xm-dx},${y2} ${xm},${y2}L${x2},${y2}`;
+    }
+    const dx=(x2-x1)*.5; return `M${x1},${y1}C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`; };
   const colorOf = l => CO[l.s.id] || (l.s.kind==='neo' ? NEO_C : '#8a939e');
   const lg = svg.append('g').attr('fill','none');
   const link = lg.selectAll('path.link').data(links).join('path').attr('class','link').attr('d',pathOf)
