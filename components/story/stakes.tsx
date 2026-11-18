@@ -23,13 +23,13 @@ export function Stakes() {
           <SideHead>What residents and opponents point to</SideHead>
           <Card>
             <ChartFrame id="chPjm"
-              title={`Grid capacity costs in the 13-state PJM region rose about ${pjm.jump.word} in two years`}
-              sub={`Total capacity cost by delivery year, billions of dollars (PJM). These costs flow into retail electric bills. For ${pjm.last.yr} the grid's independent market monitor attributed $${pjm.last.dc}B, or ${pjm.dcSharePct}%, to data center load.`}>
+              title={`The value of the 13-state PJM grid's capacity auction rose about ${pjm.jump.word} in two years`}
+              sub={`Cleared megawatts times the clearing price, by delivery year, billions of dollars (PJM). PJM notes this is not exactly what consumers pay, because some capacity is covered by bilateral contracts or self-supply. For ${pjm.last.yr} the grid's independent market monitor attributed $${pjm.last.dc}B of these costs, ${pjm.dcSharePct}%, to data center load.`}>
               <PjmChart />
               <p className="mb-0 mt-1 text-xs text-muted-foreground">
                 <Cite ids={pjm.last.src} /> The monitor said about ${pjm.last.dc_unbuilt}B of that ${pjm.last.dc}B came from data centers forecast but not yet built <Cite ids={['ud_imm']} />.
               </p>
-              <NumbersTable cols={['Delivery year', 'Price ($/MW-day)', 'Total cost', 'Source']}
+              <NumbersTable cols={['Delivery year', 'Price ($/MW-day)', 'Auction value', 'Source']}
                 rows={PJM.map((d) => [d.yr, d.p.toFixed(2), `$${d.c}B${d.dc ? ` (data centers $${d.dc}B)` : ''}`,
                   <Cite key="c" ids={d.src} />])} />
             </ChartFrame>

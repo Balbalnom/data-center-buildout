@@ -9,6 +9,13 @@
     "k": "m",
     "src": [
      "lbnl"
+    ],
+    "evidence": [
+     {
+      "src": "lbnl",
+      "quote": "The total data center electricity usage climbed from 58 TWh in 2014 to 176 TWh in 2023",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -19,6 +26,14 @@
     "approx": true,
     "src": [
      "lbnl_pdf"
+    ],
+    "evidence": [
+     {
+      "src": "lbnl_pdf",
+      "quote": "U.S. data center annual energy use remained stable between 2014–2016 at about 60 TWh",
+      "locator": "p. 6",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -27,6 +42,14 @@
     "k": "m",
     "src": [
      "lbnl_pdf"
+    ],
+    "evidence": [
+     {
+      "src": "lbnl_pdf",
+      "quote": "by 2018 data centers consumed about 76 TWh, representing 1.9% of total annual U.S. electricity consumption",
+      "locator": "p. 6",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -35,6 +58,14 @@
     "k": "m",
     "src": [
      "lbnl_pdf"
+    ],
+    "evidence": [
+     {
+      "src": "lbnl_pdf",
+      "quote": "reaching 176 TWh by 2023, representing 4.4% of total U.S. electricity consumption",
+      "locator": "p. 7",
+      "accessed": "2026-11-18"
+     }
     ]
    }
   ],
@@ -45,6 +76,14 @@
    "k": "p",
    "src": [
     "lbnl_pdf"
+   ],
+   "evidence": [
+    {
+     "src": "lbnl_pdf",
+     "quote": "with the low and high end of roughly 325 and 580 TWh in 2028",
+     "locator": "p. 7",
+     "accessed": "2026-11-18"
+    }
    ]
   }
  },
@@ -58,6 +97,14 @@
     "by": "LBNL",
     "src": [
      "lbnl_pdf"
+    ],
+    "evidence": [
+     {
+      "src": "lbnl_pdf",
+      "quote": "by 2018 data centers consumed about 76 TWh, representing 1.9% of total annual U.S. electricity consumption",
+      "locator": "p. 6",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -67,6 +114,14 @@
     "by": "LBNL",
     "src": [
      "lbnl_pdf"
+    ],
+    "evidence": [
+     {
+      "src": "lbnl_pdf",
+      "quote": "reaching 176 TWh by 2023, representing 4.4% of total U.S. electricity consumption",
+      "locator": "p. 7",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -76,6 +131,13 @@
     "by": "BNEF",
     "src": [
      "blaw"
+    ],
+    "evidence": [
+     {
+      "src": "blaw",
+      "quote": "up from 5.9% today, according to BloombergNEF.",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -86,7 +148,14 @@
     "src": [
      "bgov12"
     ],
-    "approx": true
+    "approx": true,
+    "evidence": [
+     {
+      "src": "bgov12",
+      "quote": "That compares with an estimated 12% in 2030, it said in a report Tuesday.",
+      "accessed": "2026-11-18"
+     }
+    ]
    },
    {
     "y": 2035,
@@ -96,7 +165,14 @@
     "src": [
      "blaw"
     ],
-    "approx": true
+    "approx": true,
+    "evidence": [
+     {
+      "src": "blaw",
+      "quote": "Data centers in the US will account for about 20% of the nation's electricity consumption in 2035",
+      "accessed": "2026-11-18"
+     }
+    ]
    }
   ],
   "range": {
@@ -107,6 +183,14 @@
    "by": "LBNL",
    "src": [
     "lbnl_pdf"
+   ],
+   "evidence": [
+    {
+     "src": "lbnl_pdf",
+     "quote": "This annual energy use also represents 6.7% to 12.0% of total U.S. electricity consumption forecasted for 2028.",
+     "locator": "p. 7",
+     "accessed": "2026-11-18"
+    }
    ]
   }
  },
@@ -119,6 +203,13 @@
     "k": "m",
     "src": [
      "bnef47"
+    ],
+    "evidence": [
+     {
+      "src": "bnef47",
+      "quote": "The total installed data-center capacity in the US reaches 194 gigawatts in 2035 from 47GW in 2025",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -127,6 +218,13 @@
     "k": "p",
     "src": [
      "bnef"
+    ],
+    "evidence": [
+     {
+      "src": "bnef",
+      "quote": "BloombergNEF’s forecasted 2030 installed US data center capacity is now 118 gigawatts (GW)",
+      "accessed": "2026-11-18"
+     }
     ]
    },
    {
@@ -135,6 +233,13 @@
     "k": "p",
     "src": [
      "bnef"
+    ],
+    "evidence": [
+     {
+      "src": "bnef",
+      "quote": "We expect 194GW of data centers to be online in the US by 2035",
+      "accessed": "2026-11-18"
+     }
     ]
    }
   ],
@@ -145,6 +250,13 @@
    "src": [
     "bnef",
     "toms"
+   ],
+   "evidence": [
+    {
+     "src": "toms",
+     "quote": "BNEF's December outlook put 2035 demand at 106 GW",
+     "accessed": "2026-11-18"
+    }
    ]
   }
  }

@@ -20,11 +20,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
 
-      - name: Data integrity (sources, citations, chain links, map events)
-        run: node scripts/validate.mjs
-
       - name: Install dependencies (exact versions from package-lock.json)
         run: npm ci --no-audit --no-fund
+
+      - name: Data integrity (sources, citations, metrics, evidence, sourcing strength, locations)
+        run: node scripts/validate.mjs --report
 
       - name: Known vulnerabilities in production dependencies
         run: npm audit --omit=dev --audit-level=high

@@ -95,7 +95,7 @@ export function Pipeline() {
       <PipelineGates />
       <div id="oppo" className="mt-3.5 grid grid-cols-1 gap-3 min-[421px]:grid-cols-2 min-[961px]:grid-cols-4">
         {OPPO.map((q) => (
-          <Stat key={q.q} big={`${q.projects} · $${q.value_b}B`}>
+          <Stat key={q.q} big={`${q.projects}${q.at_least ? '+' : ''} · $${q.value_b}B`}>
             Projects blocked or delayed in {q.q}{q.record ? ', a record quarter' : ''} <Cite ids={q.src} />
           </Stat>
         ))}

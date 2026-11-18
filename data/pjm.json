@@ -9,6 +9,14 @@
    "c": 3.9,
    "src": [
     "pjm_mrc"
+   ],
+   "evidence": [
+    {
+     "src": "pjm_mrc",
+     "locator": "p. 4, Overall auction results table",
+     "shown": "$50.00 | $3.9",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -17,6 +25,14 @@
    "c": 2.2,
    "src": [
     "pjm_mrc"
+   ],
+   "evidence": [
+    {
+     "src": "pjm_mrc",
+     "locator": "p. 4, Overall auction results table",
+     "shown": "$34.13 | $2.2",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -25,6 +41,14 @@
    "c": 2.2,
    "src": [
     "pjm_mrc"
+   ],
+   "evidence": [
+    {
+     "src": "pjm_mrc",
+     "locator": "p. 4, Overall auction results table",
+     "shown": "$28.92 | $2.2",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -33,6 +57,14 @@
    "c": 14.7,
    "src": [
     "pjm_mrc"
+   ],
+   "evidence": [
+    {
+     "src": "pjm_mrc",
+     "locator": "p. 4, Overall auction results table",
+     "shown": "$269.92 | $14.7",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -41,6 +73,14 @@
    "c": 16.1,
    "src": [
     "pjm_mrc"
+   ],
+   "evidence": [
+    {
+     "src": "pjm_mrc",
+     "locator": "p. 4, Overall auction results table",
+     "shown": "$329.17 | $16.1",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -52,7 +92,25 @@
     "pjm_mrc",
     "ud_imm"
    ],
-   "dc_unbuilt": 6.2
+   "dc_unbuilt": 6.2,
+   "evidence": [
+    {
+     "src": "pjm_mrc",
+     "locator": "p. 4, Overall auction results table",
+     "shown": "$333.44 | $16.4",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "ud_imm",
+     "quote": "Data center load accounted for $6.5 billion, or 40%, of the $16.4 billion in costs",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "ud_imm",
+     "quote": "About $6.2 billion of those costs is related to data centers that haven't been built",
+     "accessed": "2026-11-18"
+    }
+   ]
   }
  ]
 }

@@ -27,9 +27,9 @@
    "definition": "Data center inventory in a metro market at the end of 2025 as reported by CBRE, using CBRE's own definition of inventory. Under-construction capacity is shown separately."
   },
   "pjm_capacity_cost_b": {
-   "label": "PJM capacity cost",
+   "label": "PJM capacity auction value",
    "unit": "US$ billions per delivery year (June to May)",
-   "definition": "Total cost of PJM's base residual capacity auction for a delivery year, as published by PJM."
+   "definition": "Cleared megawatts times the clearing price in PJM's base residual capacity auction, as published by PJM. PJM notes this is not exactly what consumers pay, because some capacity is covered by bilateral contracts or self-supply."
   },
   "pjm_clearing_price": {
    "label": "PJM capacity price",

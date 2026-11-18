@@ -31,7 +31,7 @@ export interface ChainNode { id: string; label: string; col: ColKey; kind?: stri
 export type LinkType = 'owns' | 'rent' | 'dev' | 'llc' | 'supply' | 'invest';
 export interface NeoDeal { buyer: string; neo: string; base: number; opt: number; label: string; value: string; terms: string; src: string[] }
 export interface BudgetRow { fy: string; v: number; amount: string; k: Kind; src: string[] }
-export interface Quarter { q: string; projects: number; value_b: number; record?: boolean; src: string[] }
+export interface Quarter { q: string; projects: number; value_b: number; record?: boolean; at_least?: boolean; src: string[] }
 export type PolicyCat = 'incentive' | 'paused' | 'cut' | 'tax' | 'moratorium' | 'none';
 export interface PolicyChange { c: PolicyCat; note: string; src: string[] }
 export interface Metric { label: string; unit: string; definition: string }

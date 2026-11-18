@@ -655,7 +655,9 @@
    "id": "dcw_q2",
    "title": "Insurance Journal (Bloomberg), Data Center Watch Q2 2026: 45 projects, $68B, 843 groups, Sep 21, 2026",
    "url": "https://www.insurancejournal.com/news/national/2026/09/21/886238.htm",
-   "type": "news"
+   "type": "news",
+   "relay": true,
+   "original": "Bloomberg"
   },
   {
    "id": "cw_q3",

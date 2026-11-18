@@ -40,7 +40,7 @@ export function drawCapex(el: HTMLElement) {
 export function drawPjm(el: HTMLElement) {
   const W = 560, H = 268, m = { t: 40, r: 12, b: 44, l: 40 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('role', 'img').attr('aria-label', 'Bar chart of PJM capacity costs by delivery year');
+    .attr('role', 'img').attr('aria-label', 'Bar chart of PJM capacity auction value by delivery year');
   const x = d3.scaleBand().domain(PJM.map((d) => d.yr)).range([m.l, W - m.r]).padding(0.28);
   const y = d3.scaleLinear().domain([0, 18]).range([H - m.b, m.t]);
   svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
@@ -61,14 +61,14 @@ export function drawPjm(el: HTMLElement) {
     svg.append('text').attr('x', X + bw / 2).attr('y', H - m.b + 30).attr('text-anchor', 'middle').attr('fill', '#7f8a97')
       .style('font-family', MONO).attr('font-size', 10).text(`$${d.p.toFixed(0)}/MW-day`);
     svg.append('rect').attr('x', X - 4).attr('y', m.t).attr('width', bw + 8).attr('height', H - m.b - m.t).attr('fill', 'transparent')
-      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Total cost $${d.c}B${d.dc ? html`<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Auction value $${d.c}B${d.dc ? html`<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
   const lg = svg.append('g').attr('transform', `translate(${m.l + 4},14)`).attr('font-size', 12).attr('fill', '#b4bcc6');
   lg.append('rect').attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#3987e5');
-  lg.append('text').attr('x', 15).text('Total capacity cost');
-  lg.append('rect').attr('x', 140).attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#d95926');
-  lg.append('text').attr('x', 155).text('Share attributed to data centers, 2027/28');
+  lg.append('text').attr('x', 15).text('Auction value (cleared MW × price)');
+  lg.append('rect').attr('x', 220).attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#d95926');
+  lg.append('text').attr('x', 235).text('Data center share, 2027/28');
 }
 
 export function drawLoudoun(el: HTMLElement) {

@@ -45,6 +45,13 @@
   "src": [
    "ncsl",
    "ncsl_table"
+  ],
+  "evidence": [
+   {
+    "src": "ncsl",
+    "quote": "In 38 states, the facilities receive dedicated tax incentives.",
+    "accessed": "2026-11-18"
+   }
   ]
  },
  "changes": {

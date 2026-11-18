@@ -1,0 +1,5 @@
+{
+  "_comment": "Quality ratchet. CI fails if evidence coverage drops or weak claims rise. Tighten these numbers whenever the data improves.",
+  "min_evidence_rows": 41,
+  "max_weak_claims": 23
+}

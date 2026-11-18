@@ -32,7 +32,7 @@ export function Header() {
             What {capex.companies.join(', ').replace(/, ([^,]*)$/, ' and $1')} plan to spend in 2026, sum of company guidance{' '}
             <Cite ids={CAPEX.filter((d) => capex.companies.includes(d.co)).flatMap((d) => d.src)} />
           </Stat>
-          <Stat big={`${oppo.first.projects} projects`}>
+          <Stat big={`${oppo.first.projects}${oppo.first.at_least ? '+' : ''} projects`}>
             Blocked or delayed by local opposition in {oppo.first.q}, about ${oppo.first.value_b}B <Cite ids={oppo.first.src} />
           </Stat>
         </div>

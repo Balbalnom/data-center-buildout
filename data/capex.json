@@ -20,6 +20,23 @@
    "src": [
     "freightwaves",
     "geekwire"
+   ],
+   "evidence": [
+    {
+     "src": "freightwaves",
+     "quote": "a sharp increase from roughly $131 billion spent in 2025",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "freightwaves",
+     "quote": "Amazon said it plans to invest about $200 billion in capital expenditures across the company in 2026",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "geekwire",
+     "quote": "we expect to invest about $200 billion in capital expenditures across Amazon in 2026",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -34,6 +51,18 @@
    "src": [
     "reuters_msft",
     "silicon_msft"
+   ],
+   "evidence": [
+    {
+     "src": "reuters_msft",
+     "quote": "Microsoft said it expects to spend $190 billion this calendar year",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "silicon_msft",
+     "quote": "She said the company anticipates spending $190 billion on capex this year, up 61% from the year before.",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -48,6 +77,19 @@
    "src": [
     "futuriom",
     "yahoo_goog"
+   ],
+   "evidence": [
+    {
+     "src": "yahoo_goog",
+     "quote": "raising full-year 2026 CapEx guidance to $180 billion to $190 billion from $175 billion to $185 billion",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "futuriom",
+     "quote": "more than doubling the $91 billion it spent in 2025",
+     "note": "This source rounds 2025 capex to $91 billion. The $91.4 billion shown still needs Alphabet's own earnings release.",
+     "accessed": "2026-11-18"
+    }
    ]
   },
   {
@@ -62,6 +104,18 @@
    "src": [
     "meta_q4",
     "yahoo_meta"
+   ],
+   "evidence": [
+    {
+     "src": "meta_q4",
+     "quote": "were $22.14 billion and $72.22 billion for the fourth quarter and full year 2025, respectively.",
+     "accessed": "2026-11-18"
+    },
+    {
+     "src": "yahoo_meta",
+     "quote": "raised its full-year 2026 capital expenditure guidance to $125 billion to $145 billion",
+     "accessed": "2026-11-18"
+    }
    ]
   }
  ]
