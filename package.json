@@ -1,0 +1,8 @@
+{
+  "name": "data-center-buildout",
+  "private": true,
+  "description": "Static site; package.json only supplies the Vercel middleware helper.",
+  "dependencies": {
+    "@vercel/functions": "latest"
+  }
+}

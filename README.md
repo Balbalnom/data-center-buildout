@@ -30,11 +30,20 @@ An interactive, single-page visual story about US data centers: how fast they ar
 - Libraries load from CDNs: three.js 0.160.0, d3 7.9.0, topojson 3.0.2, and the Datamaps 0.5.9 US state geometry.
 - Deploys as a static site on Vercel (`vercel.json`).
 
+## Access
+
+The whole site sits behind a shared username and password (HTTP Basic auth). `middleware.js` runs on Vercel before any file is served.
+
+- **Credentials:** set `SITE_USER` and `SITE_PASSWORD` in Vercel under Project → Settings → Environment Variables, for both Production and Preview, then redeploy. They are never stored in this repo.
+- **Fails closed:** if either variable is missing, the site returns 503 to everyone rather than going public.
+- **Changing the password:** update the variable and redeploy. Browsers may keep the old login until they are restarted.
+- **Search engines:** responses carry `noindex`.
+
 ## Local preview
 
 ```bash
 python3 -m http.server 8000
-# open http://localhost:8000
+# open http://localhost:8000  (the password gate only runs on Vercel)
 ```
 
 ## Deployment
