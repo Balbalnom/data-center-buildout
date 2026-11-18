@@ -2,7 +2,7 @@
 import * as d3 from 'd3';
 import { CASE, fmtDate, type CaseEvent } from '@/lib/data';
 import { STAGES } from '@/lib/stages';
-import { showTip, moveTip, hideTip, MONO } from './tip';
+import { showTip, moveTip, hideTip, html, MONO } from './tip';
 
 export type NumberedEvent = CaseEvent & { date: Date; n: number };
 
@@ -46,7 +46,7 @@ export function drawCase(el: SVGSVGElement) {
 
   const col = { adv: '#3987e5', stop: '#eef0f2', neu: '#151a21' };
   const gs = svg.append('g').selectAll('g').data(ev).join('g').attr('transform', (e) => `translate(${e.X},${e.Y})`)
-    .on('mouseenter', (e2: MouseEvent, e) => showTip(`<b>${e.disp || fmtDate(e.d)}</b> · ${STAGES[e.lane].t}<br>${e.t}`, e2))
+    .on('mouseenter', (e2: MouseEvent, e) => showTip(html`<b>${e.disp || fmtDate(e.d)}</b> · ${STAGES[e.lane].t}<br>${e.t}`, e2))
     .on('mousemove', moveTip).on('mouseleave', hideTip);
   gs.append('circle').attr('r', 11).attr('fill', (e) => col[e.k]).attr('stroke', (e) => (e.k === 'neu' ? '#b4bcc6' : '#0e1116')).attr('stroke-width', 1.6);
   gs.append('text').attr('y', 4).attr('text-anchor', 'middle').style('font-family', MONO).attr('font-size', 11).attr('font-weight', 600)

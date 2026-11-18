@@ -3,7 +3,7 @@ import * as d3 from 'd3';
 import { HUBS } from '@/lib/data';
 import { CHANGES, PCAT, catOf } from '@/lib/stages';
 import { states } from './states';
-import { showTip, moveTip, hideTip, MONO } from './tip';
+import { showTip, moveTip, hideTip, html, MONO } from './tip';
 
 export function drawStateMap(el: SVGSVGElement) {
   const svg = d3.select(el).attr('viewBox', '0 0 960 560');
@@ -14,7 +14,7 @@ export function drawStateMap(el: SVGSVGElement) {
     .attr('fill', (d) => PCAT[catOf(d.properties.code)].fill)
     .on('mouseenter', (e: MouseEvent, d) => {
       const id = d.properties.code, c = catOf(id), ch = CHANGES[id];
-      showTip(`<b>${d.properties.name}</b><br>${PCAT[c].label}${ch ? '<br>' + ch.note : ''}${!ch && c === 'incentive' ? '<br>Sales-tax exemption for data center equipment (NCSL)' : ''}`, e);
+      showTip(html`<b>${d.properties.name}</b><br>${PCAT[c].label}${ch ? html`<br>${ch.note}` : ''}${!ch && c === 'incentive' ? html`<br>Sales-tax exemption for data center equipment (NCSL)` : ''}`, e);
     })
     .on('mousemove', moveTip).on('mouseleave', hideTip);
   svg.append('g').selectAll('text').data(fc.features.filter((f) => path.area(f) > 900)).join('text')
@@ -27,7 +27,7 @@ export function drawStateMap(el: SVGSVGElement) {
     const p = proj([h.lon, h.lat]); if (!p) return;
     g.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', Math.sqrt(h.mw) / 3.2)
       .attr('fill', '#eef0f2').attr('fill-opacity', 0.18).attr('stroke', '#eef0f2').attr('stroke-width', 1.5)
-      .on('mouseenter', (e: MouseEvent) => showTip(`<b>${h.name}</b><br>${d3.format(',.0f')(h.mw)} MW of data center inventory, end 2025 (CBRE)`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${h.name}</b><br>${d3.format(',.0f')(h.mw)} MW of data center inventory, end 2025 (CBRE)`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
   return () => { svg.selectAll('*').remove(); };

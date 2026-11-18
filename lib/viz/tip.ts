@@ -1,5 +1,22 @@
-// One shared mouse-following tooltip for every D3 chart. Content is built
-// from this site's own data, never from user input.
+// One shared mouse-following tooltip for every D3 chart.
+// Tooltip content must be built with the html`` tag below, which escapes every
+// interpolated value. Data text (including anything a future automated update
+// pulls from outside sources) can therefore never inject markup or script.
+const RAW = Symbol('html');
+export type Html = { readonly [RAW]: string };
+
+const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ESC[c]);
+
+/** Template tag: literal parts are trusted markup; every ${value} is escaped unless it is itself html``. */
+export function html(strings: TemplateStringsArray, ...vals: unknown[]): Html {
+  let out = strings[0];
+  vals.forEach((v, i) => {
+    out += v !== null && typeof v === 'object' && RAW in v ? (v as Html)[RAW] : esc(v === null || v === undefined || v === false ? '' : String(v));
+    out += strings[i + 1];
+  });
+  return { [RAW]: out };
+}
 let el: HTMLDivElement | null = null;
 
 function ensure() {
@@ -12,9 +29,9 @@ function ensure() {
   return el;
 }
 
-export function showTip(html: string, ev: MouseEvent) {
+export function showTip(content: Html, ev: MouseEvent) {
   const t = ensure();
-  t.innerHTML = html;
+  t.innerHTML = content[RAW];
   t.style.display = 'block';
   moveTip(ev);
 }

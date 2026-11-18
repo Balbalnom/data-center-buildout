@@ -1,7 +1,7 @@
 // Bar charts: capex (section 2), PJM and Loudoun (section 4), neocloud contracts (section 5b).
 import * as d3 from 'd3';
 import { CAPEX, PJM, CO } from '@/lib/data';
-import { showTip, moveTip, hideTip, MONO, SANS } from './tip';
+import { showTip, moveTip, hideTip, html, MONO, SANS } from './tip';
 
 export const capexPlan = (g: [number, number]) => (g[0] === g[1] ? `~$${g[0]}` : `$${g[0]}–${g[1]}`) + 'B';
 
@@ -32,7 +32,7 @@ export function drawCapex(el: HTMLElement) {
     g.append('text').attr('x', x(d.g[1]) + 6).attr('y', y2 + bh / 2 + 4).attr('fill', '#b4bcc6').style('font-family', MONO).attr('font-size', 11)
       .text(`${capexPlan(d.g)} · 2026`);
     g.append('rect').attr('x', m.l).attr('y', Y - 4).attr('width', W - m.l).attr('height', y.bandwidth() + 8).attr('fill', 'transparent')
-      .on('mouseenter', (e: MouseEvent) => showTip(`<b>${d.co}</b><br>2025: ${d.lab}<br>${d.note}`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.co}</b><br>2025: ${d.lab}<br>${d.note}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
 }
@@ -61,7 +61,7 @@ export function drawPjm(el: HTMLElement) {
     svg.append('text').attr('x', X + bw / 2).attr('y', H - m.b + 30).attr('text-anchor', 'middle').attr('fill', '#7f8a97')
       .style('font-family', MONO).attr('font-size', 10).text(`$${d.p.toFixed(0)}/MW-day`);
     svg.append('rect').attr('x', X - 4).attr('y', m.t).attr('width', bw + 8).attr('height', H - m.b - m.t).attr('fill', 'transparent')
-      .on('mouseenter', (e: MouseEvent) => showTip(`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Total cost $${d.c}B${d.dc ? `<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Total cost $${d.c}B${d.dc ? html`<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
   const lg = svg.append('g').attr('transform', `translate(${m.l + 4},14)`).attr('font-size', 12).attr('fill', '#b4bcc6');
@@ -120,7 +120,7 @@ export function drawNeo(el: HTMLElement) {
       .attr('rx', 3).attr('fill', c).attr('fill-opacity', 0.35);
     svg.append('text').attr('x', x(d.base + d.opt) + 8).attr('y', y + h / 2 + 4).attr('font-size', 12).attr('fill', '#b4bcc6').text(d.note);
     svg.append('rect').attr('x', 0).attr('y', y - 4).attr('width', W).attr('height', h + 8).attr('fill', 'transparent')
-      .on('mouseenter', (e: MouseEvent) => showTip(`<b>${d.buyer} → ${d.neo}</b><br>${d.note}`, e))
+      .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.buyer} → ${d.neo}</b><br>${d.note}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
 }

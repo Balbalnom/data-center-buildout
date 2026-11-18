@@ -32,8 +32,11 @@ const walk = (o, where) => {
     if (k === 'src' && Array.isArray(v)) v.forEach(x => ref(x, where));
     else walk(v, `${where}.${k}`);
   }
+  // No markup in data text: charts render it inside tooltips. Escaping already
+  // neutralizes it; this keeps scraped HTML out of the data in the first place.
+  else if (typeof o === 'string' && /[<>]/.test(o)) err(`${where}: contains < or > ("${o.slice(0, 60)}")`);
 };
-for (const f of FILES) if (f !== 'sources' && D[f]) walk(D[f], f);
+for (const f of FILES) if (D[f]) walk(D[f], f);
 for (const [f, code] of CODE) {
   // <Cite ids={['a', 'b']} /> and src: ['a'] arrays in code
   for (const m of code.matchAll(/<Cite\s+(?:key="[^"]*"\s+)?ids=\{\[([^\]]*)\]\}/g)) {

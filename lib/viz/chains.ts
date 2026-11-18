@@ -3,7 +3,7 @@
 // buyer to the site (link.for); chipmakers link one hop, to companies, not sites.
 import * as d3 from 'd3';
 import { NODES, LINKS, CO, NEO_C, CHIP_C, KIND_LABEL, type ChainNode, type LinkType, type ColKey } from '@/lib/data';
-import { showTip, moveTip, hideTip, MONO } from './tip';
+import { showTip, moveTip, hideTip, html, MONO } from './tip';
 
 export const NCOL: { key: ColKey; title: string; x: number; w: number }[] = [
   { key: 'chip', title: 'MAKES THE CHIPS', x: 12, w: 118 },
@@ -75,7 +75,7 @@ export function drawChains(el: SVGSVGElement) {
   lg.selectAll<SVGPathElement, L>('path.hit').data(links).join('path').attr('class', 'hit').attr('d', pathOf)
     .attr('stroke', 'transparent').attr('stroke-width', 12).style('cursor', 'pointer')
     .on('mouseenter', (e: MouseEvent, l) => {
-      showTip(`<b>${l.s.label} → ${l.t.label}</b><br>${LTYPE[l.type].label}: ${l.txt}<br><span style="color:#7f8a97">Click to jump to the source</span>`, e);
+      showTip(html`<b>${l.s.label} → ${l.t.label}</b><br>${LTYPE[l.type].label}: ${l.txt}<br><span style="color:#7f8a97">Click to jump to the source</span>`, e);
       highlight(new Set([l.s.id, l.t.id]), new Set([l]));
     })
     .on('mousemove', moveTip).on('mouseleave', () => { hideTip(); applyFilter(); })
@@ -119,7 +119,7 @@ export function drawChains(el: SVGSVGElement) {
     highlight(ids, new Set(links.filter((l) => ids.has(l.s.id) && ids.has(l.t.id))));
     const st = d.col === 'site' && d.status ? KIND_LABEL[d.status]
       : d.kind === 'chip' ? 'Chipmaker' : d.kind === 'neo' ? 'Neocloud' : d.kind === 'llc' ? 'LLC or NDA layer' : d.kind === 'dev' ? 'Developer or landlord' : 'Company';
-    showTip(`<b>${d.label}</b><br>${st}${d.note ? '<br>' + d.note : ''}`, e);
+    showTip(html`<b>${d.label}</b><br>${st}${d.note ? html`<br>${d.note}` : ''}`, e);
   }).on('mousemove', moveTip).on('mouseleave', () => { hideTip(); applyFilter(); });
 
   function down(id: string, seen = new Set<string>(), buyer: string | null = null): Set<string> {

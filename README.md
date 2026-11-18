@@ -32,6 +32,8 @@ An interactive visual story about US data centers: how fast they are growing, ho
 - **Geometry:** US states from `us-atlas` (Census Bureau cartographic boundaries) via `topojson-client`.
 - **Data:** `data/*.json` is the single source of truth (sources, map, growth, capex, case study, PJM, chains). It is bundled at build time, so a data update is a normal commit and deploy.
 - **Citations:** `<Cite ids={['source_id']} />` renders a numbered link into the source list. `scripts/validate.mjs` fails the build if any id is unknown or a citation has no ids.
+- **Runtime:** Node 26 (Active LTS), pinned in `.nvmrc` and `engines`, so Vercel and CI build on the same version. Dependencies are locked in `package-lock.json` and installed with `npm ci`; the Lockfile workflow refreshes it when `package.json` changes, and Dependabot proposes weekly updates as PRs.
+- **Safe text:** chart tooltips are built with an `html` template tag (`lib/viz/tip.ts`) that escapes every data value, and the validator rejects `<` or `>` anywhere in `data/*.json`, so imported text can't inject markup.
 - **Password:** `proxy.ts` puts the whole site behind a shared password (HTTP Basic auth). Set `SITE_USER` and `SITE_PASSWORD` in Vercel's environment variables. Production fails closed with a 503 if they are missing; preview deployments rely on Vercel Authentication when they are unset.
 
 ```
@@ -48,7 +50,8 @@ proxy.ts        password gate
 ## Local development
 
 ```bash
-npm install
+nvm use            # Node 26
+npm ci
 npm run dev          # http://localhost:3000, no password in dev
 npm run validate     # data and citation checks
 npm run build && SITE_USER=u SITE_PASSWORD=p npm run smoke   # render check (needs Playwright)
