@@ -7,7 +7,9 @@ const read = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch
 
 const FILES = ['sources','map','growth','capex','case','pjm','chains'];
 const D = Object.fromEntries(FILES.map(f => [f, read(`data/${f}.json`)]));
-const html = fs.readFileSync('index.html', 'utf8');
+// Every .ts/.tsx/.js file under app/, components/ and lib/ (citations live in JSX).
+const walkDir = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walkDir(`${d}/${e.name}`) : /\.(tsx?|jsx?)$/.test(e.name) ? [`${d}/${e.name}`] : []);
+const CODE = ['app', 'components', 'lib'].filter(d => fs.existsSync(d)).flatMap(walkDir).map(f => [f, fs.readFileSync(f, 'utf8')]);
 const TYPES = new Set(['official','research','industry','news','trade','legal']);
 
 // --- sources
@@ -32,8 +34,17 @@ const walk = (o, where) => {
   }
 };
 for (const f of FILES) if (f !== 'sources' && D[f]) walk(D[f], f);
-for (const m of html.matchAll(/cite\(([^)]*)\)/g)) for (const k of m[1].matchAll(/'([a-z0-9_]+)'/g)) ref(k[1], 'index.html cite()');
-for (const m of html.matchAll(/src:\s*\[([^\]]*)\]/g)) for (const k of m[1].matchAll(/'([a-z0-9_]+)'/g)) ref(k[1], 'index.html src');
+for (const [f, code] of CODE) {
+  // <Cite ids={['a', 'b']} /> and src: ['a'] arrays in code
+  for (const m of code.matchAll(/<Cite\s+(?:key="[^"]*"\s+)?ids=\{\[([^\]]*)\]\}/g)) {
+    const keys = [...m[1].matchAll(/'([a-z0-9_]+)'/g)].map(k => k[1]);
+    if (!keys.length) err(`${f}: <Cite> with an empty id list`);
+    keys.forEach(k => ref(k, `${f} <Cite>`));
+  }
+  for (const m of code.matchAll(/src:\s*\[([^\]]*)\]/g)) for (const k of m[1].matchAll(/'([a-z0-9_]+)'/g)) ref(k[1], `${f} src`);
+  // a citation with no ids renders nothing; that is how 7 citations went missing once
+  for (const m of code.matchAll(/<Cite\s*\/>|<Cite\s+ids=\{\s*\}|\bcite\(\s*\)/g)) err(`${f}: citation with no source ids ("${m[0]}")`);
+}
 for (const id of ids) if (!used.has(id)) warn(`source ${id} is never cited`);
 
 // --- chains

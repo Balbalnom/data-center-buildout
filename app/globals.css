@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Dark control-room theme. shadcn/ui tokens map onto the original palette. */
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+
+  --background: #0e1116;
+  --foreground: #eef0f2;
+  --card: #151a21;
+  --card-foreground: #eef0f2;
+  --popover: #0b0e12;
+  --popover-foreground: #eef0f2;
+  --primary: #3987e5;
+  --primary-foreground: #06101d;
+  --secondary: #1b222b;
+  --secondary-foreground: #eef0f2;
+  --muted: #1b222b;
+  --muted-foreground: #7f8a97;
+  --accent: #26303c;
+  --accent-foreground: #eef0f2;
+  --destructive: #e66767;
+  --border: #26303c;
+  --input: #26303c;
+  --ring: #3987e5;
+
+  --ink-2: #b4bcc6;
+  --link: #8fbaf0;
+
+  /* categorical, dark-mode steps (fixed order) */
+  --c1: #3987e5; --c2: #d95926; --c3: #199e70; --c4: #c98500;
+  --c5: #d55181; --c6: #0ca30c; --c7: #9085e9; --c8: #e66767;
+
+  /* next/font sets --font-archivo / --font-plex-* on <html>; these add fallbacks
+     and are also used directly by the SVG charts. */
+  --ff-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --ff-sans: var(--font-plex-sans), "Segoe UI", Roboto, sans-serif;
+  --ff-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink-2: var(--ink-2);
+  --color-link: var(--link);
+
+  --font-display: var(--ff-display);
+  --font-sans: var(--ff-sans);
+  --font-mono: var(--ff-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  a { color: var(--link); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--ff-display); text-wrap: balance; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+/* ---------- citations and sources ---------- */
+.cite {
+  font-family: var(--ff-mono);
+  font-size: .72em;
+  vertical-align: super;
+  line-height: 0;
+  text-decoration: none;
+  color: var(--link);
+  margin-left: 1px;
+}
+.cite:hover { text-decoration: underline; }
+ol.sources li:target { background: #18263a; outline: 1px solid var(--ring); }
+
+/* ---------- chart tooltip (shared by every D3 chart) ---------- */
+.viz-tip {
+  position: fixed; pointer-events: none; z-index: 50; display: none; max-width: 280px;
+  background: var(--popover); border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 9px; font-size: 12px; line-height: 1.45; color: var(--foreground);
+}
+
+/* ---------- SVG charts drawn by D3 ---------- */
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: var(--ff-sans); }
+.axis text { fill: var(--ink-2); font-family: var(--ff-mono); font-size: 11.5px; }
+.axis path, .axis line { stroke: var(--border); }
+.grid line { stroke: #1e2630; }
+.mono { font-family: var(--ff-mono); }
+
+/* approval pipeline */
+.stage-node { cursor: pointer; }
+.stage-node rect { fill: #1b222b; stroke: var(--border); stroke-width: 1.5; }
+.stage-node.on rect { stroke: var(--primary); fill: #18263a; }
+.stage-node:hover rect { stroke: var(--muted-foreground); }
+.stage-node:focus-visible { outline: none; }
+.stage-node:focus-visible rect { stroke: var(--primary); stroke-width: 2.5; }
+.stage-node text { fill: var(--foreground); font-size: 13px; font-weight: 600; }
+.stage-node text.n { fill: var(--muted-foreground); font-family: var(--ff-mono); font-size: 11px; font-weight: 400; }
+.stage-node text.who { fill: var(--muted-foreground); font-weight: 400; font-size: 11px; }
+.vis text { font-family: var(--ff-mono); font-size: 10px; }
+.exit-label { fill: var(--ink-2); font-size: 11px; }
+
+/* state policy map */
+#stateMap path.st { stroke: var(--background); stroke-width: 1; }
+#stateMap path.st:hover { stroke: var(--foreground); stroke-width: 1.5; }
+
+/* chain network */
+#net .pill { transition: opacity .15s; }
+#net path.link { fill: none; transition: stroke-opacity .15s, stroke-width .15s; }
+
+/* ---------- 3D map labels (three.js CSS2DRenderer) ---------- */
+.maplabel {
+  font-family: var(--ff-mono); font-size: 11px; color: var(--foreground);
+  background: rgba(14, 17, 22, .78); border: 1px solid var(--border);
+  padding: 2px 6px; border-radius: 4px; white-space: nowrap; pointer-events: none;
+}
+.maplabel.ev { font-size: 10px; color: var(--ink-2); }
+.maplabel.blk { border-color: #6b6f75; }
+.map-stage canvas { display: block; }

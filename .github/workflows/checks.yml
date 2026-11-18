@@ -12,7 +12,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,22 +22,22 @@ jobs:
       - name: Data integrity (sources, citations, chain links, map events)
         run: node scripts/validate.mjs
 
-      - name: Page script syntax
-        run: |
-          python3 - <<'PY'
-          import re
-          s = open('index.html').read()
-          open('/tmp/page.mjs', 'w').write(re.search(r'<script type="module">(.*?)</script>', s, re.S).group(1))
-          PY
-          node --check /tmp/page.mjs
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build (includes the TypeScript check)
+        run: npm run build
 
       - name: Install headless browser
         run: |
-          npm i --no-save --no-package-lock playwright@1
+          npm i --no-save --no-audit --no-fund playwright@1
           npx playwright install --with-deps chromium
 
-      - name: Render check (no errors, every chart drawn)
+      - name: Render check (gate, no errors, every chart drawn, citations present)
         run: node scripts/smoke.mjs
+        env:
+          SITE_USER: ci
+          SITE_PASSWORD: ci-only-not-a-secret
 
       - name: Upload screenshots
         if: always()
