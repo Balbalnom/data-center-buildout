@@ -1,0 +1,61 @@
+{
+ "updated": "2026-11-18",
+ "companies": [
+  {
+   "co": "Amazon",
+   "a": 131,
+   "g": [
+    200,
+    200
+   ],
+   "lab": "~$131B",
+   "note": "Company-wide, including warehouses and logistics; CEO Andy Jassy said most 2026 spending is for AWS.",
+   "src": [
+    "freightwaves",
+    "geekwire"
+   ]
+  },
+  {
+   "co": "Microsoft",
+   "a": 118,
+   "g": [
+    190,
+    190
+   ],
+   "lab": "~$118B (implied)",
+   "note": "Microsoft said its ~$190B plan for calendar 2026 is up 61% from 2025, which implies about $118B for 2025.",
+   "src": [
+    "reuters_msft",
+    "silicon_msft"
+   ]
+  },
+  {
+   "co": "Google",
+   "a": 91.4,
+   "g": [
+    180,
+    190
+   ],
+   "lab": "$91.4B",
+   "note": "Alphabet raised its 2026 range in Apr 2026 from $175–185B.",
+   "src": [
+    "futuriom",
+    "yahoo_goog"
+   ]
+  },
+  {
+   "co": "Meta",
+   "a": 72.2,
+   "g": [
+    125,
+    145
+   ],
+   "lab": "$72.2B",
+   "note": "Includes finance-lease principal. Meta raised its 2026 range in Apr 2026 from $115–135B.",
+   "src": [
+    "meta_q4",
+    "yahoo_meta"
+   ]
+  }
+ ]
+}

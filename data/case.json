@@ -1,0 +1,198 @@
+{
+ "updated": "2026-11-18",
+ "events": [
+  {
+   "d": "2008-07-01",
+   "disp": "2008",
+   "lane": 0,
+   "k": "adv",
+   "t": "Virginia’s sales-tax exemption for data center equipment starts (2008), part of what draws the industry to Northern Virginia.",
+   "src": [
+    "kiplinger_va"
+   ],
+   "early": true
+  },
+  {
+   "d": "2021-07-20",
+   "lane": 3,
+   "k": "adv",
+   "t": "After an out-of-turn request to re-plan 27 parcels on Pageland Lane, the board starts a comprehensive plan amendment (Res. 21-445). The land was planned for agriculture: one house per 10 acres.",
+   "src": [
+    "pwc_res",
+    "dcist23"
+   ]
+  },
+  {
+   "d": "2022-01-27",
+   "lane": 4,
+   "k": "neu",
+   "t": "Planning Office holds community meetings (Jan 27 and Feb 3, 2022).",
+   "src": [
+    "pwc_res"
+   ]
+  },
+  {
+   "d": "2022-08-15",
+   "lane": 3,
+   "k": "neu",
+   "t": "Planning Office publishes the draft plan amendment.",
+   "src": [
+    "pwc_res"
+   ]
+  },
+  {
+   "d": "2022-09-15",
+   "lane": 4,
+   "k": "adv",
+   "t": "Planning Commission votes 4–3–1 to recommend the plan change after an all-night hearing.",
+   "src": [
+    "wtop22"
+   ]
+  },
+  {
+   "d": "2022-11-01",
+   "lane": 5,
+   "k": "adv",
+   "t": "Board adopts the plan amendment 5–2 on a party-line vote (Res. 22-508).",
+   "src": [
+    "pwc_res",
+    "wtop_apr23"
+   ]
+  },
+  {
+   "d": "2022-12-01",
+   "disp": "2022",
+   "lane": 3,
+   "k": "adv",
+   "t": "QTS and Compass file three rezoning applications: Digital Gateway North, South and Compass (2022 case numbers).",
+   "src": [
+    "pwc_page"
+   ]
+  },
+  {
+   "d": "2023-10-28",
+   "lane": 3,
+   "k": "stop",
+   "t": "County planning staff recommend denial; staff say the applications lack information.",
+   "src": [
+    "dcd_pc",
+    "wtop_pc"
+   ]
+  },
+  {
+   "d": "2023-11-09",
+   "lane": 4,
+   "k": "stop",
+   "t": "Planning Commission recommends denial of all three rezonings after an overnight meeting of nearly a day.",
+   "src": [
+    "wtop_pc",
+    "dcd_pc"
+   ]
+  },
+  {
+   "d": "2023-12-13",
+   "lane": 2,
+   "k": "neu",
+   "t": "Electrical transmission lines are among the open questions raised at the board hearing.",
+   "src": [
+    "dcist23"
+   ]
+  },
+  {
+   "d": "2023-12-13",
+   "lane": 5,
+   "k": "adv",
+   "t": "Board approves the rezonings 4–3 after a 27-hour hearing, against staff and commission advice.",
+   "src": [
+    "wtop23",
+    "potomac"
+   ]
+  },
+  {
+   "d": "2024-01-12",
+   "lane": 7,
+   "k": "stop",
+   "t": "Nine residents and the American Battlefield Trust sue; the Oak Valley Homeowners Association files a second suit.",
+   "src": [
+    "dcist24",
+    "wt_apr26"
+   ]
+  },
+  {
+   "d": "2025-08-07",
+   "lane": 7,
+   "k": "stop",
+   "t": "Circuit Judge Kimberly Irving rules the rezonings void from the start because hearings were not properly advertised.",
+   "src": [
+    "wt_aug25",
+    "vlw"
+   ]
+  },
+  {
+   "d": "2025-10-28",
+   "lane": 6,
+   "k": "adv",
+   "t": "Court of Appeals stay lets construction proceed during the appeal.",
+   "src": [
+    "wtop_nov25"
+   ]
+  },
+  {
+   "d": "2025-11-17",
+   "lane": 6,
+   "k": "stop",
+   "t": "The court reverses itself: no construction until the appeal is decided.",
+   "src": [
+    "wtop_nov25"
+   ]
+  },
+  {
+   "d": "2026-03-31",
+   "lane": 7,
+   "k": "stop",
+   "t": "Court of Appeals unanimously upholds the ruling and revives the second lawsuit.",
+   "src": [
+    "vlw",
+    "wt_apr26"
+   ]
+  },
+  {
+   "d": "2026-04-14",
+   "lane": 5,
+   "k": "stop",
+   "t": "The new board votes unanimously to stop defending the rezonings.",
+   "src": [
+    "wt_apr15"
+   ]
+  },
+  {
+   "d": "2026-04-20",
+   "disp": "Apr 2026",
+   "lane": 7,
+   "k": "stop",
+   "t": "Compass drops its appeal.",
+   "src": [
+    "wtop"
+   ]
+  },
+  {
+   "d": "2026-07-01",
+   "lane": 0,
+   "k": "neu",
+   "t": "Virginia keeps the exemption but adds a 1.1¢/kWh tax on data center electricity.",
+   "src": [
+    "vamercury"
+   ]
+  },
+  {
+   "d": "2026-07-06",
+   "lane": 7,
+   "k": "stop",
+   "t": "QTS drops its appeal and the project is officially dead. The 2022 plan amendment stays in place.",
+   "src": [
+    "vabiz",
+    "pwc_page"
+   ]
+  }
+ ]
+}

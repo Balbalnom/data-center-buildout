@@ -2,7 +2,7 @@
 
 **Live site:** https://data-center-buildout-eight.vercel.app
 
-An interactive, single-page visual story about US data centers: how fast they are growing, how a county decides whether one gets built, what is at stake for residents, and which companies stand behind each site.
+An interactive visual story about US data centers: how fast they are growing, how a county decides whether one gets built, what is at stake for residents, and which companies stand behind each site.
 
 ## What's on the page
 
@@ -26,20 +26,38 @@ An interactive, single-page visual story about US data centers: how fast they ar
 
 ## Tech
 
-- One self-contained `index.html` with no build step.
-- Libraries load from CDNs: three.js 0.160.0, d3 7.9.0, topojson 3.0.2, and the Datamaps 0.5.9 US state geometry.
-- Deploys as a static site on Vercel (`vercel.json`).
+- **Framework:** Next.js 16 (App Router) with React 19 and TypeScript. The page is rendered on the server; the charts and the 3D map hydrate in the browser.
+- **UI:** shadcn/ui components (`components/ui`) on Radix primitives, styled with Tailwind CSS v4. The dark theme maps shadcn's tokens onto the site palette in `app/globals.css`.
+- **Charts:** D3 7 drawing modules in `lib/viz`, each wrapped by a small client component in `components/viz`. The 3D map is three.js 0.160, loaded only in the browser.
+- **Geometry:** US states from `us-atlas` (Census Bureau cartographic boundaries) via `topojson-client`.
+- **Data:** `data/*.json` is the single source of truth (sources, map, growth, capex, case study, PJM, chains). It is bundled at build time, so a data update is a normal commit and deploy.
+- **Citations:** `<Cite ids={['source_id']} />` renders a numbered link into the source list. `scripts/validate.mjs` fails the build if any id is unknown or a citation has no ids.
+- **Runtime:** Node 26 (Active LTS), pinned in `.nvmrc` and `engines`, so Vercel and CI build on the same version. Dependencies are locked in `package-lock.json` and installed with `npm ci`; the Lockfile workflow refreshes it when `package.json` changes, and Dependabot proposes weekly updates as PRs.
+- **Safe text:** chart tooltips are built with an `html` template tag (`lib/viz/tip.ts`) that escapes every data value, and the validator rejects `<` or `>` anywhere in `data/*.json`, so imported text can't inject markup.
 
-## Local preview
-
-```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+```
+app/            layout, page, globals.css (theme)
+components/ui   shadcn/ui components
+components/story  one file per section of the page
+components/viz  client wrappers for the D3 charts and the 3D map
+lib/            typed data access, stage and policy tables, viz modules
+data/           the JSON data
+scripts/        validate.mjs (data and citations), smoke.mjs (render check)
 ```
 
-## Deployment
+## Local development
 
-Pushes to `main` deploy to production on Vercel, and pull requests get preview deployments.
+```bash
+nvm use            # Node 26
+npm ci
+npm run dev          # http://localhost:3000
+npm run validate     # data and citation checks
+npm run build && npm run smoke   # render check (needs Playwright)
+```
+
+## Deployment and checks
+
+Pull requests get a Vercel preview deployment and a GitHub Actions run that validates the data, builds the site (including the TypeScript check), and opens it in headless Chromium to confirm every chart draws, and every case-study row, policy change and chain fact carries a citation. Screenshots are uploaded as a build artifact. Merging to `main` deploys to production.
 
 ## License
 
