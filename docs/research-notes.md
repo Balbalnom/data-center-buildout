@@ -36,6 +36,23 @@ Rules: only published figures are plotted, with no interpolation. Every source o
   - JLARC: current rates allocate costs appropriately.
   - IEEE Spectrum: direct water use is ~0.3% of the US public water supply.
 
+## Neoclouds (section 5b)
+- Definition used on the page: companies that rent out AI computing (GPU servers) under multi-year contracts, rather than selling general cloud services.
+- CoreWeave Q3 2026 (official release, Nov 10, 2026): over 1.7 GW active power, over 4.6 GW contracted, revenue backlog ~$132.5B, expects >1.85 GW active at year-end. 4.6 GW contracted exceeds CBRE's end-2025 Northern Virginia inventory (4,039.6 MW).
+- Contracts:
+  - Meta → CoreWeave: ~$35.2B total ($14.2B Sep 2025, plus ~$21B through Dec 2032, Apr 2026).
+  - Meta → Nebius: up to $27B ($12B dedicated plus up to $15B).
+  - OpenAI → CoreWeave: up to ~$22.4B (Mar, May and Sep 2025).
+  - Microsoft → Nebius: $17.4B through 2031, up to $19.4B, Vineland, NJ.
+  - Microsoft was 62% of CoreWeave's 2024 revenue (eWeek, citing CNBC).
+  - The four contracts total up to ~$104B including options, ~$87B without them.
+- Landlords:
+  - Galaxy Digital Helios, Dickens County, TX: former bitcoin mine. CoreWeave has 15-year leases on all 800 MW of approved gross power (526 MW IT), and Phase I (133 MW IT) was delivered Jul 2026.
+  - Applied Digital Polaris Forge 1, Ellendale, ND: 400 MW of IT load under ~15-year leases.
+  - DataOne, Vineland, NJ (Nebius for Microsoft): remaining tranches slipped to Q2 2027 during the switch from temporary generators to Bloom fuel cells (Blockspace, Nov 12, 2026).
+- Chart rule: a buyer's chain stops at the neocloud unless a source ties that buyer to a specific site. Only Nebius → DataOne → Vineland is tied to a customer (Microsoft).
+
 ## Corrections log
 - Nov 17, 2026: Anthropic leases Colossus 1, not Colossus 2. Crusoe's 900 MW of on-site power is for the new Microsoft campus. Rainier came online Oct 2025. Marion County's project was withdrawn in Jun 2026. Blog and aggregator sources were replaced.
+- Nov 17, 2026 (later): Section 5 was redesigned as left-to-right chains, and neoclouds were added. Amazon → Tucson now runs through Beale (Amazon was the reported end user; AWS said it had no commitments).
 - Caveats: Epoch AI power figures are estimates. Microsoft's 2025 capex is implied. LBNL and BNEF methods differ. The NCSL state list was read from its table; spot-check against the PDF before external publication.
