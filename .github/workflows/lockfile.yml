@@ -1,0 +1,34 @@
+name: Lockfile
+
+# Keeps package-lock.json in step with package.json on feature branches.
+# Runs npm with --ignore-scripts, so no package code executes here.
+# Pushes made with GITHUB_TOKEN do not trigger other workflows, so this cannot loop.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [package.json]
+
+permissions:
+  contents: write
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: Resolve dependencies without installing them
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit package-lock.json if it changed
+        run: |
+          if git diff --quiet -- package-lock.json && git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
+            echo "package-lock.json is up to date"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "Update package-lock.json"
+          git push

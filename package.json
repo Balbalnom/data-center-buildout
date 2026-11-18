@@ -4,7 +4,7 @@
   "private": true,
   "description": "America's data center buildout, from statehouse to server hall: an interactive, fully cited visual story.",
   "engines": {
-    "node": ">=20.9"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "next dev",
