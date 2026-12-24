@@ -22,15 +22,15 @@ export function Stakes() {
           <SideHead>What residents and opponents point to</SideHead>
           <Card>
             <ChartFrame id="chPjm"
-              title="Grid capacity costs in the 13-state PJM region rose about sevenfold in two years"
-              sub="Total capacity cost by delivery year, billions of dollars (PJM). These costs flow into retail electric bills. For 2027/28 the grid's independent market monitor attributed $6.5B, or 40%, to data center load.">
+              title="Grid capacity costs in the 13-state PJM region jumped from $2.2B to $14.7B in one auction, and have stayed near $16B since"
+              sub="Total capacity cost by delivery year, billions of dollars (PJM). Small figures under each year are the clearing price per MW-day. These costs feed into electric bills, but the total is not what customers will finally pay. Orange is the part the grid's independent market monitor attributes to data centers; it has not published one for 2029/30.">
               <PjmChart />
               <p className="mb-0 mt-1 text-xs text-muted-foreground">
-                <Cite ids={['pjm_mrc', 'ud_imm']} /> The monitor said about $6.2B of that $6.5B came from data centers forecast but not yet built <Cite ids={['ud_imm']} />.
+                <Cite ids={['pjm_mrc', 'pjm_2829', 'pjm_2930']} /> The data center share fell from 63% of the cost in 2025/26 to 38% in 2028/29 <Cite ids={['imm_2526', 'imm_2829']} />. For 2027/28, about $6.2B of the $6.5B came from forecast growth in data center load, at both new and existing sites <Cite ids={['imm_2728']} />.
               </p>
               <NumbersTable cols={['Delivery year', 'Price ($/MW-day)', 'Total cost', 'Source']}
                 rows={PJM.map((d) => [d.yr, d.p.toFixed(2), `$${d.c}B${d.dc ? ` (data centers $${d.dc}B)` : ''}`,
-                  <Cite key="c" ids={d.dc ? ['pjm_mrc', 'ud_imm'] : ['pjm_mrc']} />])} />
+                  <Cite key="c" ids={d.src} />])} />
             </ChartFrame>
           </Card>
           <Card id="costCards">
@@ -60,7 +60,7 @@ export function Stakes() {
               <Fact big="~50" kind="Jobs per site">A typical finished data center employs about 50 people, and roughly four-fifths of the 74,000 jobs are temporary construction work. The permanent jobs tend to pay well <Cite ids={['gmu', 'jlarc']} />.</Fact>
               <Fact big="$26 : $1" kind="Local return">Loudoun officials say the county receives about $26 in tax revenue for every $1 it spends providing services to data centers <Cite ids={['centersq']} />.</Fact>
               <Fact big="Paid today" kind="Who pays for the grid">JLARC&apos;s independent study found Virginia&apos;s current rates assign costs appropriately, including to data centers. It warned that future growth could raise costs for other customers unless new costs are assigned to the industry <Cite ids={['jlarc_rd', 'gmu']} />.</Fact>
-              <Fact big="85%" kind="Rule change">Virginia&apos;s new GS-5 rate class requires large users to pay transmission charges based on at least 85% of their peak demand, even if their use falls, to protect other customers <Cite ids={['dcd_t1', 'scc_order']} />.</Fact>
+              <Fact big="85%" kind="Rule change">Virginia&apos;s new GS-5 rate class requires large users to pay transmission charges based on at least 85% of their peak demand, even if their use falls, to protect other customers <Cite ids={['scc_order']} />.</Fact>
               <Fact big="0.3%" kind="Water, in context">Direct data center water use is about 0.3% of the US public water supply nationally, though local strain can be much higher <Cite ids={['ieee_water']} />.</Fact>
             </FactList>
           </Card>

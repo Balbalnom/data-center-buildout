@@ -40,20 +40,20 @@ A neocloud rents out AI computing. Its contracted power is a claim on future cap
 
 | Neocloud | Live now | Contracted | End 2027, our estimate | Main customers |
 |---|---|---|---|---|
-| CoreWeave | 1.7 [6] | 4.6, of which 1.3+ outside the US [6] | 3.0 (2.6–3.4) | Meta, OpenAI, Microsoft; Anthropic [10?] |
-| Crusoe (also a developer) | ~1.2, our inference from Abilene | 4.9 in June [7] | 1.7 (1.4–2.1) | Oracle (for OpenAI), Microsoft [7] |
+| CoreWeave | 1.7 [6] | 4.6, of which 1.3+ outside the US [6] | 3.0 (2.6–3.4) | Meta, OpenAI, Microsoft, Anthropic [10] |
+| Crusoe (also a developer) | ~1.2, our inference from Abilene, fully delivered in Dec 2026 [18] | 4.9 in June [7] | 1.7 (1.4–2.1) | Oracle (for OpenAI), Microsoft [7] |
 | Nebius | ~0.4, our inference from revenue | 4+ [8] | 1.4 (1.0–1.7) | Microsoft, Meta [8] |
-| IREN | 0.09 [11?] | 1.2 targeted for 2027 [11?] | 0.7 (0.4–1.0) | Microsoft [11?]; Anthropic reported [12?] |
-| Nscale | 0.11 [13?] | ~1.4 [13?] | 0.4 (0.2–0.6) | Anthropic reported [12?]; Microsoft |
+| IREN | 0.09 [11?] | ~0.3 of IT load, due early 2027 [19]; 1.2 is its 2027 target [11?], not contracted | 0.7 (0.4–1.0) | Microsoft [19]; Anthropic reported [12?] |
+| Nscale | 0.11 [13?] | ~1.4 [13?] | 0.4 (0.2–0.6) | Anthropic ($44.6B, not yet financed when Nscale filed to go public), Microsoft (~$43.8B) [20] |
 | Lambda | not found | 0.35 reported [14?] | 0.2 (0.1–0.4) | Anthropic reported, unconfirmed [14?] |
-| **Total** | **~3.5** | **~16** | **~7.4 (5.7–9.2)** | |
+| **Total** | **~3.5** | **~15.5** | **~7.4 (5.7–9.2)** | |
 
 What this shows:
 
-1. **About a fifth of contracted neocloud power is running.** We expect live power to roughly double by the end of 2027, to a little under half of today's contracts.
+1. **A little under a quarter of contracted neocloud power is running.** We expect live power to roughly double by the end of 2027, to just under half of today's contracts.
 2. **Neoclouds are a minority of the buildout.** If about 6 GW of the 7.4 GW is in the US, that is 7–8% of US capacity at the end of 2027. Amazon, Google, Meta, Microsoft and Oracle held about 71% of world AI compute at the end of 2025 [15].
 3. **A few buyers drive them all.** Meta, Microsoft, OpenAI and Anthropic recur across the table, so one buyer cutting back would hit several neoclouds at once.
-4. **They face the same power limits as everyone else.** Nebius's third-party sites slipped into the first half of 2027, including part of Microsoft's New Jersey capacity, while the sites it builds itself are on time by its account [8].
+4. **They face the same power limits as everyone else.** Nebius's third-party sites slipped into the first half of 2027, including part of Microsoft's New Jersey capacity, while the sites it builds itself are on time by its account [8]. IREN's Microsoft program slipped from the end of 2026 to early 2027 [19].
 5. **Growth depends on borrowing and prepayments.** CoreWeave plans $37–39B of capex for 2026 and a similar amount in 2027 for its existing backlog alone [6]. Nebius plans $40–45B in 2027 for just over 1 GW of new capacity [8].
 
 How each company compares:
@@ -100,11 +100,14 @@ Opened and read, Dec 24, 2026:
 15. [Epoch AI, hyperscaler share of AI compute](https://epoch.ai/data-insights/hyperscalers-control-most-compute)
 16. [Epoch AI, data on AI data centers](https://epoch.ai/data/ai-data-centers)
 17. [Epoch AI, chip imports explorer](https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer)
+10. [Yahoo Finance, CoreWeave's Anthropic deal, Apr 2026](https://finance.yahoo.com/markets/stocks/articles/coreweave-stock-surges-13-anthropic-173149095.html) (terms not disclosed)
+18. [Oracle Q2 fiscal 2027 call transcript](https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-q2-2027-earnings-151552801.html)
+19. [Yahoo Finance, IREN's Microsoft deployment slips, Nov 2026](https://finance.yahoo.com/markets/stocks/articles/cantor-cuts-iren-price-target-150136747.html)
+20. [Yahoo Finance, Nscale's IPO filing, Sep 2026](https://finance.yahoo.com/technology/ai/articles/microsoft-anthropic-dominate-nscales-103b-173456455.html) (citing Bloomberg)
 
 Seen only in search summaries:
 
 9. Epoch AI's nine-month doubling time for AI chip capacity
-10. CoreWeave's Q1 2026 release on its Anthropic agreement
 11. [IREN, May 2026 update](https://www.globenewswire.com/news-release/2026/05/07/3290719/0/en/iren-business-update-and-q3-fy26-results.html) and [live MW analysis](https://northwiseproject.com/research/iren-stock-analysis)
 12. [Blockspace on Anthropic, IREN and Nscale](https://blockspace.media/insight/anthropic-iren-cloud-deal-report/)
 13. [Ranking of neoclouds by live power](https://mrkt30.com/biggest-neocloud-companies/)

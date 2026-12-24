@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-12-24",
  "hubs": [
   {
    "name": "Northern Virginia",
@@ -118,27 +118,27 @@
    "year": 2025,
    "kind": "built",
    "co": "Oracle",
-   "text": "The flagship site of OpenAI's Stargate program, operated by Oracle and built by Crusoe. Its first two 100 MW buildings went up in under a year, and Crusoe planned 1.2 GW by the end of 2026. In Mar 2026 Crusoe announced a separate 900 MW campus next door for Microsoft, with its own on-site power plant.",
+   "text": "The flagship site of OpenAI's Stargate program, built by Crusoe with Oracle's computing. In Dec 2026 Oracle said the campus was fully delivered: 455,000 Nvidia GB200 GPUs and 832 MW of IT load, on a campus planned at 1.2 GW of total power. In Mar 2026 Crusoe announced a separate 900 MW campus next door for Microsoft, with its own on-site power plant.",
    "src": [
-    "neowin",
-    "epoch",
+    "oracle_call",
     "crusoe",
     "reg"
    ]
   },
   {
    "id": "tucson",
-   "name": "Project Blue (stopped)",
-   "place": "Tucson, AZ",
+   "name": "Project Blue (moved)",
+   "place": "Tucson area, AZ",
    "lat": 32.22,
    "lon": -110.97,
    "year": 2025,
-   "kind": "blocked",
+   "kind": "approved",
    "co": "Amazon",
-   "text": "On Aug 6, 2025, the Tucson City Council voted unanimously to stop the $3.6B AWS-linked campus and directed staff to draft rules for future data centers.",
+   "text": "On Aug 6, 2025, the Tucson City Council voted unanimously to stop the $3.6B AWS-linked campus. The developer, Beale, kept going on land in Pima County, outside the city process, and state regulators approved its power supply agreement in Dec 2025.",
    "src": [
-    "tucson",
-    "tucson2"
+    "tucson2",
+    "beale_nov25",
+    "ud_tep"
    ]
   },
   {
@@ -183,7 +183,7 @@
    "text": "A planned 23 million sq ft, 2,100-acre campus. A circuit court voided its rezonings in Aug 2025 over defective public notice. The Court of Appeals upheld that ruling on Mar 31, 2026, and the project ended in July 2026 when QTS dropped its appeal.",
    "src": [
     "vlw",
-    "vabiz"
+    "wtop_qts"
    ]
   },
   {
@@ -195,11 +195,11 @@
    "year": 2025,
    "kind": "built",
    "co": "Amazon",
-   "text": "Activated in Oct 2025: an $11B Amazon campus with about 500,000 Trainium2 chips, used by Anthropic. Epoch AI estimates about 910 MW.",
+   "text": "Activated in Oct 2025: an $11B Amazon campus with about 500,000 Trainium2 chips, used by Anthropic. Epoch AI now estimates 1,037 MW of IT power.",
    "src": [
     "dcmag_rainier",
     "telco_rainier",
-    "epoch"
+    "epoch_rank"
    ]
   },
   {
@@ -211,9 +211,10 @@
    "year": 2026,
    "kind": "built",
    "co": "xAI",
-   "text": "946 MW of IT power by Epoch AI's estimate, and the largest AI data center by compute.",
+   "text": "1,246 MW of IT power by Epoch AI's estimate, and the largest AI data center it tracks. Epoch lists Anthropic among its users.",
    "src": [
-    "epochdb"
+    "epoch_rank",
+    "epoch_col2"
    ]
   },
   {
@@ -225,9 +226,9 @@
    "year": 2026,
    "kind": "built",
    "co": "Microsoft",
-   "text": "636 MW by Epoch AI's estimate.",
+   "text": "636 MW of IT power by Epoch AI's estimate.",
    "src": [
-    "epoch"
+    "epoch_rank"
    ]
   },
   {
@@ -239,11 +240,11 @@
    "year": 2026,
    "kind": "built",
    "co": "Microsoft",
-   "text": "A $3.3B data center that Microsoft said would come online in early 2026, plus a second $4B data center planned nearby, for more than $7B in Wisconsin.",
+   "text": "Microsoft called its first data center here fully operational in Jun 2026. A second is under construction, due in 2028. Microsoft has announced more than $7B for the two.",
    "src": [
+    "mjs_fw",
     "dcd_fw",
-    "biztimes",
-    "neowin"
+    "biztimes"
    ]
   },
   {
@@ -255,9 +256,9 @@
    "year": 2026,
    "kind": "built",
    "co": "Meta",
-   "text": "631 MW by Epoch AI's estimate.",
+   "text": "833 MW of IT power by Epoch AI's estimate.",
    "src": [
-    "epoch"
+    "epoch_rank"
    ]
   },
   {
@@ -299,10 +300,11 @@
    "year": 2026,
    "kind": "planned",
    "co": "Meta",
-   "text": "On Jul 13, 2026 Meta expanded its plan to 5 GW and more than $50B. Meta expects 2 GW by 2030.",
+   "text": "On Jul 13, 2026 Meta expanded its plan to 5 GW and more than $50B. Meta expects 2 GW by 2030. In Dec 2026 Louisiana regulators approved seven gas plants to serve it.",
    "src": [
     "qz_hyp",
-    "dcd_hyp"
+    "dcd_hyp",
+    "ud_louisiana"
    ]
   }
  ]

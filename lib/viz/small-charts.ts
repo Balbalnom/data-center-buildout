@@ -57,7 +57,7 @@ const label = (svg: Svg, x: number, y: number, txt: string, fill = '#eef0f2', an
 
 export function drawTwh(el: HTMLElement) {
   return smallChart(el, {
-    xDomain: [2014, 2028], yDomain: [0, 600], yFmt: d3.format('d'), projFrom: 2023,
+    xDomain: [2014, 2030], yDomain: [0, 900], yFmt: d3.format('d'), projFrom: 2024,
     draw: (svg, x, y) => {
       svg.append('path').datum(TWH).attr('fill', 'none').attr('stroke', '#3987e5').attr('stroke-width', 2)
         .attr('d', d3.line<Point>().x((d) => x(d.y)).y((d) => y(d.v)));
@@ -75,12 +75,12 @@ export function drawTwh(el: HTMLElement) {
 
 export function drawShare(el: HTMLElement) {
   return smallChart(el, {
-    xDomain: [2014, 2035], yDomain: [0, 20], yFmt: (d) => d + '%', projFrom: 2023,
+    xDomain: [2014, 2035], yDomain: [0, 20], yFmt: (d) => d + '%', projFrom: 2024,
     draw: (svg, x, y) => {
       const line = d3.line<Point>().x((d) => x(d.y)).y((d) => y(d.v));
       const hist = SHARE.filter((d) => d.src === 'LBNL');
       svg.append('path').datum(hist).attr('fill', 'none').attr('stroke', '#3987e5').attr('stroke-width', 2).attr('d', line);
-      const fut = SHARE.filter((d) => d.y >= 2023);
+      const fut = SHARE.filter((d) => d.y >= 2024);
       svg.append('path').datum(fut).attr('fill', 'none').attr('stroke', '#c98500').attr('stroke-width', 2)
         .attr('stroke-dasharray', '4 3').attr('d', line);
       const R = SHARE_RANGE;

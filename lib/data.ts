@@ -18,7 +18,7 @@ export interface SharePoint extends Point { src: 'LBNL' | 'BNEF'; k: 'm' | 'e' |
 export interface Range { y: number; lo: number; hi: number }
 export interface Capex { co: string; a: number; g: [number, number]; lab: string; note: string; src: string[] }
 export interface CaseEvent { d: string; disp?: string; lane: number; k: 'adv' | 'stop' | 'neu'; t: string; src: string[]; early?: boolean }
-export interface Auction { yr: string; p: number; c: number; dc?: number }
+export interface Auction { yr: string; p: number; c: number; dc?: number; src: string[] }
 export type ColKey = 'chip' | 'buyer' | 'neo' | 'mid' | 'site';
 export interface ChainNode { id: string; label: string; col: ColKey; kind?: string; note?: string; status?: EventKind; gap?: boolean; src?: string[] }
 export type LinkType = 'owns' | 'rent' | 'dev' | 'llc' | 'supply' | 'invest';

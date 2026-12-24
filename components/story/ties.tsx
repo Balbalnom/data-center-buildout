@@ -43,11 +43,11 @@ export function Ties() {
       <Card className="mt-3.5">
         <CardLabel>What the chains show</CardLabel>
         <ul id="netFacts" className="m-0 grid gap-1.5 pl-[18px] text-sm text-ink-2 [&_b]:text-foreground">
-          <li><b>Ownership and use are often split.</b> Anthropic runs on Amazon&apos;s Project Rainier and since May 2026 has leased all of xAI&apos;s Colossus 1 <Cite ids={['epoch', 'toms_col']} />. At Abilene, Oracle operates OpenAI&apos;s Stargate site, Crusoe built it, and Crusoe is now building a separate 900 MW campus next door for Microsoft <Cite ids={['epoch', 'crusoe', 'reg']} />.</li>
-          <li><b>Some chains are three companies long.</b> At Helios in Dickens County, TX, Galaxy Digital owns the site and CoreWeave leases it. CoreWeave&apos;s customers include Meta, Microsoft and OpenAI, but which customer&apos;s work runs at Helios has not been disclosed, so the chart stops those chains at the neocloud <Cite ids={['block_helios', 'cw_meta', 'reg_cw_s1', 'cw_oai']} />.</li>
-          <li><b>Chipmakers are also investors.</b> Nvidia put $30B into OpenAI&apos;s Feb 2026 funding round, committed up to $10B to Anthropic, and bought $2B of CoreWeave stock on top of a $6.3B commitment to buy CoreWeave capacity <Cite ids={['tc_oai_round', 'engadget_oai', 'ms_anth', 'aa_nvcw', 'nv_cw_pr']} />. AMD&apos;s deals with OpenAI and Meta each come with a warrant for up to 160M AMD shares <Cite ids={['amd_oai', 'amd_meta']} />. Which chips go into which site is mostly not disclosed, so the chart links chipmakers to companies, not to sites.</li>
+          <li><b>Ownership and use are often split.</b> Anthropic runs on Amazon&apos;s Project Rainier and since May 2026 has leased all of xAI&apos;s Colossus 1. Epoch AI also lists it as a user of Colossus 2 <Cite ids={['epoch', 'toms_col', 'epoch_col2']} />. At Abilene, Oracle owns the chips at OpenAI&apos;s Stargate site, Crusoe built it, and Crusoe is now building a separate 900 MW campus next door for Microsoft <Cite ids={['epoch_abilene', 'crusoe', 'reg']} />.</li>
+          <li><b>Some chains are three companies long.</b> At Helios in Dickens County, TX, Galaxy Digital owns the site and CoreWeave leases it. CoreWeave&apos;s customers include Meta, Microsoft and OpenAI, but which customer&apos;s work runs at Helios has not been disclosed, so the chart stops those chains at the neocloud. Press reports do tie one other CoreWeave site, in Dalton, GA, to Meta <Cite ids={['cw_dalton']} /> <Cite ids={['block_helios', 'cw_meta', 'reg_cw_s1', 'cw_oai']} />.</li>
+          <li><b>Chipmakers are also investors.</b> Nvidia put $30B into OpenAI&apos;s Feb 2026 funding round, committed up to $10B to Anthropic and bought about $10B more at its Nov 2026 IPO, and bought $2B of CoreWeave stock on top of a $6.3B commitment to buy CoreWeave capacity <Cite ids={['tc_oai_round', 'engadget_oai', 'ms_anth', 'nv_anth_ipo', 'aa_nvcw', 'nv_cw_pr']} />. AMD&apos;s deals with OpenAI and Meta each come with a warrant for up to 160M AMD shares <Cite ids={['amd_oai', 'amd_meta']} />. Which chips go into which site is mostly not disclosed, so the chart links chipmakers to companies, not to sites.</li>
           <li><b>The company name is often hidden until late.</b> Meta used Jimnist LLC in Minnesota. Google used Groot LLC and Spark Innovations in Arkansas, and Deep Meadow Ventures in Indianapolis <Cite ids={['govtech', 'kcur']} />.</li>
-          <li><b>Developers carry the local fight.</b> QTS and Compass were the applicants on the voided Prince William Digital Gateway <Cite ids={['wtop', 'vabiz']} />. Stream Data Centers developed Marion County&apos;s Project Liberty <Cite ids={['spectrum_sc']} />.</li>
+          <li><b>Developers carry the local fight.</b> QTS and Compass were the applicants on the voided Prince William Digital Gateway <Cite ids={['wtop', 'wtop_qts']} />. Stream Data Centers developed Marion County&apos;s Project Liberty <Cite ids={['spectrum_sc']} />.</li>
         </ul>
       </Card>
 
@@ -61,24 +61,27 @@ export function Ties() {
       <div className="grid grid-cols-1 items-start gap-4 min-[861px]:grid-cols-2">
         <Card>
           <ChartFrame id="chNeo"
-            title="Four contracts with two neoclouds are worth up to about $104B"
-            sub={<>Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Where disclosed, the contracts run to 2031 or 2032. <Cite ids={['cw_meta', 'tnw_cw', 'nebius', 'cw_oai', 'reg_nebius']} /></>}>
+            title="Seven customer relationships with four neoclouds are worth up to about $202B"
+            sub={<>Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Nscale&apos;s Anthropic deal was not yet financed when it filed to go public. CoreWeave also serves Anthropic, for an undisclosed amount. <Cite ids={['cw_meta', 'tnw_cw', 'nebius', 'cw_oai', 'reg_nebius', 'nscale_ipo', 'iren_msft', 'cw_anth']} /></>}>
             <NeoChart />
             <NumbersTable cols={['Buyer → neocloud', 'Contract value', 'Terms', 'Source']} rows={[
               ['Meta → CoreWeave', '~$35.2B', '$14.2B (Sep 2025) + ~$21B through Dec 2032 (Apr 2026)', <Cite key="c" ids={['cw_meta', 'tnw_cw']} />],
               ['Meta → Nebius', 'up to $27B', '$12B dedicated + up to $15B, five years from early 2027', <Cite key="c" ids={['nebius', 'nebius_meta']} />],
-              ['OpenAI → CoreWeave', 'up to ~$22.4B', 'Three contracts, Mar–Sep 2025', <Cite key="c" ids={['cw_oai']} />],
+              ['OpenAI → CoreWeave', 'up to ~$22.4B', 'Three contracts, Mar–Sep 2025; expanded in 2026 without a new total', <Cite key="c" ids={['cw_oai']} />],
               ['Microsoft → Nebius', '$17.4B (up to $19.4B)', 'Through 2031, Vineland, NJ', <Cite key="c" ids={['reg_nebius']} />],
+              ['Anthropic → Nscale', '$44.6B', 'Signed Aug 2026, West Virginia; not yet financed', <Cite key="c" ids={['nscale_ipo']} />],
+              ['Microsoft → Nscale', '~$43.8B', 'Several agreements through 2033', <Cite key="c" ids={['nscale_ipo']} />],
+              ['Microsoft → IREN', '~$9.7B', 'Five years, Childress, TX', <Cite key="c" ids={['iren_msft']} />],
             ]} />
           </ChartFrame>
         </Card>
         <Card id="neoCards">
           <FactList>
             <Fact big="1.7 GW" kind="CoreWeave, live today">Active power across CoreWeave&apos;s data centers at Sep 30, 2026, double its footprint at the start of the year <Cite ids={['cw_q3']} />.</Fact>
-            <Fact big="4.6 GW" kind="CoreWeave, contracted">Power CoreWeave has contracted for. That is more than Northern Virginia&apos;s entire end-2025 inventory of about 4,040 MW <Cite ids={['cw_q3', 'cbre_nova']} />.</Fact>
+            <Fact big="4.6 GW" kind="CoreWeave, contracted">Power CoreWeave has contracted for. Over 1.3 GW of it is outside the US <Cite ids={['cw_q3', 'cw_call']} />.</Fact>
             <Fact big="$132.5B" kind="Signed, not yet delivered">CoreWeave&apos;s revenue backlog at Sep 30, 2026 <Cite ids={['cw_q3']} />.</Fact>
-            <Fact big="Leased" kind="Who owns the buildings">CoreWeave has 15-year leases on all 800 MW of approved power at Galaxy&apos;s Helios campus, a former bitcoin mine, and on 400 MW at Applied Digital&apos;s campus in Ellendale, ND <Cite ids={['block_helios', 'apld_250', 'apld_150']} />.</Fact>
-            <Fact big="Q2 2027" kind="Same power problem">Part of Nebius&apos;s Microsoft capacity in New Jersey slipped to Q2 2027 while its landlord, DataOne, switches from temporary generators to Bloom Energy fuel cells <Cite ids={['blockspace_nb']} />.</Fact>
+            <Fact big="Leased" kind="Who owns the buildings">CoreWeave has 15-year leases on all 800 MW of approved power at Galaxy&apos;s Helios campus, a former bitcoin mine. It also leases 400 MW at Applied Digital&apos;s campus in Ellendale, ND, where 250 MW was running in Oct 2026 <Cite ids={['block_helios', 'apld_250', 'apld_150', 'apld_oct26']} />.</Fact>
+            <Fact big="Q2 2027" kind="Same power problem">Part of Nebius&apos;s Microsoft capacity in New Jersey slipped to Q2 2027 while its landlord, DataOne, switches from temporary generators to Bloom Energy fuel cells <Cite ids={['nebius_q3', 'blockspace_nb']} />.</Fact>
           </FactList>
         </Card>
       </div>

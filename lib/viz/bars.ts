@@ -9,7 +9,7 @@ export function drawCapex(el: HTMLElement) {
   const W = 720, H = 290, m = { t: 10, r: 70, b: 28, l: 90 };
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`)
     .attr('role', 'img').attr('aria-label', 'Bar chart of 2025 and planned 2026 capital spending by company');
-  const x = d3.scaleLinear().domain([0, 220]).range([m.l, W - m.r]);
+  const x = d3.scaleLinear().domain([0, 240]).range([m.l, W - m.r]);
   const y = d3.scaleBand().domain(CAPEX.map((d) => d.co)).range([m.t, H - m.b]).padding(0.28);
   svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`)
     .call(d3.axisBottom(x).ticks(5).tickSize(-(H - m.t - m.b)).tickFormat(() => ''))
@@ -59,16 +59,16 @@ export function drawPjm(el: HTMLElement) {
     svg.append('text').attr('x', X + bw / 2).attr('y', y(d.c) - 6).attr('text-anchor', 'middle').attr('fill', '#eef0f2')
       .style('font-family', MONO).attr('font-size', 11.5).text(`$${d.c}B`);
     svg.append('text').attr('x', X + bw / 2).attr('y', H - m.b + 30).attr('text-anchor', 'middle').attr('fill', '#7f8a97')
-      .style('font-family', MONO).attr('font-size', 10).text(`$${d.p.toFixed(0)}/MW-day`);
+      .style('font-family', MONO).attr('font-size', 10).text(`$${d.p.toFixed(0)}`);
     svg.append('rect').attr('x', X - 4).attr('y', m.t).attr('width', bw + 8).attr('height', H - m.b - m.t).attr('fill', 'transparent')
       .on('mouseenter', (e: MouseEvent) => showTip(html`<b>${d.yr} delivery year</b><br>Clearing price $${d.p}/MW-day<br>Total cost $${d.c}B${d.dc ? html`<br>Data center load: $${d.dc}B (market monitor)` : ''}`, e))
       .on('mousemove', moveTip).on('mouseleave', hideTip);
   });
   const lg = svg.append('g').attr('transform', `translate(${m.l + 4},14)`).attr('font-size', 12).attr('fill', '#b4bcc6');
   lg.append('rect').attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#3987e5');
-  lg.append('text').attr('x', 15).text('Total capacity cost');
-  lg.append('rect').attr('x', 140).attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#d95926');
-  lg.append('text').attr('x', 155).text('Share attributed to data centers, 2027/28');
+  lg.append('text').attr('x', 15).text('Other, or not split');
+  lg.append('rect').attr('x', 150).attr('width', 10).attr('height', 10).attr('y', -9).attr('fill', '#d95926');
+  lg.append('text').attr('x', 165).text('Part attributed to data centers (market monitor)');
 }
 
 export const LOUDOUN = [
@@ -97,14 +97,17 @@ export const NEO_DEALS = [
   { buyer: 'Meta', neo: 'Nebius', base: 12, opt: 15, note: '$12B + up to $15B' },
   { buyer: 'OpenAI', neo: 'CoreWeave', base: 22.4, opt: 0, note: 'up to ~$22.4B' },
   { buyer: 'Microsoft', neo: 'Nebius', base: 17.4, opt: 2, note: '$17.4B, up to $19.4B' },
+  { buyer: 'Anthropic', neo: 'Nscale', base: 44.6, opt: 0, note: '$44.6B, not yet financed' },
+  { buyer: 'Microsoft', neo: 'Nscale', base: 43.8, opt: 0, note: 'about $43.8B' },
+  { buyer: 'Microsoft', neo: 'IREN', base: 9.7, opt: 0, note: 'about $9.7B' },
 ];
 
 export function drawNeo(el: HTMLElement) {
   const D = NEO_DEALS;
   const W = 520, rowH = 38, m = { t: 6, r: 150, b: 26, l: 150 }, H = m.t + D.length * rowH + m.b;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`)
-    .attr('role', 'img').attr('aria-label', 'Bar chart of big tech contracts with CoreWeave and Nebius');
-  const x = d3.scaleLinear().domain([0, 40]).range([m.l, W - m.r]);
+    .attr('role', 'img').attr('aria-label', 'Bar chart of AI and big tech contracts with four neoclouds');
+  const x = d3.scaleLinear().domain([0, 50]).range([m.l, W - m.r]);
   svg.append('g').attr('transform', `translate(0,${H - m.b})`)
     .call(d3.axisBottom(x).ticks(4).tickFormat((v) => `$${v}B`).tickSize(-(H - m.t - m.b)))
     .call((g) => {

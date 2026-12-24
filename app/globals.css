@@ -109,7 +109,7 @@ ol.sources li:target { background: #18263a; outline: 1px solid var(--ring); }
 svg text { font-family: var(--ff-sans); }
 .axis text { fill: var(--ink-2); font-family: var(--ff-mono); font-size: 11.5px; }
 .axis path, .axis line { stroke: var(--border); }
-.grid line { stroke: #1e2630; }
+svg .grid line { stroke: #1e2630; }
 .mono { font-family: var(--ff-mono); }
 
 /* approval pipeline */

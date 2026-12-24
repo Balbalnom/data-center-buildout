@@ -1,31 +1,31 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-12-24",
  "companies": [
   {
    "co": "Amazon",
-   "a": 131,
+   "a": 128.3,
    "g": [
-    200,
-    200
+    220,
+    220
    ],
-   "lab": "~$131B",
-   "note": "Company-wide, including warehouses and logistics; CEO Andy Jassy said most 2026 spending is for AWS.",
+   "lab": "$128.3B",
+   "note": "Cash capital spending, net of proceeds, for both years. Company-wide, including warehouses and logistics.",
    "src": [
-    "freightwaves",
-    "geekwire"
+    "amzn_q3_2026"
    ]
   },
   {
    "co": "Microsoft",
    "a": 118,
    "g": [
-    190,
-    190
+    170,
+    170
    ],
-   "lab": "~$118B (implied)",
-   "note": "Microsoft said its ~$190B plan for calendar 2026 is up 61% from 2025, which implies about $118B for 2025.",
+   "lab": "~$118B",
+   "note": "Not a like-for-like cut from the ~$190B plan of April. About $15B of the drop came from leases that no longer count as capital spending; the last $5B from delays at third-party data centers.",
    "src": [
-    "reuters_msft",
+    "msft_oct_2026",
+    "msft_lease",
     "silicon_msft"
    ]
   },
@@ -33,28 +33,28 @@
    "co": "Google",
    "a": 91.4,
    "g": [
-    180,
-    190
+    195,
+    205
    ],
    "lab": "$91.4B",
-   "note": "Alphabet raised its 2026 range in Apr 2026 from $175–185B.",
+   "note": "Alphabet kept this range in Oct 2026 after raising it from $180–190B in July.",
    "src": [
     "futuriom",
-    "yahoo_goog"
+    "goog_q3_2026"
    ]
   },
   {
    "co": "Meta",
    "a": 72.2,
    "g": [
-    125,
+    135,
     145
    ],
    "lab": "$72.2B",
-   "note": "Includes finance-lease principal. Meta raised its 2026 range in Apr 2026 from $115–135B.",
+   "note": "Includes finance-lease principal. Meta narrowed its 2026 range in Oct 2026 from $130–145B.",
    "src": [
     "meta_q4",
-    "yahoo_meta"
+    "meta_q3_2026"
    ]
   }
  ]

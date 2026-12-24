@@ -20,7 +20,7 @@ const FACTS: React.ReactNode[][] = [
     <>In Rosemount, MN, Meta worked through a front company called Jimnist LLC <Cite ids={['govtech']} />. Google&apos;s West Memphis, AR campus was filed under Groot LLC and Spark Innovations, which share officers. Google confirmed it in Sept 2025. An LLC registered by the same person, Deep Meadow Ventures, filed Google&apos;s Indianapolis rezoning <Cite ids={['kcur', 'dailymemphian']} />.</>,
   ],
   [
-    <>The most data center capacity ever connected to the US grid in one year is 7.1 GW <Cite ids={['toms']} />.</>,
+    <>BNEF estimates that the most data center demand the US grid has connected in one year is 10 GW <Cite ids={['bnef']} />.</>,
     <>Stream Data Centers dropped Marion County, SC&apos;s $2.4B Project Liberty in Jun 2026 after the electric cooperative said it couldn&apos;t secure the power <Cite ids={['spectrum_sc', 'scnow']} />.</>,
     <>Crusoe&apos;s new 900 MW campus for Microsoft in Abilene, TX includes its own on-site power plant <Cite ids={['crusoe']} />.</>,
   ],
@@ -33,7 +33,7 @@ const FACTS: React.ReactNode[][] = [
     <>Prince William County&apos;s Digital Gateway rezonings passed 4–3 after a 27-hour hearing <Cite ids={['potomac']} />.</>,
   ],
   [
-    <>Tucson&apos;s council voted 7–0 to stop the AWS-linked Project Blue <Cite ids={['tucson2', 'tucson']} />.</>,
+    <>Tucson&apos;s council voted 7–0 to stop the AWS-linked Project Blue <Cite ids={['tucson2', 'tucson']} />. The developer then moved ahead on land in Pima County <Cite ids={['beale_nov25']} />.</>,
     <>Marion County, SC approved Project Liberty on Jan 22, 2026 after signing an NDA. The agenda listed only the code name <Cite ids={['capb', 'spectrum_sc']} />.</>,
     <>Platte County, WY approved a rezoning on the condition that any development gets a special-use permit <Cite ids={['platte']} />.</>,
   ],
@@ -41,7 +41,7 @@ const FACTS: React.ReactNode[][] = [
     <>In Effingham County, about 6 million sq ft of warehouses at the same industrial hub needed no county approval beyond site plan review <Cite ids={['effingham']} />.</>,
   ],
   [
-    <>The Digital Gateway rezonings were voided &ldquo;from the outset&rdquo; because hearings were not properly advertised. The Court of Appeals agreed on Mar 31, 2026, and the project ended in July 2026 <Cite ids={['vlw', 'vabiz']} />.</>,
+    <>The Digital Gateway rezonings were voided &ldquo;from the outset&rdquo; because hearings were not properly advertised. The Court of Appeals agreed on Mar 31, 2026, and the project ended in July 2026 <Cite ids={['vlw', 'wtop_qts']} />.</>,
     <>North Carolina law authorizes temporary moratoria on non-residential development approvals <Cite ids={['ktslaw']} />. Twiggs County, GA residents sued over a rezoning they said was rushed <Cite ids={['twiggs']} />.</>,
   ],
 ];

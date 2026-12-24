@@ -29,7 +29,7 @@ console.log(`total GW that would need in 2027: ${((trend - AI_2026) / DENSITY[1]
 // Global GW: live now, contracted, end-2027 low/central/high. Landlords excluded to limit double counting.
 const NEO = {
   CoreWeave: [1.7, 4.6, 2.6, 3.0, 3.4], Crusoe: [1.2, 4.9, 1.4, 1.7, 2.1], Nebius: [0.4, 4.0, 1.0, 1.4, 1.7],
-  IREN: [0.09, 1.2, 0.4, 0.7, 1.0], Nscale: [0.11, 1.37, 0.2, 0.4, 0.6], Lambda: [null, 0.35, 0.1, 0.2, 0.4],
+  IREN: [0.09, 0.3, 0.4, 0.7, 1.0], Nscale: [0.11, 1.37, 0.2, 0.4, 0.6], Lambda: [null, 0.35, 0.1, 0.2, 0.4],
 };
 const sum = (i) => Object.values(NEO).reduce((s, r) => s + (r[i] ?? 0), 0);
 console.log('\nneoclouds    live contracted | end-2027 low central high');
