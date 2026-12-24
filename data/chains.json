@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-12-24",
  "nodes": [
   {
    "id": "nvidia",
@@ -62,7 +62,12 @@
    "id": "xAI",
    "label": "xAI",
    "col": "buyer",
-   "kind": "company"
+   "kind": "company",
+   "note": "Now part of SpaceX; Epoch AI lists it as SpaceXAI.",
+   "src": [
+    "epoch_col2",
+    "gulf_col"
+   ]
   },
   {
    "id": "Google",
@@ -75,9 +80,10 @@
    "label": "CoreWeave",
    "col": "neo",
    "kind": "neo",
-   "note": "Neocloud. Over 1.7 GW active and over 4.6 GW contracted at Sep 30, 2026. Which customer runs at which leased site is not disclosed.",
+   "note": "Neocloud. Over 1.7 GW active and over 4.6 GW contracted at Sep 30, 2026, of which over 1.3 GW is outside the US. Which customer runs at which leased site is mostly not disclosed.",
    "src": [
-    "cw_q3"
+    "cw_q3",
+    "cw_call"
    ]
   },
   {
@@ -89,6 +95,26 @@
    "src": [
     "reg_nebius",
     "nebius"
+   ]
+  },
+  {
+   "id": "iren",
+   "label": "IREN",
+   "col": "neo",
+   "kind": "neo",
+   "note": "Neocloud. Its contract with Microsoft is for its Childress, TX campus.",
+   "src": [
+    "iren_msft"
+   ]
+  },
+  {
+   "id": "nscale",
+   "label": "Nscale",
+   "col": "neo",
+   "kind": "neo",
+   "note": "Neocloud, based in the UK. Microsoft and Anthropic make up 85% of its contract value.",
+   "src": [
+    "nscale_ipo"
    ]
   },
   {
@@ -146,7 +172,7 @@
    "label": "Beale Infrastructure",
    "col": "mid",
    "kind": "dev",
-   "note": "Developer of Project Blue in Tucson.",
+   "note": "Developer of Project Blue in the Tucson area.",
    "src": [
     "tucson"
    ]
@@ -233,7 +259,7 @@
    "id": "rose",
    "label": "Rosemount, MN",
    "col": "site",
-   "status": "approved"
+   "status": "built"
   },
   {
    "id": "helios",
@@ -246,13 +272,25 @@
    "id": "ellendale",
    "label": "Polaris Forge 1 · Ellendale, ND",
    "col": "site",
-   "status": "approved"
+   "status": "built"
   },
   {
    "id": "vineland",
    "label": "Vineland, NJ",
    "col": "site",
+   "status": "built"
+  },
+  {
+   "id": "childress",
+   "label": "Childress, TX",
+   "col": "site",
    "status": "planned"
+  },
+  {
+   "id": "wvsite",
+   "label": "Nscale campus · West Virginia",
+   "col": "site",
+   "status": "approved"
   },
   {
    "id": "fwwi",
@@ -294,9 +332,9 @@
   },
   {
    "id": "tucson",
-   "label": "Project Blue · Tucson, AZ",
+   "label": "Project Blue · Tucson area, AZ",
    "col": "site",
-   "status": "blocked"
+   "status": "approved"
   },
   {
    "id": "col1",
@@ -368,9 +406,10 @@
    "s": "nvidia",
    "t": "Anthropic",
    "type": "invest",
-   "text": "Up to $10B (Nov 2025). Anthropic will use up to 1 GW of Nvidia Grace Blackwell and Vera Rubin systems",
+   "text": "Up to $10B committed in Nov 2025, plus about $10B of shares bought at Anthropic's Nov 2026 IPO. Anthropic will use up to 1 GW of Nvidia Grace Blackwell and Vera Rubin systems",
    "src": [
-    "ms_anth"
+    "ms_anth",
+    "nv_anth_ipo"
    ]
   },
   {
@@ -453,9 +492,9 @@
    "s": "Meta",
    "t": "prom",
    "type": "owns",
-   "text": "631 MW by Epoch AI's estimate",
+   "text": "833 MW of IT power by Epoch AI's estimate",
    "src": [
-    "epoch"
+    "epoch_rank"
    ]
   },
   {
@@ -480,9 +519,10 @@
    "s": "jimnist",
    "t": "rose",
    "type": "llc",
-   "text": "Rezoning approved without saying publicly it was a data center",
+   "text": "Rezoning approved without saying publicly it was a data center. Epoch AI now lists the site as operational",
    "src": [
-    "govtech"
+    "govtech",
+    "epoch_rose"
    ]
   },
   {
@@ -527,7 +567,7 @@
    "s": "OpenAI",
    "t": "coreweave",
    "type": "rent",
-   "text": "Contracts worth up to about $22.4B, signed Mar to Sep 2025",
+   "text": "Contracts worth up to about $22.4B, signed Mar to Sep 2025. Expanded again in 2026 without a new total",
    "src": [
     "cw_oai"
    ]
@@ -545,8 +585,9 @@
    "s": "galaxy",
    "t": "helios",
    "type": "owns",
-   "text": "Former bitcoin mine bought from Argo Blockchain in 2022. Phase I, 133 MW of IT load, was delivered to CoreWeave in Jul 2026",
+   "text": "Former bitcoin mine bought from Argo Blockchain in 2022. Phase I, 133 MW of IT load, was delivered to CoreWeave by the end of Jun 2026",
    "src": [
+    "glxy_q2",
     "block_helios",
     "dcd_helios"
    ]
@@ -565,8 +606,9 @@
    "s": "apld",
    "t": "ellendale",
    "type": "owns",
-   "text": "Applied Digital's Polaris Forge 1 campus",
+   "text": "Applied Digital's Polaris Forge 1 campus. 250 MW of the 400 MW leased was running in Oct 2026",
    "src": [
+    "apld_oct26",
     "apld_250",
     "apld_150"
    ]
@@ -587,8 +629,9 @@
    "s": "dataone",
    "t": "vineland",
    "type": "owns",
-   "text": "Remaining tranches moved to Q2 2027 while DataOne switches from temporary generators to Bloom Energy fuel cells",
+   "text": "Partly delivered. Remaining tranches moved to Q2 2027 while DataOne switches from temporary generators to Bloom Energy fuel cells",
    "src": [
+    "nebius_q3",
     "blockspace_nb"
    ]
   },
@@ -596,8 +639,9 @@
    "s": "Microsoft",
    "t": "fwwi",
    "type": "owns",
-   "text": "$3.3B first data center plus a $4B second one",
+   "text": "First data center operational since Jun 2026; a second is due in 2028",
    "src": [
+    "mjs_fw",
     "dcd_fw"
    ]
   },
@@ -605,9 +649,9 @@
    "s": "Microsoft",
    "t": "fwatl",
    "type": "owns",
-   "text": "636 MW by Epoch AI's estimate",
+   "text": "636 MW of IT power by Epoch AI's estimate",
    "src": [
-    "epoch"
+    "epoch_rank"
    ]
   },
   {
@@ -642,9 +686,10 @@
    "s": "Oracle",
    "t": "abilene",
    "type": "owns",
-   "text": "Epoch AI lists Oracle as the owner and operator",
+   "text": "Oracle owns the chips and rents the computing to OpenAI. It does not operate the facility, according to Epoch AI",
    "src": [
-    "epoch"
+    "epoch_abilene",
+    "oracle_call"
    ]
   },
   {
@@ -699,9 +744,10 @@
    "s": "beale",
    "t": "tucson",
    "type": "dev",
-   "text": "Developer; would have made a $100M reclaimed-water investment",
+   "text": "Developer. After the city said no in Aug 2025 it moved ahead on land in Pima County",
    "src": [
-    "tucson"
+    "beale_nov25",
+    "ud_tep"
    ]
   },
   {
@@ -777,7 +823,7 @@
    "type": "dev",
    "text": "Co-developer; dropped its appeal in Jul 2026",
    "src": [
-    "vabiz"
+    "wtop_qts"
    ]
   },
   {
@@ -806,6 +852,76 @@
    "text": "A county commissioner signed an NDA with Rowan Green Data LLC (now Rowan Digital Infrastructure)",
    "src": [
     "baynet"
+   ]
+  },
+  {
+   "s": "Anthropic",
+   "t": "coreweave",
+   "type": "rent",
+   "text": "Multi-year agreement announced Apr 2026. Financial terms were not disclosed",
+   "src": [
+    "cw_anth"
+   ]
+  },
+  {
+   "s": "Microsoft",
+   "t": "iren",
+   "type": "rent",
+   "text": "About $9.7B over five years for 200 MW of IT load. Full delivery slipped from the end of 2026 to early 2027",
+   "src": [
+    "iren_msft"
+   ]
+  },
+  {
+   "s": "iren",
+   "t": "childress",
+   "type": "owns",
+   "text": "Four Horizon phases with Nvidia GB300 GPUs. The first was handed over in Aug 2026",
+   "src": [
+    "iren_msft"
+   ],
+   "for": [
+    "Microsoft"
+   ]
+  },
+  {
+   "s": "Anthropic",
+   "t": "nscale",
+   "type": "rent",
+   "text": "$44.6B agreement signed Aug 2026. Nscale had not secured financing for it when it filed to go public",
+   "src": [
+    "nscale_ipo"
+   ]
+  },
+  {
+   "s": "Microsoft",
+   "t": "nscale",
+   "type": "rent",
+   "text": "Several agreements worth up to $43.8B through 2033, not tied to the West Virginia site. A $3.2B part near London was terminated",
+   "src": [
+    "nscale_msft",
+    "nscale_ipo"
+   ]
+  },
+  {
+   "s": "nscale",
+   "t": "wvsite",
+   "type": "owns",
+   "text": "Planned campus for the Anthropic agreement",
+   "src": [
+    "nscale_ipo"
+   ],
+   "for": [
+    "Anthropic"
+   ]
+  },
+  {
+   "s": "Anthropic",
+   "t": "col2",
+   "type": "rent",
+   "text": "Epoch AI lists Anthropic among the users of Colossus 2",
+   "src": [
+    "epoch_col2"
    ]
   }
  ]

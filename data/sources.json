@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-12-24",
  "sources": [
   {
    "id": "lbnl_pdf",
@@ -75,7 +75,7 @@
   },
   {
    "id": "epochdb",
-   "title": "Epoch AI, Data Centers table (Colossus 2: 946 MW IT power)",
+   "title": "Epoch AI, Data Centers table (owners and power by site)",
    "url": "https://epoch.ai/data/data-centers?view=table",
    "type": "research"
   },
@@ -170,42 +170,10 @@
    "type": "official"
   },
   {
-   "id": "yahoo_meta",
-   "title": "Yahoo Finance, \"Meta just bumped 2026 capex\" (raised to $125–145B), Apr 29, 2026",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/meta-just-bumped-2026-capex-232250811.html",
-   "type": "news"
-  },
-  {
-   "id": "geekwire",
-   "title": "GeekWire, \"Amazon stock sinks ... as Jassy signals $200B in capital spending,\" Feb 2026",
-   "url": "https://www.geekwire.com/2026/amazon-stock-sinks-10-after-q4-profit-miss-as-jassy-signals-200b-in-capital-spending/",
-   "type": "news"
-  },
-  {
-   "id": "freightwaves",
-   "title": "FreightWaves, \"Amazon posts Q4 gains\" (about $131B capex in 2025, ~$200B planned for 2026)",
-   "url": "https://www.freightwaves.com/news/amazon-posts-q4-gains-from-fulfillment-orders-and-faster-last-mile-delivery",
-   "type": "news"
-  },
-  {
    "id": "futuriom",
    "title": "Futuriom, \"Can Google Keep Its Balance with Gigantic Capex?\" (Alphabet: $91B in 2025), Feb 2026",
    "url": "https://www.futuriom.com/articles/news/can-google-keep-its-balance-with-gigantic-capex/2026/02",
    "type": "trade"
-  },
-  {
-   "id": "yahoo_goog",
-   "title": "Yahoo Finance, \"Alphabet Q1 earnings call highlights\" (2026 capex raised to $180–190B), Apr 2026",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-earnings-call-highlights-232330137.html",
-   "type": "news"
-  },
-  {
-   "id": "reuters_msft",
-   "title": "Reuters (via Yahoo Finance), \"Microsoft expects strong cloud business growth, plans record capital spending,\" Apr 29, 2026",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-reports-cloud-growth-line-200749567.html",
-   "type": "news",
-   "relay": true,
-   "original": "Reuters"
   },
   {
    "id": "silicon_msft",
@@ -508,12 +476,6 @@
    "title": "S&P Global, \"PJM capacity auction prices clear at record highs for 2nd year in a row\" (price cap agreed with Pennsylvania), Jul 2025",
    "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2025/7/pjm-capacity-auction-prices-clear-at-record-highs-for-2nd-year-in-a-row-91640293",
    "type": "research"
-  },
-  {
-   "id": "ud_imm",
-   "title": "Utility Dive, \"Data center load accounted for $6.5B, or 40%\" of PJM's December auction costs (Independent Market Monitor)",
-   "url": "https://www.utilitydive.com/news/data-centers-pjm-capacity-auction/808951/",
-   "type": "trade"
   },
   {
    "id": "mychesco",
@@ -819,6 +781,310 @@
    "id": "qz_hyp",
    "title": "Quartz, \"Meta expands Hyperion in Richland Parish to 5 gigawatts\" (more than $50B; 2 GW by 2030), Jul 13, 2026",
    "url": "https://qz.com/meta-louisiana-hyperion-data-center-expansion-5-gigawatts-071326",
+   "type": "news"
+  },
+  {
+   "id": "amzn_q3_2026",
+   "title": "Amazon (via Yahoo Finance), \"Amazon.com Announces Third Quarter Results\" (2026 cash capex ~$220B), Oct 29, 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-com-announces-third-quarter-200100490.html",
+   "type": "official",
+   "relay": true,
+   "original": "Amazon"
+  },
+  {
+   "id": "meta_q3_2026",
+   "title": "Meta (via Yahoo Finance), \"Meta Reports Third Quarter 2026 Results\" (2026 capex $135–145B), Oct 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/meta-reports-third-quarter-2026-200100698.html",
+   "type": "official",
+   "relay": true,
+   "original": "Meta"
+  },
+  {
+   "id": "goog_q3_2026",
+   "title": "MarketBeat (via Yahoo Finance), \"Alphabet Q3 Earnings Call Highlights\" (2026 capex $195–205B), Oct 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-q3-earnings-call-highlights-050416594.html",
+   "type": "news",
+   "relay": true,
+   "original": "MarketBeat"
+  },
+  {
+   "id": "msft_oct_2026",
+   "title": "Fortune (via Yahoo Finance), \"Microsoft's cloud growth accelerates, and so too does the spending\" (calendar 2026 capex ~$170B), Oct 28, 2026",
+   "url": "https://finance.yahoo.com/technology/articles/microsoft-cloud-growth-accelerates-too-203845754.html",
+   "type": "news",
+   "relay": true,
+   "original": "Fortune"
+  },
+  {
+   "id": "msft_lease",
+   "title": "CFO Dive (via Yahoo Finance), \"Microsoft holds the line on AI spending plans\" (shift from finance to operating leases), Jul 30, 2026",
+   "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-holds-line-ai-spending-154737639.html",
+   "type": "news",
+   "relay": true,
+   "original": "CFO Dive"
+  },
+  {
+   "id": "lbnl_2025",
+   "title": "Lawrence Berkeley National Laboratory, \"United States Data Center Energy Usage Report: 2025 Update,\" Jun 2026",
+   "url": "https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025",
+   "type": "official"
+  },
+  {
+   "id": "lbnl_slides",
+   "title": "Berkeley Lab, \"Data Center Energy Use & Grid Impacts\" seminar slides (192 TWh, 4.7% in 2024), Nov 4, 2026",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-11/data_center_energy_use_and_grid_impacts_eif_seminar_3_hoffman_lbnl_110426_final.pdf",
+   "type": "official"
+  },
+  {
+   "id": "pjm_2829",
+   "title": "PJM Interconnection, \"2028/2029 Base Residual Auction Report,\" Jul 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf",
+   "type": "official"
+  },
+  {
+   "id": "pjm_2930",
+   "title": "PJM Interconnection, \"2029/2030 Base Residual Auction Report,\" Dec 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf",
+   "type": "official"
+  },
+  {
+   "id": "pjm_2930_pr",
+   "title": "PJM Interconnection, \"PJM Capacity Auction Underscores Urgent Need for New Electricity Supply,\" Dec 22, 2026",
+   "url": "https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/2026-releases/20261222-pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply.pdf",
+   "type": "official"
+  },
+  {
+   "id": "imm_2526",
+   "title": "Monitoring Analytics (PJM market monitor), \"Analysis of the 2025/2026 RPM Base Residual Auction, Part G Revised,\" Jun 3, 2025",
+   "url": "https://www.monitoringanalytics.com/reports/Reports/2025/IMM_Analysis_of_the_20252026_RPM_Base_Residual_Auction_Part_G_20250603_Revised.pdf",
+   "type": "official"
+  },
+  {
+   "id": "imm_2627",
+   "title": "Monitoring Analytics (PJM market monitor), \"Analysis of the 2026/2027 RPM Base Residual Auction, Part A,\" Oct 1, 2025",
+   "url": "https://www.monitoringanalytics.com/reports/Reports/2025/IMM_Analysis_of_the_20262027_RPM_Base_Residual_Auction_Part_A_20251001.pdf",
+   "type": "official"
+  },
+  {
+   "id": "imm_2728",
+   "title": "Monitoring Analytics (PJM market monitor), \"Analysis of the 2027/2028 RPM Base Residual Auction, Part A,\" Jan 5, 2026",
+   "url": "https://www.monitoringanalytics.com/reports/Reports/2026/IMM_Analysis_of_the_20272028_RPM_Base_Residual_Auction_Part_A_20260105.pdf",
+   "type": "official"
+  },
+  {
+   "id": "imm_2829",
+   "title": "Monitoring Analytics (PJM market monitor), \"Analysis of the 2028/2029 RPM Base Residual Auction, Part A,\" Oct 30, 2026",
+   "url": "https://www.monitoringanalytics.com/reports/Reports/2026/IMM_Analysis_of_the_20282029_RPM_Base_Residual_Auction_Part_A_20261030.pdf",
+   "type": "official"
+  },
+  {
+   "id": "ap_permitting",
+   "title": "AP (via WTOP), \"Trump signs bill to speed up permitting for energy projects, promising $1.5T in investment,\" Dec 3, 2026",
+   "url": "https://wtop.com/national/2026/12/trump-will-sign-a-fast-track-permitting-bill-promising-1-5-trillion-in-energy-investment",
+   "type": "news",
+   "relay": true,
+   "original": "AP"
+  },
+  {
+   "id": "ud_ferc_oct",
+   "title": "Utility Dive, \"FERC rejects most of PJM's large load interconnection plan,\" Oct 12, 2026",
+   "url": "https://www.utilitydive.com/news/ferc-pjm-large-load-interconnection-iras-byonc/832716/",
+   "type": "trade"
+  },
+  {
+   "id": "ud_scc_t1",
+   "title": "Utility Dive, \"Dominion ordered to directly assign some transmission costs to data centers,\" Aug 12, 2026",
+   "url": "https://www.utilitydive.com/news/dominion-energy-scc-transmission-costs-data-center/827693/",
+   "type": "trade"
+  },
+  {
+   "id": "ud_texas",
+   "title": "Utility Dive, \"Texas to require large loads to pay transmission costs based on 85% of peak demand,\" Dec 21, 2026",
+   "url": "https://www.utilitydive.com/news/texas-to-require-large-loads-to-pay-transmission-costs-based-on-85-of-peak/886432/",
+   "type": "trade"
+  },
+  {
+   "id": "oracle_call",
+   "title": "Oracle Q2 fiscal 2027 earnings call (transcript via Yahoo Finance): Abilene fully delivered, 832 MW of IT load, Dec 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-q2-2027-earnings-151552801.html",
+   "type": "official",
+   "relay": true,
+   "original": "The Motley Fool"
+  },
+  {
+   "id": "epoch_rank",
+   "title": "Epoch AI, \"Largest AI data centers ranked by power capacity, 2026\" (IT power), updated Dec 22, 2026",
+   "url": "https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity",
+   "type": "research"
+  },
+  {
+   "id": "epoch_abilene",
+   "title": "Epoch AI, OpenAI Stargate Abilene (Oracle owns the chips, not the facility operator)",
+   "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene",
+   "type": "research"
+  },
+  {
+   "id": "epoch_col2",
+   "title": "Epoch AI, Colossus 2 (users: Anthropic, Cursor, SpaceXAI and Reflection), updated Nov 27, 2026",
+   "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-2",
+   "type": "research"
+  },
+  {
+   "id": "epoch_rose",
+   "title": "Epoch AI, Meta Rosemount (listed as operational), updated Jun 25, 2026",
+   "url": "https://epoch.ai/data/ai-data-centers/directory/meta-rosemount",
+   "type": "research"
+  },
+  {
+   "id": "mjs_fw",
+   "title": "Milwaukee Journal Sentinel (via Yahoo), \"Microsoft completes construction on first Racine County data center,\" Jun 23, 2026",
+   "url": "https://finance.yahoo.com/technology/articles/microsoft-completes-construction-first-racine-140135111.html",
+   "type": "news",
+   "relay": true,
+   "original": "the Milwaukee Journal Sentinel"
+  },
+  {
+   "id": "ud_louisiana",
+   "title": "Utility Dive, \"Louisiana regulators greenlight 7 new Entergy gas plants for Meta,\" Dec 17, 2026",
+   "url": "https://www.utilitydive.com/news/louisiana-psc-approves-52-gw-entergy-gas-plants-for-meta-data-center-campu/886172/",
+   "type": "trade"
+  },
+  {
+   "id": "beale_nov25",
+   "title": "Beale Infrastructure (via Yahoo Finance), \"Beale Infrastructure Will Pursue 100% Renewable Energy for Planned Pima County Data Center,\" Nov 6, 2025",
+   "url": "https://finance.yahoo.com/news/beale-infrastructure-pursue-100-renewable-215000296.html",
+   "type": "official",
+   "relay": true,
+   "original": "Beale Infrastructure"
+  },
+  {
+   "id": "ud_tep",
+   "title": "Utility Dive (via Yahoo Finance), \"Public takeover of Tucson Electric Power would cost $4B, Brattle finds\" (Project Blue supply agreement approved), Mar 2, 2026",
+   "url": "https://finance.yahoo.com/news/public-takeover-tucson-electric-power-084749131.html",
+   "type": "trade",
+   "relay": true,
+   "original": "Utility Dive"
+  },
+  {
+   "id": "wtop_qts",
+   "title": "WTOP / InsideNoVa, \"Digital Gateway data center project dies after final developer withdraws appeal,\" Jul 2, 2026",
+   "url": "https://wtop.com/virginia/2026/07/digital-gateway-data-center-project-dies-after-final-developer-withdraws-appeal/",
+   "type": "news"
+  },
+  {
+   "id": "wtop_may26",
+   "title": "WTOP / InsideNoVa, \"What's next for the Digital Gateway data center appeal to the Virginia Supreme Court?\" May 8, 2026",
+   "url": "https://wtop.com/prince-william-county/2026/05/whats-next-for-the-digital-gateway-data-center-appeal-to-the-virginia-supreme-court/",
+   "type": "news"
+  },
+  {
+   "id": "wtop_staff23",
+   "title": "WTOP / InsideNoVa, \"Prince William County planning staff recommends denial of entire PW Digital Gateway,\" Oct 28, 2023",
+   "url": "https://wtop.com/local/2023/10/prince-william-county-planning-staff-recommends-denial-of-entire-pw-digital-gateway/",
+   "type": "news"
+  },
+  {
+   "id": "wtop_jul22",
+   "title": "WTOP / InsideNoVa, \"Prince William Co. digs into data center proposal,\" Jul 23, 2022",
+   "url": "https://wtop.com/prince-william-county/2022/07/prince-william-county-planning-commission-digs-into-pw-digital-gateway-data-center-proposal/",
+   "type": "news"
+  },
+  {
+   "id": "nebius_q3",
+   "title": "Nebius, \"Letter to shareholders Q3 2026,\" Nov 12, 2026",
+   "url": "https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf",
+   "type": "official"
+  },
+  {
+   "id": "apld_oct26",
+   "title": "Applied Digital (via Yahoo Finance), \"Applied Digital Brings an Additional 75 MW of AI Infrastructure Online at Polaris Forge 1,\" Oct 2, 2026",
+   "url": "https://finance.yahoo.com/technology/ai/articles/applied-digital-brings-additional-75-120000939.html",
+   "type": "official",
+   "relay": true,
+   "original": "Applied Digital"
+  },
+  {
+   "id": "glxy_q2",
+   "title": "Galaxy Digital Q2 2026 earnings call (transcript via Yahoo Finance): Phase I delivered before quarter end",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/galaxy-digital-glxy-q2-2026-164553650.html",
+   "type": "official",
+   "relay": true,
+   "original": "The Motley Fool"
+  },
+  {
+   "id": "cw_call",
+   "title": "CoreWeave Q3 2026 earnings call transcript, Nov 2026",
+   "url": "https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf",
+   "type": "official"
+  },
+  {
+   "id": "cw_anth",
+   "title": "Yahoo Finance, \"CoreWeave Stock Surges 13% On Anthropic Deal\" (terms not disclosed), Apr 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-stock-surges-13-anthropic-173149095.html",
+   "type": "news"
+  },
+  {
+   "id": "cw_dalton",
+   "title": "Yahoo Finance, CoreWeave's $4.3 billion loan for a data center in Dalton, Georgia, serving Meta, Dec 2026",
+   "url": "https://finance.yahoo.com/technology/ai/articles/coreweaves-4-3-billion-loan-013700386.html",
+   "type": "news"
+  },
+  {
+   "id": "nv_anth_ipo",
+   "title": "GuruFocus (via Yahoo Finance), \"Nvidia Stocks Rise 4.63% as $10 Billion Anthropic Stake Lands on IPO Day,\" Nov 19, 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stocks-rise-4-63-173629544.html",
+   "type": "news",
+   "relay": true,
+   "original": "GuruFocus"
+  },
+  {
+   "id": "nscale_ipo",
+   "title": "Yahoo Finance, \"Microsoft and Anthropic dominate Nscale's $103B IPO contract backlog\" (citing Bloomberg), Sep 2026",
+   "url": "https://finance.yahoo.com/technology/ai/articles/microsoft-anthropic-dominate-nscales-103b-173456455.html",
+   "type": "news",
+   "relay": true,
+   "original": "Bloomberg"
+  },
+  {
+   "id": "iren_msft",
+   "title": "Yahoo Finance, \"Cantor cuts IREN price target to $47 from $99 as Microsoft deployment slips,\" Nov 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-cuts-iren-price-target-150136747.html",
+   "type": "news"
+  },
+  {
+   "id": "msft_h1",
+   "title": "CFO Dive (via Yahoo Finance), \"Microsoft capex to exceed $30B this quarter, CFO says\" ($21.4B and $24.2B, Jan–Jun 2025), Jul 31, 2025",
+   "url": "https://finance.yahoo.com/news/microsoft-capex-exceed-30b-quarter-160944305.html",
+   "type": "news",
+   "relay": true,
+   "original": "CFO Dive"
+  },
+  {
+   "id": "msft_q3",
+   "title": "Reuters (via Yahoo Finance), \"Microsoft's high capital spending overshadows cloud business surge\" ($34.9B, Jul–Sep 2025), Oct 29, 2025",
+   "url": "https://finance.yahoo.com/news/microsofts-high-capital-spending-overshadows-202646639.html",
+   "type": "news",
+   "relay": true,
+   "original": "Reuters"
+  },
+  {
+   "id": "msft_q4",
+   "title": "Yahoo Finance, \"Microsoft expects strong cloud business growth, plans record capital spending\" ($37.5B, Oct–Dec 2025), Apr 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-reports-cloud-growth-line-200749567.html",
+   "type": "news"
+  },
+  {
+   "id": "goog_2025",
+   "title": "Fortune (via Yahoo Finance), \"Alphabet plans to double capex spending to a possible $185 billion\" ($91.4B in 2025), Feb 2026",
+   "url": "https://finance.yahoo.com/news/alphabet-plans-double-capex-spending-014548074.html",
+   "type": "news",
+   "relay": true,
+   "original": "Fortune"
+  },
+  {
+   "id": "nscale_msft",
+   "title": "Yahoo Finance, \"Microsoft Signed Up to $43.8 Billion With Nscale as Wells Fargo Warns of 'Project Delays',\" Dec 17, 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-signed-43-8-billion-162803988.html",
    "type": "news"
   }
  ]

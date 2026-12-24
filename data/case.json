@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-18",
+ "updated": "2026-12-24",
  "events": [
   {
    "d": "2008-07-01",
@@ -32,6 +32,17 @@
    ]
   },
   {
+   "d": "2022-07-23",
+   "disp": "By Jul 2022",
+   "lane": 3,
+   "k": "adv",
+   "t": "QTS and Compass file three rezoning applications: Digital Gateway North, South and Compass (2022 case numbers).",
+   "src": [
+    "wtop_jul22",
+    "pwc_page"
+   ]
+  },
+  {
    "d": "2022-08-15",
    "lane": 3,
    "k": "neu",
@@ -60,23 +71,13 @@
    ]
   },
   {
-   "d": "2022-12-01",
-   "disp": "2022",
-   "lane": 3,
-   "k": "adv",
-   "t": "QTS and Compass file three rezoning applications: Digital Gateway North, South and Compass (2022 case numbers).",
-   "src": [
-    "pwc_page"
-   ]
-  },
-  {
-   "d": "2023-10-28",
+   "d": "2023-10-27",
    "lane": 3,
    "k": "stop",
    "t": "County planning staff recommend denial; staff say the applications lack information.",
    "src": [
-    "dcd_pc",
-    "wtop_pc"
+    "wtop_staff23",
+    "dcd_pc"
    ]
   },
   {
@@ -166,13 +167,13 @@
    ]
   },
   {
-   "d": "2026-04-20",
-   "disp": "Apr 2026",
+   "d": "2026-04-28",
    "lane": 7,
    "k": "stop",
    "t": "Compass drops its appeal.",
    "src": [
-    "wtop"
+    "wtop",
+    "wtop_may26"
    ]
   },
   {
@@ -185,12 +186,12 @@
    ]
   },
   {
-   "d": "2026-07-06",
+   "d": "2026-07-02",
    "lane": 7,
    "k": "stop",
    "t": "QTS drops its appeal and the project is officially dead. The 2022 plan amendment stays in place.",
    "src": [
-    "vabiz",
+    "wtop_qts",
     "pwc_page"
    ]
   }

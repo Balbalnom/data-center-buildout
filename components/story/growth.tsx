@@ -26,7 +26,7 @@ function EventList({ year }: { year: number }) {
           <li>
             No campuses are plotted after 2027. The charts show the forecasts:{' '}
             <b>{year <= 2030 ? 'about 12% of US electricity by 2030' : 'about 20% of US electricity by 2035'}</b> (BNEF){' '}
-            <Cite ids={['blaw', 'bgov12']} />. The most capacity ever connected to the grid in one year is 7.1 GW <Cite ids={['toms']} />.
+            <Cite ids={['blaw', 'bgov12']} />. BNEF estimates that the most data center demand the US grid has connected in one year is 10 GW <Cite ids={['bnef']} />.
           </li>
         </ul>
       </>
@@ -178,27 +178,29 @@ export function Growth() {
         </div>
 
         <ChartFrame id="chTwh"
-          title="Electricity use tripled from 2014 to 2023, and could double or triple again by 2028"
-          sub={<>Terawatt-hours (TWh) per year used by US data centers. Federal estimate (Berkeley Lab). <Cite ids={['lbnl_pdf', 'lbnl']} /></>}>
+          title="Electricity use has tripled since 2014, and could more than triple again by 2030"
+          sub={<>Terawatt-hours (TWh) per year used by US data centers. Berkeley Lab estimates: the 2024 report through 2023, the 2025 update for 2024 and 2030. <Cite ids={['lbnl_pdf', 'lbnl', 'lbnl_2025']} /></>}>
           <YearChart kind="twh" year={year} />
           <NumbersTable cols={['Year', 'TWh', 'Type', 'Source']} rows={[
             ['2014', '58', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl']} />],
             ['2014–16', '~60', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_pdf']} />],
             ['2018', '76', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_pdf']} />],
             ['2023', '176', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_pdf']} />],
-            ['2028', '325–580', <Tag key="t" k="p" />, <Cite key="c" ids={['lbnl_pdf']} />],
+            ['2024', '192', <Tag key="t" k="m" />, <Cite key="c" ids={['lbnl_slides']} />],
+            ['2030', '649 (521–843)', <Tag key="t" k="p" />, <Cite key="c" ids={['lbnl_2025']} />],
           ]} />
         </ChartFrame>
 
         <ChartFrame id="chShare"
           title="Data centers could use about 1 in 5 kWh of US electricity by 2035"
-          sub={<>Share of all US electricity. Blue: Berkeley Lab (measured through 2023, 2028 range). Amber: BloombergNEF (today and forecasts). <Cite ids={['lbnl_pdf', 'blaw', 'bgov12']} /></>}>
+          sub={<>Share of all US electricity. Blue: Berkeley Lab (estimates through 2024, 2030 range). Amber: BloombergNEF (today and forecasts). <Cite ids={['lbnl_pdf', 'lbnl_2025', 'blaw', 'bgov12']} /></>}>
           <YearChart kind="share" year={year} />
           <NumbersTable cols={['Year', 'Share', 'Type', 'Source']} rows={[
             ['2018', '1.9%', <Tag key="t" k="m" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_pdf']} /></React.Fragment>],
             ['2023', '4.4%', <Tag key="t" k="m" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_pdf']} /></React.Fragment>],
+            ['2024', '4.7%', <Tag key="t" k="m" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_slides']} /></React.Fragment>],
             ['2026', '5.9%', <Tag key="t" k="e" />, <React.Fragment key="c">BNEF <Cite ids={['blaw']} /></React.Fragment>],
-            ['2028', '6.7–12%', <Tag key="t" k="p" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_pdf']} /></React.Fragment>],
+            ['2030', '11.8% (9.5–15.3%)', <Tag key="t" k="p" />, <React.Fragment key="c">Berkeley Lab <Cite ids={['lbnl_2025']} /></React.Fragment>],
             ['2030', '~12%', <Tag key="t" k="p" />, <React.Fragment key="c">BNEF <Cite ids={['bgov12']} /></React.Fragment>],
             ['2035', '~20%', <Tag key="t" k="p" />, <React.Fragment key="c">BNEF <Cite ids={['blaw']} /></React.Fragment>],
           ]} />
