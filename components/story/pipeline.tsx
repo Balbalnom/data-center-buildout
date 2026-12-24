@@ -73,7 +73,7 @@ export function Pipeline() {
           </ul>
           <p className="mb-0 mt-2.5 text-[12.5px] text-muted-foreground">
             States without a dedicated incentive include four with no state sales tax (AK, DE, NH, OR) <Cite ids={['ncsl_table']} />.
-            Colors show each state&apos;s most recent statewide change; Virginia and New York also still offer incentives.
+            Colors show each state&apos;s most recent statewide change; Virginia also still offers its incentive. New York ended its state sales tax break for data centers of 20 MW or more in Dec 2026 <Cite ids={['ny_law']} />.
           </p>
         </Card>
       </div>

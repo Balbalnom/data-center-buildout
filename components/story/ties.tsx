@@ -81,7 +81,7 @@ export function Ties() {
             <Fact big="4.6 GW" kind="CoreWeave, contracted">Power CoreWeave has contracted for. Over 1.3 GW of it is outside the US <Cite ids={['cw_q3', 'cw_call']} />.</Fact>
             <Fact big="$132.5B" kind="Signed, not yet delivered">CoreWeave&apos;s revenue backlog at Sep 30, 2026 <Cite ids={['cw_q3']} />.</Fact>
             <Fact big="Leased" kind="Who owns the buildings">CoreWeave has 15-year leases on all 800 MW of approved power at Galaxy&apos;s Helios campus, a former bitcoin mine. It also leases 400 MW at Applied Digital&apos;s campus in Ellendale, ND, where 250 MW was running in Oct 2026 <Cite ids={['block_helios', 'apld_250', 'apld_150', 'apld_oct26']} />.</Fact>
-            <Fact big="Q2 2027" kind="Same power problem">Part of Nebius&apos;s Microsoft capacity in New Jersey slipped to Q2 2027 while its landlord, DataOne, switches from temporary generators to Bloom Energy fuel cells <Cite ids={['nebius_q3', 'blockspace_nb']} />.</Fact>
+            <Fact big="H1 2027" kind="Same power problem">Part of Nebius&apos;s Microsoft capacity in New Jersey slipped into the first half of 2027 while its landlord, DataOne, switches from temporary generators to Bloom Energy fuel cells <Cite ids={['nebius_q3', 'blockspace_nb']} />.</Fact>
           </FactList>
         </Card>
       </div>
