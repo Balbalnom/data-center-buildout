@@ -1050,6 +1050,42 @@
    "title": "Yahoo Finance, \"Cantor cuts IREN price target to $47 from $99 as Microsoft deployment slips,\" Nov 2026",
    "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-cuts-iren-price-target-150136747.html",
    "type": "news"
+  },
+  {
+   "id": "msft_h1",
+   "title": "CFO Dive (via Yahoo Finance), \"Microsoft capex to exceed $30B this quarter, CFO says\" ($21.4B and $24.2B, Jan–Jun 2025), Jul 31, 2025",
+   "url": "https://finance.yahoo.com/news/microsoft-capex-exceed-30b-quarter-160944305.html",
+   "type": "news",
+   "relay": true,
+   "original": "CFO Dive"
+  },
+  {
+   "id": "msft_q3",
+   "title": "Reuters (via Yahoo Finance), \"Microsoft's high capital spending overshadows cloud business surge\" ($34.9B, Jul–Sep 2025), Oct 29, 2025",
+   "url": "https://finance.yahoo.com/news/microsofts-high-capital-spending-overshadows-202646639.html",
+   "type": "news",
+   "relay": true,
+   "original": "Reuters"
+  },
+  {
+   "id": "msft_q4",
+   "title": "Yahoo Finance, \"Microsoft expects strong cloud business growth, plans record capital spending\" ($37.5B, Oct–Dec 2025), Apr 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-reports-cloud-growth-line-200749567.html",
+   "type": "news"
+  },
+  {
+   "id": "goog_2025",
+   "title": "Fortune (via Yahoo Finance), \"Alphabet plans to double capex spending to a possible $185 billion\" ($91.4B in 2025), Feb 2026",
+   "url": "https://finance.yahoo.com/news/alphabet-plans-double-capex-spending-014548074.html",
+   "type": "news",
+   "relay": true,
+   "original": "Fortune"
+  },
+  {
+   "id": "nscale_msft",
+   "title": "Yahoo Finance, \"Microsoft Signed Up to $43.8 Billion With Nscale as Wells Fargo Warns of 'Project Delays',\" Dec 17, 2026",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-signed-43-8-billion-162803988.html",
+   "type": "news"
   }
  ]
 }

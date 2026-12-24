@@ -11,7 +11,7 @@ Rules: only published figures are plotted, with no interpolation. Every source o
 - NCSL: more than 4,000 US data centers, nearly 1,000 of them in Virginia.
 
 ## Capex (calendar years, from earnings releases and calls)
-- 2025: Amazon $128.3B (cash capex, the same basis as its guidance; $131.8B before proceeds), Microsoft ~$118B (matches the sum of its four quarters), Google $91.4B, Meta $72.2B. Total ≈ $410B.
+- 2025: Amazon $128.3B (cash capex, the same basis as its guidance; $131.8B before proceeds), Microsoft ~$118B (the sum of its four quarters), Google $91.4B, Meta $72.2B. Total ≈ $410B.
 - 2026 guidance, Oct 2026: Amazon ~$220B, Microsoft ~$170B, Google $195–205B, Meta $135–145B. Total $720–740B.
 - Microsoft's ~$170B is not comparable with its earlier ~$190B: about $15B moved to leases that are not counted as capex, and $5B is late third-party capacity.
 - Lease treatment differs by company, so the four-company total is approximate.
@@ -24,7 +24,7 @@ Rules: only published figures are plotted, with no interpolation. Every source o
 - States: 38 have dedicated incentives (NCSL table). 2026 changes: paused (AZ, IL, OH, MA); cut (NC, WA); new tax (VA, 1.1¢/kWh); moratorium (NY, EO 62).
 
 ## Case studies
-- **Prince William Digital Gateway (stopped):** the plan amendment began Jul 20, 2021 and was adopted Nov 1, 2022 (5–2). Staff and the Planning Commission recommended denial in Oct–Nov 2023, and the board approved the rezonings 4–3 on Dec 13, 2023. Lawsuits were filed Jan 12, 2024, and the rezonings were voided Aug 7, 2025. The appeal was upheld Mar 31, 2026, and QTS dropped its appeal Jul 2, 2026.
+- **Prince William Digital Gateway (stopped):** the plan amendment began Jul 20, 2021 and was adopted Nov 1, 2022 (5–2). Staff and the Planning Commission recommended denial in Oct–Nov 2023, and the board approved the rezonings 4–3 on Dec 13, 2023. Lawsuits were filed Jan 12, 2024, and the rezonings were voided Aug 7, 2025. The ruling was upheld on appeal Mar 31, 2026, and QTS dropped its appeal Jul 2, 2026.
 - **Project Rainier (built):** county talks began in spring 2023 and the land was bought via Razor5 LLC. The governor named Amazon in Apr 2024. Incentives (10-year, 50% property tax abatement on 870 acres) were approved in Aug 2024, and the campus was activated Oct 2025. In Dec 2025 the county denied a different nearby rezoning.
 
 ## Costs and benefits
@@ -50,7 +50,7 @@ Rules: only published figures are plotted, with no interpolation. Every source o
   - OpenAI → CoreWeave: up to ~$22.4B (Mar, May and Sep 2025).
   - Microsoft → Nebius: $17.4B through 2031, up to $19.4B, Vineland, NJ.
   - Microsoft was 62% of CoreWeave's 2024 revenue (The Register).
-  - Anthropic → Nscale: $44.6B, not yet financed. Microsoft → Nscale: ~$43.8B across several agreements. Microsoft → IREN: ~$9.7B, Childress, TX.
+  - Anthropic → Nscale: $44.6B, not yet financed. Microsoft → Nscale: up to $43.8B across several agreements; a $3.22B part near London was terminated. Microsoft → IREN: ~$9.7B, Childress, TX.
   - The seven total up to ~$202B including options, ~$185B without them. Anthropic → CoreWeave is undisclosed and left out.
 - Landlords:
   - Galaxy Digital Helios, Dickens County, TX: former bitcoin mine. CoreWeave has 15-year leases on all 800 MW of approved gross power (526 MW IT), and Phase I (133 MW IT) was delivered by the end of Jun 2026.
@@ -61,6 +61,6 @@ Rules: only published figures are plotted, with no interpolation. Every source o
 ## Corrections log
 - Nov 17, 2026: Anthropic leases Colossus 1, not Colossus 2. Crusoe's 900 MW of on-site power is for the new Microsoft campus. Rainier came online Oct 2025. Marion County's project was withdrawn in Jun 2026. Blog and aggregator sources were replaced.
 - Nov 17, 2026 (later): Section 5 was redesigned as left-to-right chains, and neoclouds were added. Amazon → Tucson now runs through Beale (Amazon was the reported end user; AWS said it had no commitments).
-- Dec 24, 2026: fact check of the whole page. Fixed: Project Blue was marked stopped, but only the city said no and the developer moved ahead in Pima County; QTS withdrew Jul 2, not Jul 6; county staff recommended denial Oct 27, 2023; the Digital Gateway rezonings were filed by Jul 2022; Oracle owns the chips at Abilene but does not run the building; CoreWeave's contracted power was compared with Northern Virginia although part of it is abroad; "not yet built" was wrong for the $6.2B of PJM costs. Epoch AI site figures are now IT power, so they are not comparable with the earlier ones.
+- Dec 24, 2026: fact check of the whole page. Fixed: Project Blue was marked stopped, but only the city said no and the developer moved ahead in Pima County; QTS withdrew Jul 2, not Jul 6; county staff recommended denial Oct 27, 2023; the Digital Gateway rezonings were filed by Jul 2022; Oracle owns the chips at Abilene but does not run the building; CoreWeave's contracted power was compared with Northern Virginia although part of it is abroad; "not yet built" was wrong for the $6.2B of PJM costs. Epoch AI site figures are now IT power, so they are not comparable with the earlier ones. Epoch AI now lists Anthropic as a user of Colossus 2 as well, which updates the Nov 17 entry below.
 - Dec 24, 2026, not verified because the pages could not be opened: the state policy list (NCSL) and the New York, Maine, North Carolina and Massachusetts entries, plus CBRE inventory for five of the six markets. These were left as they were.
 - Caveats: Epoch AI power figures are estimates. LBNL and BNEF methods differ. The NCSL state list was read from its table; spot-check against the PDF before external publication.

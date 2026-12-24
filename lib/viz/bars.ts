@@ -98,7 +98,7 @@ export const NEO_DEALS = [
   { buyer: 'OpenAI', neo: 'CoreWeave', base: 22.4, opt: 0, note: 'up to ~$22.4B' },
   { buyer: 'Microsoft', neo: 'Nebius', base: 17.4, opt: 2, note: '$17.4B, up to $19.4B' },
   { buyer: 'Anthropic', neo: 'Nscale', base: 44.6, opt: 0, note: '$44.6B, not yet financed' },
-  { buyer: 'Microsoft', neo: 'Nscale', base: 43.8, opt: 0, note: 'about $43.8B' },
+  { buyer: 'Microsoft', neo: 'Nscale', base: 43.8, opt: 0, note: 'up to $43.8B' },
   { buyer: 'Microsoft', neo: 'IREN', base: 9.7, opt: 0, note: 'about $9.7B' },
 ];
 

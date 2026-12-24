@@ -62,7 +62,7 @@ export function Ties() {
         <Card>
           <ChartFrame id="chNeo"
             title="Seven customer relationships with four neoclouds are worth up to about $202B"
-            sub={<>Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Nscale&apos;s Anthropic deal was not yet financed when it filed to go public. CoreWeave also serves Anthropic, for an undisclosed amount. <Cite ids={['cw_meta', 'tnw_cw', 'nebius', 'cw_oai', 'reg_nebius', 'nscale_ipo', 'iren_msft', 'cw_anth']} /></>}>
+            sub={<>Contract value by buyer and neocloud, billions of dollars. Light segments are options the buyer may or may not use. Not all of this is in the US: Microsoft&apos;s Nscale agreements included a project near London, worth $3.2B, that was terminated. Nscale&apos;s Anthropic deal was not yet financed when it filed to go public. CoreWeave also serves Anthropic, for an undisclosed amount. <Cite ids={['cw_meta', 'tnw_cw', 'nebius', 'cw_oai', 'reg_nebius', 'nscale_ipo', 'nscale_msft', 'iren_msft', 'cw_anth']} /></>}>
             <NeoChart />
             <NumbersTable cols={['Buyer → neocloud', 'Contract value', 'Terms', 'Source']} rows={[
               ['Meta → CoreWeave', '~$35.2B', '$14.2B (Sep 2025) + ~$21B through Dec 2032 (Apr 2026)', <Cite key="c" ids={['cw_meta', 'tnw_cw']} />],
@@ -70,7 +70,7 @@ export function Ties() {
               ['OpenAI → CoreWeave', 'up to ~$22.4B', 'Three contracts, Mar–Sep 2025; expanded in 2026 without a new total', <Cite key="c" ids={['cw_oai']} />],
               ['Microsoft → Nebius', '$17.4B (up to $19.4B)', 'Through 2031, Vineland, NJ', <Cite key="c" ids={['reg_nebius']} />],
               ['Anthropic → Nscale', '$44.6B', 'Signed Aug 2026, West Virginia; not yet financed', <Cite key="c" ids={['nscale_ipo']} />],
-              ['Microsoft → Nscale', '~$43.8B', 'Several agreements through 2033', <Cite key="c" ids={['nscale_ipo']} />],
+              ['Microsoft → Nscale', 'up to $43.8B', 'Several agreements through 2033; a $3.2B part near London was terminated', <Cite key="c" ids={['nscale_ipo']} />],
               ['Microsoft → IREN', '~$9.7B', 'Five years, Childress, TX', <Cite key="c" ids={['iren_msft']} />],
             ]} />
           </ChartFrame>

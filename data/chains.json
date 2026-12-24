@@ -897,8 +897,9 @@
    "s": "Microsoft",
    "t": "nscale",
    "type": "rent",
-   "text": "Several agreements worth about $43.8B through 2033. They are not tied to the West Virginia site",
+   "text": "Several agreements worth up to $43.8B through 2033, not tied to the West Virginia site. A $3.2B part near London was terminated",
    "src": [
+    "nscale_msft",
     "nscale_ipo"
    ]
   },

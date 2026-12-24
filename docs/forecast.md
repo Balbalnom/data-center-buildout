@@ -44,7 +44,7 @@ A neocloud rents out AI computing. Its contracted power is a claim on future cap
 | Crusoe (also a developer) | ~1.2, our inference from Abilene, fully delivered in Dec 2026 [18] | 4.9 in June [7] | 1.7 (1.4–2.1) | Oracle (for OpenAI), Microsoft [7] |
 | Nebius | ~0.4, our inference from revenue | 4+ [8] | 1.4 (1.0–1.7) | Microsoft, Meta [8] |
 | IREN | 0.09 [11?] | ~0.3 of IT load, due early 2027 [19]; 1.2 is its 2027 target [11?], not contracted | 0.7 (0.4–1.0) | Microsoft [19]; Anthropic reported [12?] |
-| Nscale | 0.11 [13?] | ~1.4 [13?] | 0.4 (0.2–0.6) | Anthropic ($44.6B, not yet financed when Nscale filed to go public), Microsoft (~$43.8B) [20] |
+| Nscale | 0.11 [13?] | ~1.4 [13?] | 0.4 (0.2–0.6) | Anthropic ($44.6B, not yet financed when Nscale filed to go public), Microsoft (up to $43.8B) [20] |
 | Lambda | not found | 0.35 reported [14?] | 0.2 (0.1–0.4) | Anthropic reported, unconfirmed [14?] |
 | **Total** | **~3.5** | **~15.5** | **~7.4 (5.7–9.2)** | |
 
@@ -69,6 +69,8 @@ How each company compares:
 
 **Double counting.** Landlords such as Applied Digital, Galaxy, TeraWulf and Cipher are left out because they lease to companies already listed. Crusoe is included, although Oracle and Microsoft use much of its capacity. CoreWeave reports IT load; others may report total site power.
 
+**IREN.** Our 0.7 GW for the end of 2027 is above its ~0.3 GW of contracts. It assumes IREN signs more customers and gets partway to its 1.2 GW target.
+
 ## Assumptions that are ours
 
 | Assumption | Value | If it is wrong |
@@ -89,26 +91,26 @@ How each company compares:
 
 Opened and read, Dec 24, 2026:
 
-1. [Goldman Sachs, How Fast Will Power Capacity for US Data Centers Grow?](https://www.goldmansachs.com/insights/articles/how-fast-will-power-capacity-for-us-data-centers-grow)
-2. [BloombergNEF, Six Things to Know, Jul 29, 2026](https://about.bnef.com/insights/data-centers/six-things-to-know-about-bnefs-new-us-data-center-capacity-outlook/)
-3. [BloombergNEF, US Clean Power Rises With Data Centers](https://about.bnef.com/insights/data-centers/us-clean-power-rises-with-data-centers-three-things-to-know/)
-4. [Berkeley Lab, Data Center Energy Usage Report: 2025 Update, Jun 2026](https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025) (abstract)
-5. [Currence, Data Center Outlook, updated Dec 2, 2026](https://www.currence.ai/blog/data-center-outlook)
-6. [CoreWeave Q3 2026 call transcript](https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf)
-7. [Crusoe, Jun 9, 2026](https://www.crusoe.ai/resources/newsroom/crusoes-contracted-ai-infrastructure-capacity-approaches-5-gigawatts-across-data-centers-and-cloud)
-8. [Nebius Q3 2026 shareholder letter](https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf)
-15. [Epoch AI, hyperscaler share of AI compute](https://epoch.ai/data-insights/hyperscalers-control-most-compute)
-16. [Epoch AI, data on AI data centers](https://epoch.ai/data/ai-data-centers)
-17. [Epoch AI, chip imports explorer](https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer)
-10. [Yahoo Finance, CoreWeave's Anthropic deal, Apr 2026](https://finance.yahoo.com/markets/stocks/articles/coreweave-stock-surges-13-anthropic-173149095.html) (terms not disclosed)
-18. [Oracle Q2 fiscal 2027 call transcript](https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-q2-2027-earnings-151552801.html)
-19. [Yahoo Finance, IREN's Microsoft deployment slips, Nov 2026](https://finance.yahoo.com/markets/stocks/articles/cantor-cuts-iren-price-target-150136747.html)
-20. [Yahoo Finance, Nscale's IPO filing, Sep 2026](https://finance.yahoo.com/technology/ai/articles/microsoft-anthropic-dominate-nscales-103b-173456455.html) (citing Bloomberg)
+- **[1]** [Goldman Sachs, How Fast Will Power Capacity for US Data Centers Grow?](https://www.goldmansachs.com/insights/articles/how-fast-will-power-capacity-for-us-data-centers-grow)
+- **[2]** [BloombergNEF, Six Things to Know, Jul 29, 2026](https://about.bnef.com/insights/data-centers/six-things-to-know-about-bnefs-new-us-data-center-capacity-outlook/)
+- **[3]** [BloombergNEF, US Clean Power Rises With Data Centers](https://about.bnef.com/insights/data-centers/us-clean-power-rises-with-data-centers-three-things-to-know/)
+- **[4]** [Berkeley Lab, Data Center Energy Usage Report: 2025 Update, Jun 2026](https://eta-publications.lbl.gov/publications/united-states-data-center-energy-2025) (abstract)
+- **[5]** [Currence, Data Center Outlook, updated Dec 2, 2026](https://www.currence.ai/blog/data-center-outlook)
+- **[6]** [CoreWeave Q3 2026 call transcript](https://s205.q4cdn.com/133937190/files/content_files/CoreWeave-3Q26-Transcript-_1_.pdf)
+- **[7]** [Crusoe, Jun 9, 2026](https://www.crusoe.ai/resources/newsroom/crusoes-contracted-ai-infrastructure-capacity-approaches-5-gigawatts-across-data-centers-and-cloud)
+- **[8]** [Nebius Q3 2026 shareholder letter](https://assets.nebius.com/assets/5bc733ff-bed7-415c-af10-74ce7881a764/Nebius-SHL-2026-Q3.pdf)
+- **[15]** [Epoch AI, hyperscaler share of AI compute](https://epoch.ai/data-insights/hyperscalers-control-most-compute)
+- **[16]** [Epoch AI, data on AI data centers](https://epoch.ai/data/ai-data-centers)
+- **[17]** [Epoch AI, chip imports explorer](https://epoch.ai/latest/introducing-the-ai-chip-imports-explorer)
+- **[10]** [Yahoo Finance, CoreWeave's Anthropic deal, Apr 2026](https://finance.yahoo.com/markets/stocks/articles/coreweave-stock-surges-13-anthropic-173149095.html) (terms not disclosed)
+- **[18]** [Oracle Q2 fiscal 2027 call transcript](https://finance.yahoo.com/markets/stocks/articles/oracle-orcl-q2-2027-earnings-151552801.html)
+- **[19]** [Yahoo Finance, IREN's Microsoft deployment slips, Nov 2026](https://finance.yahoo.com/markets/stocks/articles/cantor-cuts-iren-price-target-150136747.html)
+- **[20]** [Yahoo Finance, Nscale's IPO filing, Sep 2026](https://finance.yahoo.com/technology/ai/articles/microsoft-anthropic-dominate-nscales-103b-173456455.html) (citing Bloomberg)
 
 Seen only in search summaries:
 
-9. Epoch AI's nine-month doubling time for AI chip capacity
-11. [IREN, May 2026 update](https://www.globenewswire.com/news-release/2026/05/07/3290719/0/en/iren-business-update-and-q3-fy26-results.html) and [live MW analysis](https://northwiseproject.com/research/iren-stock-analysis)
-12. [Blockspace on Anthropic, IREN and Nscale](https://blockspace.media/insight/anthropic-iren-cloud-deal-report/)
-13. [Ranking of neoclouds by live power](https://mrkt30.com/biggest-neocloud-companies/)
-14. [DatacenterDynamics on Lambda](https://www.datacenterdynamics.com/en/news/anthropic-signs-35bn-cloud-agreement-with-lambda-report/)
+- **[9]** Epoch AI's nine-month doubling time for AI chip capacity
+- **[11]** [IREN, May 2026 update](https://www.globenewswire.com/news-release/2026/05/07/3290719/0/en/iren-business-update-and-q3-fy26-results.html) and [live MW analysis](https://northwiseproject.com/research/iren-stock-analysis)
+- **[12]** [Blockspace on Anthropic, IREN and Nscale](https://blockspace.media/insight/anthropic-iren-cloud-deal-report/)
+- **[13]** [Ranking of neoclouds by live power](https://mrkt30.com/biggest-neocloud-companies/)
+- **[14]** [DatacenterDynamics on Lambda](https://www.datacenterdynamics.com/en/news/anthropic-signs-35bn-cloud-agreement-with-lambda-report/)

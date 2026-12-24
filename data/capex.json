@@ -22,11 +22,14 @@
     170
    ],
    "lab": "~$118B",
-   "note": "Not a like-for-like cut from the ~$190B plan of April. About $15B of the drop came from leases that no longer count as capital spending; the last $5B from delays at third-party data centers.",
+   "note": "2025 is the sum of four quarterly figures. Not a like-for-like cut from the ~$190B plan of April. About $15B of the drop came from leases that no longer count as capital spending; the last $5B from delays at third-party data centers.",
    "src": [
     "msft_oct_2026",
     "msft_lease",
-    "silicon_msft"
+    "silicon_msft",
+    "msft_h1",
+    "msft_q3",
+    "msft_q4"
    ]
   },
   {
@@ -39,6 +42,7 @@
    "lab": "$91.4B",
    "note": "Alphabet kept this range in Oct 2026 after raising it from $180–190B in July.",
    "src": [
+    "goog_2025",
     "futuriom",
     "goog_q3_2026"
    ]
