@@ -1086,6 +1086,34 @@
    "title": "Yahoo Finance, \"Microsoft Signed Up to $43.8 Billion With Nscale as Wells Fargo Warns of 'Project Delays',\" Dec 17, 2026",
    "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-signed-43-8-billion-162803988.html",
    "type": "news"
+  },
+  {
+   "id": "ny_law",
+   "title": "Office of Governor Hochul, \"Governor Hochul Signs Nation's Strongest Data Center Protections into Law,\" Dec 2026",
+   "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nations-strongest-data-center-protections-law",
+   "type": "official"
+  },
+  {
+   "id": "wrvo_ny",
+   "title": "Gothamist (via WRVO), \"NY Gov. Hochul cuts deal to sign data center moratorium bill\" (36 MW, at least through 2027, pending January changes), Dec 24, 2026",
+   "url": "https://www.wrvo.org/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill",
+   "type": "news",
+   "relay": true,
+   "original": "Gothamist"
+  },
+  {
+   "id": "il_pause",
+   "title": "Yahoo Finance, \"Gov. JB Pritzker pauses tax incentives for data centers after regulation efforts stall in Illinois legislature,\" 2026",
+   "url": "https://finance.yahoo.com/economy/policy/articles/gov-jb-pritzker-pauses-tax-211400432.html",
+   "type": "news"
+  },
+  {
+   "id": "ap_ohio",
+   "title": "AP (via WTOP), \"Ohio suspends data center tax break as tech firms face pressure to pay the cost to power AI,\" May 28, 2026",
+   "url": "https://wtop.com/national/2026/05/ohio-suspends-data-center-tax-break-as-tech-firms-face-pressure-to-pay-the-cost-to-power-ai/",
+   "type": "news",
+   "relay": true,
+   "original": "AP"
   }
  ]
 }

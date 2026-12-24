@@ -13,7 +13,7 @@ const FACTS: React.ReactNode[][] = [
   [
     <>38 states give data centers dedicated tax incentives. NCSL counts more than 4,000 US data centers, nearly 1,000 of them in Virginia <Cite ids={['ncsl']} />. In 2026, at least 13 states considered rolling incentives back and 15 looked at moratoriums or bans <Cite ids={['ncsl2']} />.</>,
     <>Arizona stopped accepting new sales-tax exemption applications from Jul 1, 2026 to Jun 30, 2029, and Illinois and Ohio paused new incentives <Cite ids={['multistate', 'tr_tax']} />. North Carolina repealed its sales-tax exemption on data center electricity <Cite ids={['spg']} />.</>,
-    <>Virginia kept its equipment exemption but added a 1.1¢/kWh tax on data center electricity, capped at $600M a year <Cite ids={['vamercury']} />. New York&apos;s Executive Order 62 (Jul 14, 2026) paused state environmental permits for new data centers of 50 MW or more for up to a year <Cite ids={['utilitydive_ny']} />.</>,
+    <>Virginia kept its equipment exemption but added a 1.1¢/kWh tax on data center electricity, capped at $600M a year <Cite ids={['vamercury']} />. New York&apos;s Executive Order 62 (Jul 14, 2026) paused state environmental permits for new data centers of 50 MW or more for up to a year <Cite ids={['utilitydive_ny']} />. In Dec 2026 the governor signed a law that ends state sales tax breaks for data centers of 20 MW or more <Cite ids={['ny_law']} />.</>,
   ],
   [
     <>One Georgia development authority said about 75% of the companies it works with require NDAs during site selection <Cite ids={['effingham']} />.</>,

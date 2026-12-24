@@ -33,13 +33,13 @@ export const INCENTIVE = ['AL','AZ','AR','CT','FL','GA','ID','IL','IN','IA','KS'
 export type PolicyCat = 'incentive' | 'paused' | 'cut' | 'tax' | 'moratorium' | 'none';
 export const CHANGES: Record<string, { c: PolicyCat; note: string; src: string[] }> = {
   AZ: { c: 'paused', note: 'Stopped accepting new sales-tax exemption applications from Jul 1, 2026 to Jun 30, 2029.', src: ['multistate', 'bgov_pause'] },
-  IL: { c: 'paused', note: 'Governor paused new data center incentive agreements from Jul 1, 2026.', src: ['tr_tax', 'bgov_pause'] },
-  OH: { c: 'paused', note: 'Governor paused new data center sales-tax exemptions.', src: ['tr_tax', 'bgov_pause'] },
+  IL: { c: 'paused', note: 'Governor paused new data center incentive agreements from Jul 1, 2026.', src: ['il_pause', 'tr_tax', 'bgov_pause'] },
+  OH: { c: 'paused', note: 'Governor paused new data center sales-tax exemptions.', src: ['ap_ohio', 'tr_tax', 'bgov_pause'] },
   MA: { c: 'paused', note: 'Data center tax incentives paused.', src: ['bgov_pause'] },
   NC: { c: 'cut', note: 'Repealed the sales-tax exemption on electricity used by data centers.', src: ['spg'] },
   WA: { c: 'cut', note: 'Ended the exemption for refurbished equipment at urban data centers, Jul 1, 2026.', src: ['tr_tax'] },
   VA: { c: 'tax', note: 'Kept the equipment exemption (in place since 2008) and added a 1.1¢/kWh tax on data center electricity from Jul 1, 2026, capped at $600M a year.', src: ['vamercury', 'kiplinger_va'] },
-  NY: { c: 'moratorium', note: 'Executive Order 62 (Jul 14, 2026) paused state environmental permits for new data centers of 50 MW or more for up to a year.', src: ['utilitydive_ny'] },
+  NY: { c: 'moratorium', note: 'Executive Order 62 (Jul 14, 2026) paused state environmental permits for new data centers of 50 MW or more for up to a year. A law signed in Dec 2026 ends state sales tax breaks at 20 MW or more. Under the deal behind it, the moratorium would cover 36 MW or more and run at least through 2027, once lawmakers pass agreed changes in 2027.', src: ['utilitydive_ny', 'ny_law', 'wrvo_ny'] },
 };
 export const PCAT: Record<PolicyCat, { label: string; fill: string }> = {
   incentive: { label: 'Dedicated incentive in place', fill: '#2b4a6b' },
